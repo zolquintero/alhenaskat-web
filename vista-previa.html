@@ -674,6 +674,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
    addEventListener('resize',()=>{if(!document.getElementById('hero-ondas').hidden){size();draw()}});
   })();
   document.querySelector('.hopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const on=b.dataset.h==='ondas';document.getElementById('hero-ondas').hidden=!on;document.getElementById('hero-foto').hidden=on;window.__waves(on);document.querySelectorAll('.hopts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  if(/portada=ondas/.test(location.search))document.querySelector('.hopts button[data-h=ondas]').click();
   document.querySelectorAll('form.nl').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); f.querySelector('.note').textContent = 'Vista previa: la suscripción se activará al publicar el sitio.'; }));
   document.getElementById('cform').addEventListener('submit', e => { e.preventDefault(); const miss = ['f-n','f-a','f-c'].some(id => !document.getElementById(id).value.trim()); document.getElementById('csent').textContent = miss ? 'Complete los campos marcados con asterisco.' : 'Vista previa: este mensaje no se envió.'; });
 }

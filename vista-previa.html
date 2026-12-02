@@ -665,7 +665,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
   // Portada con ondas (canvas)
   (()=>{const cv=document.getElementById('waves'),ctx=cv.getContext('2d');let w,h,t=0,run=false,raf;
    const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   const L=[];for(let i=0;i<16;i++)L.push({a:28+i*5.5,k:.0016+(i%5)*.00035,sp:.004+(i%4)*.0015,y:.38+i*.028,o:.06+(i%3)*.05,ph:i*.7});
+   const L=[];for(let i=0;i<16;i++)L.push({a:28+i*5.5,k:.0016+(i%5)*.00035,sp:.004+(i%4)*.0015,y:.56+i*.024,o:.09+(i%3)*.06,ph:i*.7});
    const size=()=>{const r=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0)};
    const draw=()=>{ctx.clearRect(0,0,w,h);L.forEach((l,i)=>{ctx.beginPath();ctx.lineWidth=i%4===0?1.6:1;ctx.strokeStyle=i%3===1?`rgba(140,175,240,${l.o+.05})`:`rgba(255,255,255,${l.o})`;
      for(let x=0;x<=w;x+=6){const y=h*l.y+Math.sin(x*l.k+t*l.sp+l.ph)*l.a+Math.cos(x*l.k*.5-t*l.sp*.8)*l.a*.45;x?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});};

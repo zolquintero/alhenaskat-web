@@ -282,6 +282,25 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
  .svcrow{grid-template-columns:44px minmax(0,1fr) 24px}.svcrow .tags{display:none}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- v6: tarjetas de servicio con foto al pasar el cursor (idea Alfombra Roja) ---- */
+.svcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.svcard{position:relative;overflow:hidden;border-radius:18px;background:var(--white);color:var(--navy);text-decoration:none;min-height:400px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.svcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .45s,transform .9s;z-index:-2}
+.svcard::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,color-mix(in srgb,var(--navy) 92%,transparent) 10%,color-mix(in srgb,var(--navy) 35%,transparent));opacity:0;transition:opacity .45s;z-index:-1}
+.svcard .n{position:absolute;top:24px;left:24px;font-size:13px;letter-spacing:.14em;font-weight:600;color:var(--gray-ink);transition:color .3s}
+.svcard h3{font-family:var(--hf)!important;font-weight:400!important;font-size:clamp(22px,1.9vw,28px);line-height:1.15;color:var(--navy)!important;padding-bottom:14px;border-bottom:1px solid color-mix(in srgb,var(--navy) 25%,transparent);margin-bottom:14px;transition:color .3s,border-color .3s}
+.svcard p{color:var(--gray-ink)!important;font-size:15px;line-height:1.55;transition:color .3s}
+.svcard .more{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--white);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 16px;align-self:flex-start;max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:0;overflow:hidden;transition:all .35s}
+.svcard:hover img,.svcard:focus-visible img{opacity:1;transform:scale(1)}
+.svcard:hover::before,.svcard:focus-visible::before{opacity:1}
+.svcard:hover h3,.svcard:focus-visible h3{color:var(--white)!important;border-color:rgba(255,255,255,.4)}
+.svcard:hover p,.svcard:focus-visible p{color:rgba(255,255,255,.88)!important}
+.svcard:hover .n,.svcard:focus-visible .n{color:rgba(255,255,255,.8)}
+.svcard:hover .more,.svcard:focus-visible .more{max-height:44px;opacity:1;padding:8px 16px;margin-top:18px}
+@media(hover:none){.svcard img{opacity:1;transform:none}.svcard::before{opacity:1}.svcard h3{color:var(--white)!important;border-color:rgba(255,255,255,.4)}.svcard p{color:rgba(255,255,255,.88)!important}.svcard .n{color:rgba(255,255,255,.8)}.svcard .more{max-height:44px;opacity:1;padding:8px 16px;margin-top:18px}}
+@media(max-width:1000px){.svcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svcards{grid-template-columns:1fr}.svcard{min-height:320px}}
 </style>
 </head>
 <body>
@@ -307,25 +326,11 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 <main>
 <!-- INICIO -->
 <section class="page" id="p-inicio" aria-label="Inicio">
-  <div class="hero aera">
-    <svg class="ribbons" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-<defs>
-<linearGradient id="rg0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#001233"/><stop offset=".45" stop-color="#0B3A8F"/><stop offset=".6" stop-color="#2F62C4"/><stop offset="1" stop-color="#000A1F"/></linearGradient>
-<linearGradient id="rg1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00205B"/><stop offset=".5" stop-color="#14489F"/><stop offset="1" stop-color="#00102E"/></linearGradient>
-<linearGradient id="rg2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#000814"/><stop offset=".55" stop-color="#00205B"/><stop offset=".75" stop-color="#3A6FD0"/><stop offset="1" stop-color="#00163F"/></linearGradient>
-<radialGradient id="vg" cx=".3" cy=".5" r=".8"><stop offset="0" stop-color="#00205B" stop-opacity="0"/><stop offset="1" stop-color="#000A1F" stop-opacity=".75"/></radialGradient>
-</defs>
-<rect width="1600" height="900" fill="#00163F"/>
-<g class="rb"><path d="M-300,130 C300,-352 900,131 1900,-250" stroke="url(#rg0)" stroke-width="150" fill="none" opacity="0.55"/><path d="M-300,130 C300,-352 900,131 1900,-250" transform="translate(0,-75)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,239 C300,-144 900,163 1900,-141" stroke="url(#rg1)" stroke-width="230" fill="none" opacity="0.60"/><path d="M-300,239 C300,-144 900,163 1900,-141" transform="translate(0,-115)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,397 C300,-109 900,426 1900,17" stroke="url(#rg2)" stroke-width="190" fill="none" opacity="0.65"/><path d="M-300,397 C300,-109 900,426 1900,17" transform="translate(0,-95)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,487 C300,-11 900,498 1900,107" stroke="url(#rg0)" stroke-width="270" fill="none" opacity="0.70"/><path d="M-300,487 C300,-11 900,498 1900,107" transform="translate(0,-135)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,614 C300,155 900,537 1900,234" stroke="url(#rg1)" stroke-width="270" fill="none" opacity="0.55"/><path d="M-300,614 C300,155 900,537 1900,234" transform="translate(0,-135)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,738 C300,249 900,695 1900,358" stroke="url(#rg2)" stroke-width="150" fill="none" opacity="0.60"/><path d="M-300,738 C300,249 900,695 1900,358" transform="translate(0,-75)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,896 C300,477 900,808 1900,516" stroke="url(#rg0)" stroke-width="190" fill="none" opacity="0.65"/><path d="M-300,896 C300,477 900,808 1900,516" transform="translate(0,-95)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,987 C300,501 900,961 1900,607" stroke="url(#rg1)" stroke-width="270" fill="none" opacity="0.70"/><path d="M-300,987 C300,501 900,961 1900,607" transform="translate(0,-135)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/><path d="M-300,1119 C300,737 900,1049 1900,739" stroke="url(#rg2)" stroke-width="230" fill="none" opacity="0.55"/><path d="M-300,1119 C300,737 900,1049 1900,739" transform="translate(0,-115)" stroke="#9DB8F0" stroke-opacity=".45" stroke-width="1.5" fill="none"/></g>
-<rect width="1600" height="900" fill="url(#vg)"/>
-</svg>
-    <div class="wrap">
-      <span class="rule" aria-hidden="true"></span>
-      <h1>Conectamos empresas e instituciones con oportunidades de negocio e inversión en el corredor Canadá–América Latina.</h1>
-      <div class="act"><a class="btn" href="#contacto">Hablemos de su proyecto</a></div>
-    </div>
-    <button class="down" type="button" aria-label="Bajar a la siguiente sección" onclick="document.getElementById('corredor').scrollIntoView({behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  </div>
+  <div class="hero"><div class="wrap">
+    <h1 class="h1 big">Conectamos empresas e instituciones con oportunidades de negocio e inversión en el corredor Canadá–América Latina.</h1>
+  </div></div>
+
+  <figure class="photo wide img"><img src="https://images.unsplash.com/photo-1744948970154-ba29775456bf?auto=format&fit=crop&w=2400&q=80" alt="" loading="lazy"><figcaption>Ciudad de Panamá · Foto: Christian Moncada, Unsplash</figcaption></figure>
 
   <div class="corredor" id="corredor"><div class="wrap">
     <p class="eb">El corredor</p>
@@ -367,12 +372,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
   </div></div>
 
   <div class="statement"><div class="wrap">
-    <ul class="questions">
-      <li><small>Empresas</small>¿Es el momento de entrar a un nuevo mercado, y con qué socio?</li>
-      <li><small>Inversionistas</small>¿Tiene esta oportunidad contrapartes confiables y un camino claro?</li>
-      <li><small>Instituciones</small>¿Qué aliados necesita al otro lado del corredor?</li>
-    </ul>
-    <h2 class="concl">Del primer contacto al acuerdo firmado: un solo interlocutor para entrar, crecer y asociarse en el corredor.</h2>
+    <h2>Del primer contacto al acuerdo firmado: un solo interlocutor para entrar, crecer y asociarse en el corredor.</h2>
     <div class="row" style="justify-content:center"><a class="btn dark" href="#contacto">Hablemos de su proyecto</a></div>
   </div></div>
 
@@ -387,11 +387,12 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 
   <div class="band"><div class="wrap">
     <p class="eb">Servicios</p>
-    <div class="svcrows">
-      <a class="svcrow" href="#servicios"><span class="n">01</span><h3>Entrada a mercados y expansión</h3><span class="tags">Mercado · canales · socios</span><span class="go">›</span></a>
-      <a class="svcrow" href="#servicios"><span class="n">02</span><h3>Alianzas y desarrollo de negocios</h3><span class="tags">Aliados · compradores · acuerdos</span><span class="go">›</span></a>
-      <a class="svcrow" href="#servicios"><span class="n">03</span><h3>Relaciones institucionales y proyectos público-privados</h3><span class="tags">Entidades · competencias · procesos</span><span class="go">›</span></a>
-      <a class="svcrow" href="#servicios-instituciones"><span class="n">04</span><h3>Misiones comerciales y atracción de inversión</h3><span class="tags">Agendas · delegaciones · inversión</span><span class="go">›</span></a>
+    <h2 class="h2" style="margin-bottom:34px">Consultoría para entrar, crecer y asociarse en el corredor</h2>
+    <div class="svcards">
+      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">01</span><h3>Entrada a mercados y expansión</h3><p>Demanda, compradores, canales y socios para entrar con una ruta comercial clara.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">02</span><h3>Alianzas y desarrollo de negocios</h3><p>Identificamos aliados y compradores, y estructuramos acuerdos que se sostienen.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">03</span><h3>Relaciones institucionales y proyectos público-privados</h3><p>Qué entidad decide, qué proceso corresponde y cómo presentar la iniciativa.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios-instituciones"><img src="https://images.unsplash.com/photo-1645932691293-7befeb2d4d07?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">04</span><h3>Misiones comerciales y atracción de inversión</h3><p>Agendas, delegaciones y encuentros con contrapartes que pueden decidir.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
     </div>
   </div></div>
 

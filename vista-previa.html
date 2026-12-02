@@ -409,10 +409,22 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
 .intro-pair .pair{gap:14px}
 .intro-pair .pair .im{aspect-ratio:4/5.4}
 @media(max-width:900px){.intro-pair{grid-template-columns:minmax(0,1fr)!important}.intro-pair .pair{max-width:none}}
+
+/* ---- v14: comparación de textos Actual / Propuesto ---- */
+.v-b{display:none}
+html[data-tx=b] .v-a{display:none!important}
+html[data-tx=b] .v-b{display:block}
+.svcard .res{color:var(--navy)!important;font-weight:600;font-size:15px;line-height:1.45;margin-bottom:12px;transition:color .3s}
+.svcard .inc{font-size:13.5px!important;line-height:1.5!important;margin-bottom:8px}
+.svcard .inc b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:2px;transition:color .3s}
+.svcard:hover .res,.svcard:focus-visible .res,.svcard:hover .inc b,.svcard:focus-visible .inc b{color:#fff!important}
+@media(hover:none){.svcard .res,.svcard .inc b{color:#fff!important}}
+html[data-tx=b] .svcard{min-height:520px}
+.lead-red{font-family:var(--hf);font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--navy);max-width:760px;margin:0 auto 14px}
 </style>
 </head>
 <body>
-<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button></span></div>
+<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="Alhena Skat Group, inicio">
@@ -510,17 +522,21 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
     <p class="eb">Servicios</p>
     <h2 class="h2" style="margin-bottom:34px">Consultoría para entrar, crecer y asociarse en el corredor</h2>
     <div class="svcards">
-      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">01</span><h3>Entrada a mercados y expansión</h3><p>Demanda, compradores, canales y socios para entrar con una ruta comercial clara.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
-      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">02</span><h3>Alianzas y desarrollo de negocios</h3><p>Identificamos aliados y compradores, y estructuramos acuerdos que se sostienen.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
-      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">03</span><h3>Relaciones institucionales y proyectos público-privados</h3><p>Qué entidad decide, qué proceso corresponde y cómo presentar la iniciativa.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
-      <a class="svcard" href="#servicios-instituciones"><img src="https://images.unsplash.com/photo-1645932691293-7befeb2d4d07?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">04</span><h3>Misiones comerciales y atracción de inversión</h3><p>Agendas, delegaciones y encuentros con contrapartes que pueden decidir.</p><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">01</span><h3>Entrada a mercados y expansión</h3><p class="v-a">Demanda, compradores, canales y socios para entrar con una ruta comercial clara.</p><div class="v-b"><p class="res">Sepa si su oferta tiene mercado antes de invertir.</p><p class="inc"><b>Incluye</b>Demanda y compradores, canales, precios de referencia y requisitos de entrada.</p><p class="inc"><b>Recibe</b>Una recomendación clara —entrar, hacer una prueba o esperar— y los próximos pasos.</p></div><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">02</span><h3>Alianzas y desarrollo de negocios</h3><p class="v-a">Identificamos aliados y compradores, y estructuramos acuerdos que se sostienen.</p><div class="v-b"><p class="res">Llegue a la reunión con quien decide.</p><p class="inc"><b>Incluye</b>Identificación y perfil de distribuidores, aliados o compradores; contacto en su nombre; agenda de reuniones.</p><p class="inc"><b>Recibe</b>Una lista corta de contrapartes interesadas, con su perfil y nivel de interés.</p></div><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios"><img src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">03</span><h3>Relaciones institucionales y proyectos público-privados</h3><p class="v-a">Qué entidad decide, qué proceso corresponde y cómo presentar la iniciativa.</p><div class="v-b"><p class="res">Presente su iniciativa a la entidad correcta, por el camino correcto.</p><p class="inc"><b>Incluye</b>Entidades con competencia, prioridades públicas, mecanismo formal aplicable y preparación de la presentación.</p><p class="inc"><b>Recibe</b>Una ruta institucional: a quién acudir, cómo y en qué orden.</p></div><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
+      <a class="svcard" href="#servicios-instituciones"><img src="https://images.unsplash.com/photo-1645932691293-7befeb2d4d07?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy"><span class="n">04</span><h3>Misiones comerciales y atracción de inversión</h3><p class="v-a">Agendas, delegaciones y encuentros con contrapartes que pueden decidir.</p><div class="v-b"><p class="res">Agendas con contrapartes que pueden decidir, no visitas de cortesía.</p><p class="inc"><b>Incluye</b>Selección de contrapartes, agenda, logística y acompañamiento en el terreno.</p><p class="inc"><b>Recibe</b>Un informe con la reacción del mercado y los contactos para el seguimiento.</p></div><span class="more">Ver servicio <b aria-hidden="true">→</b></span></a>
     </div>
   </div></div>
 
   <!-- NUESTRA RED: solo logos. Reemplazar src y alt de cada imagen por el logo y el nombre real del aliado (con su autorización) -->
   <section class="red-aliados" id="nuestra-red" aria-labelledby="red-t"><div class="wrap">
     <h2 id="red-t">Nuestra red</h2>
-    <p class="intro-red">Trabajamos junto a firmas aliadas y especialistas independientes en distintos países y sectores, que integramos a cada proyecto según lo que necesita el cliente.</p>
+    <p class="intro-red v-a">Trabajamos junto a firmas aliadas y especialistas independientes en distintos países y sectores, que integramos a cada proyecto según lo que necesita el cliente.</p>
+    <div class="v-b">
+      <p class="lead-red">Una red de firmas independientes, coordinada por un solo interlocutor.</p>
+      <p class="intro-red">Cuando su proyecto requiere servicios especializados en otro país —por ejemplo, [ÁMBITO 1] o [ÁMBITO 2]—, Alhena Skat Group los coordina a través de firmas aliadas independientes. Usted mantiene un solo interlocutor y cada firma responde por su propio trabajo.</p>
+    </div>
     <ul class="logos" role="list">
       <li class="logo-tile"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Ctext x='100' y='46' text-anchor='middle' font-family='Arial' font-size='14' fill='%235B5F6B'%3E[LOGO 1]%3C/text%3E%3C/svg%3E" alt="[NOMBRE DEL ALIADO 1]" width="200" height="80" loading="lazy"></li>
       <li class="logo-tile"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='80'%3E%3Ctext x='100' y='46' text-anchor='middle' font-family='Arial' font-size='14' fill='%235B5F6B'%3E[LOGO 2]%3C/text%3E%3C/svg%3E" alt="[NOMBRE DEL ALIADO 2]" width="200" height="80" loading="lazy"></li>
@@ -792,7 +808,7 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
 
   const fonts={cg:'"Cormorant Garamond",Georgia,serif',lb:'"Libre Baskerville",Georgia,serif',ms:'Montserrat,sans-serif',al:'Alice,Georgia,serif'};
-  document.querySelector('.fopts:not(.copts):not(.hopts)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.documentElement.dataset.hf=b.dataset.f;document.querySelectorAll('.fopts:not(.copts):not(.hopts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  document.querySelector('.fopts:not(.copts):not(.hopts):not(.topts)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.documentElement.dataset.hf=b.dataset.f;document.querySelectorAll('.fopts:not(.copts):not(.hopts):not(.topts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 
   // Portada con ondas (canvas): campo denso de líneas onduladas (referencia Pexels) que dibuja en relieve la «A» del logo
   (()=>{const cv=document.getElementById('waves'),ctx=cv.getContext('2d');let w,h,t=0,run=false,raf;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -815,6 +831,8 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
   })();
   document.querySelector('.hopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.h;document.documentElement.classList.toggle('ov',m!=='foto');document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');document.getElementById('hero-foto').hidden=m!=='foto';document.getElementById('hero-ondas').hidden=m!=='ondas';window.__waves(m==='ondas');document.querySelectorAll('.hopts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
   {const m=(location.search.match(/portada=(ondas)/)||[])[1];if(m)document.querySelector('.hopts button[data-h='+m+']').click();}
+  document.querySelector('.topts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.dataset.tx=b.dataset.t;document.querySelectorAll('.topts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  if(/texto=propuesto/.test(location.search))document.querySelector('.topts button[data-t=b]').click();
   document.querySelectorAll('form.nl').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const c=f.querySelector('input[type=checkbox]'); f.querySelector('.note').textContent = c && !c.checked ? 'Para suscribirse, acepte el aviso de privacidad.' : 'Vista previa: la suscripción se activará al publicar el sitio.'; }));
   document.getElementById('cform').addEventListener('submit', e => { e.preventDefault(); const miss = ['f-n','f-a','f-c'].some(id => !document.getElementById(id).value.trim()); const np = !document.getElementById('f-p').checked; document.getElementById('csent').textContent = miss ? 'Complete los campos marcados con asterisco.' : (np ? 'Para enviar el mensaje, acepte el aviso de privacidad.' : 'Vista previa: este mensaje no se envió.'); });
 }

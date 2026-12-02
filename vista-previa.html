@@ -402,10 +402,17 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
 .chk{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5}
 .chk input{width:18px!important;height:18px;min-height:0!important;margin-top:2px;flex:none;accent-color:var(--navy)}
 .chk a{color:inherit;text-decoration:underline}
+
+/* ---- v13: par de fotos lado a lado y más grande ---- */
+.intro-pair{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)!important;max-width:1320px}
+.intro-pair .pair .p2{margin-top:0}
+.intro-pair .pair{gap:14px}
+.intro-pair .pair .im{aspect-ratio:4/5.4}
+@media(max-width:900px){.intro-pair{grid-template-columns:minmax(0,1fr)!important}.intro-pair .pair{max-width:none}}
 </style>
 </head>
 <body>
-<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="red" aria-pressed="false">Red</button></span></div>
+<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button></span></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="Alhena Skat Group, inicio">
@@ -436,15 +443,6 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
   </div>
   <div id="hero-ondas" class="hero-ondas" hidden>
     <canvas id="waves" aria-hidden="true"></canvas>
-    <div class="wrap">
-      <span class="rule" aria-hidden="true"></span>
-      <h1>Conectamos empresas e instituciones con oportunidades de negocio e inversión en el corredor Canadá–América Latina.</h1>
-    </div>
-    <button class="down" type="button" aria-label="Bajar a la siguiente sección" onclick="document.getElementById('corredor').scrollIntoView({behavior:'smooth'})"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-  </div>
-
-  <div id="hero-red" class="hero-ondas hero-red" hidden>
-    <canvas id="mesh" aria-hidden="true"></canvas>
     <div class="wrap">
       <span class="rule" aria-hidden="true"></span>
       <h1>Conectamos empresas e instituciones con oportunidades de negocio e inversión en el corredor Canadá–América Latina.</h1>
@@ -483,7 +481,7 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
     </div>
   </div></div>
 
-  <div class="band"><div class="wrap split2">
+  <div class="band"><div class="wrap split2 intro-pair">
     <div>
       <p class="intro">Somos una firma de desarrollo de negocios y relaciones institucionales con base en Panamá. Identificamos socios, establecemos contacto con quienes toman las decisiones, estructuramos alianzas y acompañamos las negociaciones hasta que las oportunidades se convierten en acuerdos y proyectos concretos.</p>
       <div class="row"><a class="btn" href="#servicios">Nuestros servicios</a></div>
@@ -815,33 +813,8 @@ html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));paddi
    window.__waves=on=>{if(on){size();if(still){t=1100;draw()}else{run=true;loop()}}else{run=false;cancelAnimationFrame(raf)}};
    addEventListener('resize',()=>{if(!document.getElementById('hero-ondas').hidden){size();draw()}});
   })();
-  // Portada con red triangular (canvas)
-  (()=>{const cv=document.getElementById('mesh'),ctx=cv.getContext('2d');let w,h,t=0,run=false,raf;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   const C=15,R=10,P=[];let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-   for(let j=0;j<=R;j++)for(let i=0;i<=C;i++)P.push({u:(i+(rnd()-.5)*.8)/C,v:(j+(rnd()-.5)*.8)/R,a:.6+rnd()*.8,s1:.004+rnd()*.006,s2:.004+rnd()*.006,s3:.006+rnd()*.008,p1:rnd()*6.3,p2:rnd()*6.3,p3:rnd()*6.3});
-   const E=[];const id=(i,j)=>j*(C+1)+i;for(let j=0;j<=R;j++)for(let i=0;i<=C;i++){if(i<C)E.push([id(i,j),id(i+1,j)]);if(j<R)E.push([id(i,j),id(i,j+1)]);if(i<C&&j<R)E.push((i+j)%2?[id(i,j),id(i+1,j+1)]:[id(i+1,j),id(i,j+1)])}
-   const size=()=>{const r=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0)};
-   // Símbolo «A» del logo (caja 0–100): se forma y se disuelve lentamente dentro de la red
-   const AS=[[0,100,50,0],[50,0,100,100],[100,100,80,100],[80,100,40,20],[20,60,60,60]];
-   const near=(px,py,S)=>{let best=[1e9,0,0];S.forEach(([x1,y1,x2,y2])=>{const dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy;let u=((px-x1)*dx+(py-y1)*dy)/L;u=Math.max(0,Math.min(1,u));const nx=x1+u*dx,ny=y1+u*dy,d=Math.hypot(px-nx,py-ny);if(d<best[0])best=[d,nx,ny]});return best};
-   const draw=()=>{ctx.clearRect(0,0,w,h);const W=w*1.25,H=h*1.25,ox=-w*.12,oy=-h*.12,A=Math.min(w,h)*.035;
-     const mob=w<760,sz=(mob?.5:.7)*h,bx=(mob?.5*w:.79*w)-sz/2,by=h*(mob?.56:.54)-sz/2;
-     const S=AS.map(([x1,y1,x2,y2])=>[bx+x1/100*sz,by+y1/100*sz,bx+x2/100*sz,by+y2/100*sz]);
-     const br=.5+.5*Math.sin(t*.0045-1.2),k=.15+.75*br*br,R=sz*.16,amp=mob?.55:1;
-     const q=P.map(p=>{let x=ox+p.u*W+Math.sin(t*p.s1+p.p1)*A*p.a,y=oy+p.v*H+Math.cos(t*p.s2+p.p2)*A*p.a;const [d,nx,ny]=near(x,y,S);let on=0;if(d<R){const f=k*(1-d/R);x+=(nx-x)*f;y+=(ny-y)*f;on=f}return{x,y,z:Math.sin(t*p.s3+p.p3),on}});
-     ctx.lineWidth=1;E.forEach(([m,n])=>{const A1=q[m],B=q[n];const z=(A1.z+B.z)/2;const fade=Math.max(.12,Math.min(1,((A1.y+B.y)/2)/(h*.3)));const glow=Math.min(A1.on,B.on)*.5*amp;const al=((.05+.3*((z+1)/2)**2)+glow)*fade;if(al<.01)return;ctx.strokeStyle=`rgba(225,235,255,${Math.min(.85,al).toFixed(3)})`;ctx.beginPath();ctx.moveTo(A1.x,A1.y);ctx.lineTo(B.x,B.y);ctx.stroke()});
-     // trazo de la A: puntos sobre el símbolo unidos entre sí y a la red
-     const pts=[];S.forEach(([x1,y1,x2,y2])=>{const n=Math.max(2,Math.round(Math.hypot(x2-x1,y2-y1)/(sz*.09)));for(let i=0;i<=n;i++){const u=i/n,j=Math.sin(t*.01+i*1.7+x1)*2;pts.push({x:x1+(x2-x1)*u+j,y:y1+(y2-y1)*u-j,s:i===0})}});
-     const aA=(.06+.5*br*br)*amp;ctx.strokeStyle=`rgba(235,242,255,${aA.toFixed(3)})`;ctx.lineWidth=1.2;ctx.beginPath();pts.forEach((p,i)=>{p.s?ctx.moveTo(p.x,p.y):ctx.lineTo(p.x,p.y)});ctx.stroke();
-     ctx.lineWidth=1;pts.forEach(p=>{let b1=null,d1=1e9;q.forEach(g=>{const d=(g.x-p.x)**2+(g.y-p.y)**2;if(d<d1){d1=d;b1=g}});if(b1&&d1<(sz*.2)**2){ctx.strokeStyle=`rgba(225,235,255,${(aA*.45).toFixed(3)})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(b1.x,b1.y);ctx.stroke()}
-       ctx.fillStyle=`rgba(255,255,255,${Math.min(.9,aA*1.4).toFixed(3)})`;ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,6.3);ctx.fill()});
-     q.forEach(p=>{if(p.z>.75){const fade=Math.min(1,p.y/(h*.3));ctx.fillStyle=`rgba(255,255,255,${(.5*(p.z-.75)*4*fade).toFixed(3)})`;ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,6.3);ctx.fill()}})};
-   const loop=()=>{t+=1;draw();if(run)raf=requestAnimationFrame(loop)};
-   window.__mesh=on=>{if(on){size();if(still){draw()}else{run=true;loop()}}else{run=false;cancelAnimationFrame(raf)}};
-   addEventListener('resize',()=>{if(!document.getElementById('hero-red').hidden){size();draw()}});
-  })();
-  document.querySelector('.hopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.h;document.documentElement.classList.toggle('ov',m!=='foto');document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');document.getElementById('hero-foto').hidden=m!=='foto';document.getElementById('hero-ondas').hidden=m!=='ondas';document.getElementById('hero-red').hidden=m!=='red';window.__waves(m==='ondas');window.__mesh(m==='red');document.querySelectorAll('.hopts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
-  {const m=(location.search.match(/portada=(ondas|red)/)||[])[1];if(m)document.querySelector('.hopts button[data-h='+m+']').click();}
+  document.querySelector('.hopts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.h;document.documentElement.classList.toggle('ov',m!=='foto');document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');document.getElementById('hero-foto').hidden=m!=='foto';document.getElementById('hero-ondas').hidden=m!=='ondas';window.__waves(m==='ondas');document.querySelectorAll('.hopts button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  {const m=(location.search.match(/portada=(ondas)/)||[])[1];if(m)document.querySelector('.hopts button[data-h='+m+']').click();}
   document.querySelectorAll('form.nl').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const c=f.querySelector('input[type=checkbox]'); f.querySelector('.note').textContent = c && !c.checked ? 'Para suscribirse, acepte el aviso de privacidad.' : 'Vista previa: la suscripción se activará al publicar el sitio.'; }));
   document.getElementById('cform').addEventListener('submit', e => { e.preventDefault(); const miss = ['f-n','f-a','f-c'].some(id => !document.getElementById(id).value.trim()); const np = !document.getElementById('f-p').checked; document.getElementById('csent').textContent = miss ? 'Complete los campos marcados con asterisco.' : (np ? 'Para enviar el mensaje, acepte el aviso de privacidad.' : 'Vista previa: este mensaje no se envió.'); });
 }

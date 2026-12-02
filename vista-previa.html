@@ -318,7 +318,9 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 .hero-red::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 70%,transparent) 0%,transparent 60%);pointer-events:none}
 
 /* ---- v9: ondas como campo de líneas ---- */
-#hero-ondas::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 75%,transparent) 0%,color-mix(in srgb,var(--navy) 35%,transparent) 55%,transparent 85%);pointer-events:none}
+#hero-ondas::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 88%,transparent) 0%,color-mix(in srgb,var(--navy) 70%,transparent) 42%,transparent 62%);pointer-events:none}
+#hero-ondas h1{max-width:min(760px,58vw)}
+@media(max-width:760px){#hero-ondas h1{max-width:none}#hero-ondas::before{background:color-mix(in srgb,var(--navy) 55%,transparent)}}
 #hero-ondas{background:var(--navy)}
 .hero-red h1{max-width:min(760px,58vw)}
 @media(max-width:760px){.hero-red h1{max-width:none}}
@@ -682,16 +684,23 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
   const fonts={cg:'"Cormorant Garamond",Georgia,serif',lb:'"Libre Baskerville",Georgia,serif',ms:'Montserrat,sans-serif',al:'Alice,Georgia,serif'};
   document.querySelector('.fopts:not(.copts):not(.hopts)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.querySelectorAll('.fopts:not(.copts):not(.hopts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 
-  // Portada con ondas (canvas): campo de líneas paralelas onduladas (inspirado en video de Pexels)
+  // Portada con ondas (canvas): campo denso de líneas onduladas (referencia Pexels) que dibuja en relieve la «A» del logo
   (()=>{const cv=document.getElementById('waves'),ctx=cv.getContext('2d');let w,h,t=0,run=false,raf;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const AS=[[0,100,50,0],[50,0,100,100],[100,100,80,100],[80,100,40,20],[20,60,60,60]];
+   const dist=(px,py,S)=>{let m=1e9;for(const [x1,y1,x2,y2] of S){const dx=x2-x1,dy=y2-y1,L=dx*dx+dy*dy;let u=((px-x1)*dx+(py-y1)*dy)/L;u=u<0?0:u>1?1:u;const d=Math.hypot(px-(x1+u*dx),py-(y1+u*dy));if(d<m)m=d}return m};
    const size=()=>{const r=devicePixelRatio||1;w=cv.clientWidth;h=cv.clientHeight;cv.width=w*r;cv.height=h*r;ctx.setTransform(r,0,0,r,0,0)};
-   const draw=()=>{ctx.clearRect(0,0,w,h);const n=Math.max(34,Math.round(h/13)),gap=h/n,A=gap*2.2,T=t*.006;ctx.lineWidth=1;
-     for(let l=-3;l<n+3;l++){const y0=l*gap;const fade=Math.min(1,Math.max(0,(y0-h*.04)/(h*.22)));if(fade<=0)continue;
-       ctx.strokeStyle=`rgba(220,232,255,${(.16*fade).toFixed(3)})`;ctx.beginPath();
-       for(let x=0;x<=w+8;x+=8){const dy=A*(Math.sin(x*.0042+y0*.006+T)+.6*Math.sin(x*.0019-y0*.009+T*1.3)+.35*Math.sin(x*.0071+y0*.004-T*.8));x?ctx.lineTo(x,y0+dy):ctx.moveTo(x,y0+dy)}
-       ctx.stroke()}};
+   const draw=()=>{ctx.clearRect(0,0,w,h);const n=Math.max(40,Math.round(h/11)),gap=h/n,A=gap*2.4,T=t*.006;
+     const mob=w<760,sz=(mob?.52:.74)*h,bx=(mob?.5*w:.75*w)-sz/2,by=h*.55-sz/2;
+     const S=AS.map(([x1,y1,x2,y2])=>[bx+x1/100*sz,by+y1/100*sz,bx+x2/100*sz,by+y2/100*sz]);
+     const br=.5+.5*Math.sin(t*.0045-1.2),k=(.25+.75*br*br)*(mob?.6:1),band=sz*.075;
+     for(let l=-3;l<n+3;l++){const y0=l*gap;const fade=Math.min(1,Math.max(0,(y0-h*.04)/(h*.2)));if(fade<=0)continue;
+       const P=[];for(let x=0;x<=w+6;x+=6){let y=y0+A*(Math.sin(x*.0042+y0*.006+T)+.6*Math.sin(x*.0019-y0*.009+T*1.3)+.35*Math.sin(x*.0071+y0*.004-T*.8));
+         const d=dist(x,y,S);let f=0;if(d<band){f=(1-d/band);f=f*f*k;y-=f*gap*1.8}P.push([x,y,f])}
+       ctx.lineWidth=1;ctx.strokeStyle=`rgba(225,235,255,${(.34*fade).toFixed(3)})`;ctx.beginPath();P.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();
+       ctx.lineWidth=1.6;for(let i=1;i<P.length;i++){const f=Math.max(P[i][2],P[i-1][2]);if(f>.04){ctx.strokeStyle=`rgba(255,255,255,${Math.min(.95,(.34+f*.7)*fade).toFixed(3)})`;ctx.beginPath();ctx.moveTo(P[i-1][0],P[i-1][1]);ctx.lineTo(P[i][0],P[i][1]);ctx.stroke()}}
+     }};
    const loop=()=>{t+=1;draw();if(run)raf=requestAnimationFrame(loop)};
-   window.__waves=on=>{if(on){size();if(still){draw()}else{run=true;loop()}}else{run=false;cancelAnimationFrame(raf)}};
+   window.__waves=on=>{if(on){size();if(still){t=1100;draw()}else{run=true;loop()}}else{run=false;cancelAnimationFrame(raf)}};
    addEventListener('resize',()=>{if(!document.getElementById('hero-ondas').hidden){size();draw()}});
   })();
   // Portada con red triangular (canvas)

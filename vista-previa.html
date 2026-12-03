@@ -576,6 +576,24 @@ html.altu .hero-video video{filter:grayscale(1)}
 html.altu .svcard,html.altu .pair figure{filter:grayscale(1)}
 /* v24 Newsreader como emulación de Victor Serif */
 html[data-hf=nr] :is(h1,h2,.h1,.h2,.final h2,.method .side h2,.splith span,.ct-h){font-weight:300!important;letter-spacing:-.025em}
+/* v25 pilares estilo Altufan Ulu + pie con fuente fija */
+.pilares .pil-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);align-items:start;margin-bottom:clamp(28px,4vw,48px)}
+.pilares .pil-head .eb{margin:10px 0 0}
+.pilares .pil-head h2{font-size:clamp(28px,3.4vw,46px);line-height:1.15;font-weight:400;margin:0}
+.pilares .ej{display:block;margin-top:8px;font-size:10px;letter-spacing:.08em;opacity:.6;text-transform:none}
+.pil-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pil{position:relative;aspect-ratio:3/4.3;overflow:hidden;background:#111}
+.pil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:transform .8s ease}
+.pil:hover img{transform:scale(1.04)}
+.pil::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.72) 100%)}
+.pil-n{position:absolute;top:22px;right:26px;z-index:1;font:600 clamp(40px,4.4vw,64px)/1 Montserrat,sans-serif;color:rgba(255,255,255,.55)}
+.pil-t{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:clamp(22px,2.6vw,36px)}
+.pil-t h3{font-family:var(--hf)!important;font-weight:400!important;font-size:clamp(22px,2vw,30px)!important;line-height:1.12;text-transform:uppercase;letter-spacing:.01em;color:#fff!important;margin:0 0 12px}
+.pil-t p{font-size:14px;line-height:1.55;color:rgba(255,255,255,.9)!important;margin:0}
+@media(max-width:900px){.pilares .pil-head{grid-template-columns:1fr}.pil-grid{grid-template-columns:1fr}.pil{aspect-ratio:4/5}}
+html body footer .foot h3{font-family:Montserrat,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase}
+html.altu body footer .foot h3{font-family:Inter,sans-serif!important}
+html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!important}
 </style>
 </head>
 <body>
@@ -665,6 +683,15 @@ html[data-hf=nr] :is(h1,h2,.h1,.h2,.final h2,.method .side h2,.splith span,.ct-h
     <div class="pair">
       <figure class="p1 rot" aria-label="Panamá: ciudad, logística, agroindustria, energía renovable y cultura"><div class="im"><img src="https://images.unsplash.com/photo-1773424216455-a936cba886c3?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Ciudad" loading="eager" class="on"><img src="https://images.unsplash.com/photo-1641176716788-d4816a66dc6d?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Logística" loading="lazy"><img src="https://images.unsplash.com/photo-1670758611084-e216510c5433?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Agroindustria" loading="lazy"><img src="https://images.unsplash.com/photo-1508791290064-c27cc1ef7a9a?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Energía renovable" loading="lazy"><img src="https://images.unsplash.com/photo-1793925530190-8b1a8e866a71?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Cultura" loading="lazy"></div><figcaption><span>01</span>Panamá · <em>Ciudad</em></figcaption></figure>
       <figure class="p2 rot" aria-label="Canadá: ciudad, puertos, minería, energía y agricultura"><div class="im"><img src="https://images.unsplash.com/photo-1559682468-a6a29e7d9517?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Ciudad" loading="eager" class="on"><img src="https://images.unsplash.com/photo-1671463347231-f77794c9156c?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Puertos" loading="lazy"><img src="https://images.unsplash.com/photo-1776012203102-a024822685cc?auto=format&fit=crop&w=900&h=1200&q=75" alt="" data-s="Minería" loading="lazy"><img src="https://images.unsplash.com/photo-1708738793054-32b71e3fc822?auto=format&fit=crop&w=900&h=1200&q=75" alt="Satélites en órbita sobre la Tierra (imagen ilustrativa)" data-s="Aeroespacial" loading="lazy"><img src="https://images.unsplash.com/photo-1470072768013-bf9532016c10?auto=format&fit=crop&w=900&h=1200&q=75" alt="Manos sosteniendo arándanos recién cosechados (imagen ilustrativa)" data-s="Agroalimentos" loading="lazy"></div><figcaption><span>02</span>Canadá · <em>Ciudad</em></figcaption></figure>
+    </div>
+  </div></div>
+
+  <div class="band pilares"><div class="wrap">
+    <div class="pil-head"><p class="eb">¿Por qué Alhena Skat? <span class="ej">«Ejemplo» · texto por aprobar</span></p><h2>Ordenamos cada decisión con análisis, criterio y seguimiento hasta el acuerdo.</h2></div>
+    <div class="pil-grid">
+      <article class="pil"><img src="https://images.unsplash.com/photo-1773424216455-a936cba886c3?auto=format&fit=crop&w=800&h=1100&q=70" alt="Torres de la Ciudad de Panamá (imagen ilustrativa)" loading="lazy"><span class="pil-n" aria-hidden="true">01</span><div class="pil-t"><h3>Un solo interlocutor</h3><p>Una persona responsable de su proyecto, desde el diagnóstico hasta el acuerdo firmado.</p></div></article>
+      <article class="pil"><img src="https://images.unsplash.com/photo-1559682468-a6a29e7d9517?auto=format&fit=crop&w=800&h=1100&q=70" alt="Centro de Montreal (imagen ilustrativa)" loading="lazy"><span class="pil-n" aria-hidden="true">02</span><div class="pil-t"><h3>Conocimiento institucional</h3><p>Entendemos cómo evalúan y deciden las entidades públicas y privadas a ambos lados del corredor.</p></div></article>
+      <article class="pil"><img src="https://images.unsplash.com/photo-1641176716788-d4816a66dc6d?auto=format&fit=crop&w=800&h=1100&q=70" alt="Canal de Panamá (imagen ilustrativa)" loading="lazy"><span class="pil-n" aria-hidden="true">03</span><div class="pil-t"><h3>Trabajo propio, red de expertos</h3><p>Dirigimos y ejecutamos el trabajo central de cada proyecto y nos apoyamos en una red de expertos.</p></div></article>
     </div>
   </div></div>
 

@@ -598,7 +598,7 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .page{transition:opacity .26s ease}
-body.pg-out .page.on{opacity:0}
+body.pg-out .page.on{animation:none;opacity:0}
 @keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .page.on{animation:pgIn .6s cubic-bezier(.2,.7,.2,1) both}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}

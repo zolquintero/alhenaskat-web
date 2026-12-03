@@ -516,10 +516,6 @@ html.acc footer{border-top:3px solid var(--acc)}
 /* v19 temas de color */
 html.acct :is(h1,h2):not(:is(.wash,.statement,.red-aliados,.contacto) *){color:var(--acc)}
 html.accbtn .btn:not(.ghost){background:var(--acc)!important;color:#112E33!important}
-html.leo .statement{background:#DFB199}
-html.leo .wash{background:#DDE4EC}
-html.leo .red-aliados{background:#E4DAD2}
-html.leo .contacto{background:#E6E5EC}
 html.inv{--line:rgba(var(--dkr),.16)}
 html.inv body :not(:is(.wash,.statement,.red-aliados,.contacto),:is(.wash,.statement,.red-aliados,.contacto) *,.preview,.preview *){color:var(--dk)!important}
 html.inv :is(.wash,.statement,.red-aliados,.contacto) *{color:#F3EEEA!important}
@@ -542,10 +538,20 @@ html.inv{--cc:var(--dk)}
 html.inv body .btn{background:var(--dk)!important;color:#DDD0C8!important}
 html.inv body .btn.ghost{background:transparent!important;color:var(--dk)!important}
 html.inv body .tline .num{color:transparent!important}
+/* v21 Léonard sin azul: secciones divididas por tono */
+html.leo .statement{background:#D97D64}
+html.leo .wash{background:#DDE4EC}
+html.leo .red-aliados{background:#DFB199}
+html.leo .contacto{background:#AFAEBC}
+html.leo.inv :is(.wash,.statement,.red-aliados,.contacto) *{color:var(--dk)!important}
+html.leo.inv :is(.wash,.statement,.red-aliados,.contacto) :is(h1,h2,h3,.eb){color:var(--dk)!important}
+html.leo.inv :is(.wash,.statement,.red-aliados,.contacto) .btn{background:var(--dk)!important;color:#F3EEEA!important}
+html.leo .tline .num{-webkit-text-stroke-color:#D97D64}
+html.leo footer{background:#AFAEBC}
 </style>
 </head>
 <body>
-<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="video" aria-pressed="false">Video</button></span><span class="fopts kopts">Color: <button type="button" data-k="281" aria-pressed="true"><i style="background:#00205B"></i>281 C</button><button type="button" data-k="beige" aria-pressed="false"><i style="background:#DDD0C8"></i><i style="background:#4A3426;margin-left:-9px"></i>Beige + chocolate</button><button type="button" data-k="ocre" aria-pressed="false"><i style="background:#DDD0C8"></i><i style="background:#7A5A2C;margin-left:-9px"></i>Beige + ocre</button><button type="button" data-k="grove" aria-pressed="false"><i style="background:#112E33"></i><i style="background:#FBCBBC;margin-left:-9px"></i>Grove Lust</button><button type="button" data-k="inno" aria-pressed="false"><i style="background:#112E33"></i><i style="background:#E66742;margin-left:-9px"></i><i style="background:#F2F0EC;margin-left:-9px"></i>Innotech</button><button type="button" data-k="leo" aria-pressed="false"><i style="background:#00205B"></i><i style="background:#D97D64;margin-left:-9px"></i><i style="background:#DFB199;margin-left:-9px"></i><i style="background:#DDE4EC;margin-left:-9px"></i>Léonard</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
+<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="video" aria-pressed="false">Video</button></span><span class="fopts kopts">Color: <button type="button" data-k="281" aria-pressed="true"><i style="background:#00205B"></i>281 C</button><button type="button" data-k="beige" aria-pressed="false"><i style="background:#DDD0C8"></i><i style="background:#3B332E;margin-left:-9px"></i>Beige + gris cálido</button><button type="button" data-k="grove" aria-pressed="false"><i style="background:#112E33"></i><i style="background:#FBCBBC;margin-left:-9px"></i>Grove Lust</button><button type="button" data-k="inno" aria-pressed="false"><i style="background:#112E33"></i><i style="background:#E66742;margin-left:-9px"></i><i style="background:#F2F0EC;margin-left:-9px"></i>Innotech</button><button type="button" data-k="leo" aria-pressed="false"><i style="background:#D1C1B4"></i><i style="background:#D97D64;margin-left:-9px"></i><i style="background:#AFAEBC;margin-left:-9px"></i><i style="background:#DDE4EC;margin-left:-9px"></i>Léonard</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="Alhena Skat Group, inicio">
@@ -985,7 +991,7 @@ html.inv body .tline .num{color:transparent!important}
   // Fotos rotativas por sector
   (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const figs=[...document.querySelectorAll('.pair .rot')];figs.forEach((f,k)=>{const im=[...f.querySelectorAll('img')],cap=f.querySelector('figcaption em');let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');cap.textContent=im[i].dataset.s},5000),k*2500)})})();
   // Comparar color de marca (281 C vs. morados)
-  {const K={'281':['#00205B','#ECEDF0','rgba(30,90,200,.45)','',''],'beige':['#DDD0C8','#4A3426','rgba(255,255,255,.55)','#4A3426','acc inv','#4A3426','74,52,38'],'ocre':['#DDD0C8','#7A5A2C','rgba(255,255,255,.55)','#7A5A2C','acc inv','#7A5A2C','122,90,44'],'grove':['#112E33','#F7ECE7','rgba(251,203,188,.22)','#FBCBBC','acc acct'],'inno':['#112E33','#F2F0EC','rgba(230,103,66,.28)','#E66742','acc accbtn'],'leo':['#00205B','#ECEDF0','rgba(217,125,100,.35)','#D97D64','acc leo']};
+  {const K={'281':['#00205B','#ECEDF0','rgba(30,90,200,.45)','',''],'beige':['#DDD0C8','#3B332E','rgba(255,255,255,.55)','#3B332E','acc inv','#3B332E','59,51,46'],'grove':['#112E33','#F7ECE7','rgba(251,203,188,.22)','#FBCBBC','acc acct'],'inno':['#112E33','#F2F0EC','rgba(230,103,66,.28)','#E66742','acc accbtn'],'leo':['#D1C1B4','#AFAEBC','rgba(221,228,236,.6)','#D97D64','acc inv leo','#3B332E','59,51,46']};
    const apply=k=>{const [n,g,gl,ac,cl,dk,dkr]=K[k];const r=document.documentElement;if(dk){r.style.setProperty('--dk',dk);r.style.setProperty('--dkr',dkr)}r.style.setProperty('--navy',n);r.style.setProperty('--gray',g);r.style.setProperty('--glow',gl);r.classList.remove('acc','inv','acct','accbtn','leo');if(ac){r.style.setProperty('--acc',ac);cl.split(' ').forEach(c=>r.classList.add(c))}else r.style.removeProperty('--acc');r.dataset.col=k;document.querySelectorAll('.kopts button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k)));};
    document.querySelector('.kopts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.k)});
    const m=(location.search.match(/color=(\w+)/)||[])[1];if(m&&K[m])apply(m);}

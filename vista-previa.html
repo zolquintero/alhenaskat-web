@@ -594,6 +594,31 @@ html[data-hf=nr] :is(h1,h2,.h1,.h2,.final h2,.method .side h2,.splith span,.ct-h
 html body footer .foot h3{font-family:Montserrat,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase}
 html.altu.altu body footer .foot h3{font-family:Inter,sans-serif!important}
 html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!important}
+/* v26 transiciones, scroll suave, apariciones, flechas, fotos que se alzan, foto de la fundadora */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.page{transition:opacity .26s ease}
+body.pg-out .page.on{opacity:0}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.page.on{animation:pgIn .6s cubic-bezier(.2,.7,.2,1) both}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.btn:not(.back)::after{content:"";display:inline-block;width:17px;height:10px;margin-left:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10'%3E%3Cpath d='M0 5h15.5M11.5 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10'%3E%3Cpath d='M0 5h15.5M11.5 1l4 4-4 4' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center/contain;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn.back::before{content:"";display:inline-block;width:17px;height:10px;margin-right:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10'%3E%3Cpath d='M17 5H1.5M5.5 1l-4 4 4 4' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center/contain;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 10'%3E%3Cpath d='M17 5H1.5M5.5 1l-4 4 4 4' fill='none' stroke='%23000' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat center/contain;transition:transform .35s}
+.btn:hover::after{transform:translateX(5px)}
+.btn.back:hover::before{transform:translateX(-5px)}
+header .btn::after{display:none}
+.btn:hover{opacity:1}
+:is(.pil,.svcard,.pair figure,.card){transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
+:is(.pil,.svcard,.pair figure,.card):hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.rv.in:is(.pil,.svcard,.pair figure,.card):hover{transform:translateY(-8px)}
+.about-f{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)!important;gap:clamp(28px,5vw,72px);align-items:center}
+.about-f .values{grid-column:1/-1}
+.f-photo{margin:0;aspect-ratio:4/5;overflow:hidden;background:#eee}
+.f-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+@media(max-width:900px){.about-f{grid-template-columns:1fr!important}.f-photo{max-width:420px}}
+html.altu .f-photo img{filter:none!important}
+@media (prefers-reduced-motion: reduce){.page.on{animation:none}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -846,7 +871,7 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
     <p>La opinión de Alhena Skat Group: qué vigilar y qué decisión conviene preparar.</p>
     <h3>Fuentes</h3>
     <p>Enlaces a las fuentes originales.</p>
-    <div class="row"><a class="btn ghost" href="#perspectivas">‹ Volver a Perspectivas</a><a class="btn" href="#contacto">Hablemos</a></div>
+    <div class="row"><a class="btn ghost back" href="#perspectivas">Volver a Perspectivas</a><a class="btn" href="#contacto">Hablemos</a></div>
   </div></div>
 </section>
 
@@ -870,7 +895,7 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
     <p>Entidades que una empresa debe conocer: promoción de inversión, ministerios, cámaras.</p>
     <h3>Últimas publicaciones sobre Panamá</h3>
     <p>Aquí aparecen automáticamente las publicaciones de Perspectivas etiquetadas con este país.</p>
-    <div class="row"><a class="btn ghost" href="#perspectivas">‹ Volver a Perspectivas</a></div>
+    <div class="row"><a class="btn ghost back" href="#perspectivas">Volver a Perspectivas</a></div>
   </div></div>
 </section>
 
@@ -881,7 +906,8 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
     <h1 class="h1">Una firma del corredor Canadá–América Latina</h1>
     <p class="lead" style="margin-top:20px">Combinamos inteligencia de mercado, estrategia comercial y trabajo con actores públicos y privados.</p>
   </div></div>
-  <div class="band"><div class="wrap about">
+  <div class="band"><div class="wrap about about-f">
+    <figure class="f-photo"><img src="fundadora.jpg" alt="Solange Quintero, fundadora de Alhena Skat Group" loading="lazy"></figure>
     <div>
       <p class="eb">Fundadora</p>
       <h2 class="h2">Solange Quintero</h2>
@@ -930,7 +956,7 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
       <div class="ct-book">
         <h2>¿Prefiere agendar directamente?</h2>
         <p>Reserve 30 minutos en mi calendario, sin intercambiar correos. Conversamos sobre lo que necesita y le digo cómo lo abordaría.</p>
-        <a class="btn" href="#contacto" aria-disabled="true">Ver horarios disponibles →</a>
+        <a class="btn" href="#contacto" aria-disabled="true">Ver horarios disponibles</a>
         <span class="pend">Vista previa: el enlace se activará cuando se configure la agenda.</span>
       </div>
       <aside class="ct-info">
@@ -1005,13 +1031,19 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
 
   const pages = ['inicio','servicios','sectores','perspectivas','articulo','ficha','nosotros','contacto','privacidad'];
   const nav = document.getElementById('nav'), menu = document.getElementById('menu');
+  let first=true;
   const show = () => {
     let h = location.hash.slice(1); if (h==='servicios-instituciones') h='servicios';
     const cur = pages.includes(h) ? h : 'inicio';
-    pages.forEach(p => document.getElementById('p-'+p).classList.toggle('on', p===cur));
+    const swap=()=>{pages.forEach(p => document.getElementById('p-'+p).classList.toggle('on', p===cur));document.body.classList.remove('pg-out');if(window.__rv)window.__rv();};
+    const prev=document.querySelector('.page.on');
+    if(!first && prev && prev.id!=='p-'+cur && !matchMedia('(prefers-reduced-motion: reduce)').matches){document.body.classList.add('pg-out');setTimeout(()=>{swap();after();},260);}else{swap();after();}
+    first=false;
+    function after(){
     nav.querySelectorAll('a').forEach(a => a.classList.toggle('cur', a.getAttribute('href')==='#'+(['articulo','ficha'].includes(cur)?'perspectivas':cur) && !a.classList.contains('btn')));
     nav.classList.remove('open'); menu.setAttribute('aria-expanded','false');
-    if (location.hash==='#servicios-instituciones') document.getElementById('servicios-instituciones').scrollIntoView(); else window.scrollTo(0,0);
+    if (location.hash==='#servicios-instituciones') document.getElementById('servicios-instituciones').scrollIntoView(); else { if(window.__lenis) window.__lenis.scrollTo(0,{immediate:true}); window.scrollTo(0,0); }
+    }
   };
   addEventListener('hashchange', show); show();
   const hdr=document.querySelector('header'); const onScroll=()=>hdr.classList.toggle('scrolled', scrollY>8); addEventListener('scroll', onScroll, {passive:true}); onScroll();
@@ -1053,6 +1085,16 @@ html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!im
   document.querySelectorAll('form.nl').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const c=f.querySelector('input[type=checkbox]'); f.querySelector('.note').textContent = c && !c.checked ? 'Para suscribirse, acepte el aviso de privacidad.' : 'Vista previa: la suscripción se activará al publicar el sitio.'; }));
   document.getElementById('cform').addEventListener('submit', e => { e.preventDefault(); const miss = ['f-n','f-c'].some(id => !document.getElementById(id).value.trim()); const np = !document.getElementById('f-p').checked; document.getElementById('csent').textContent = miss ? 'Complete los campos marcados con asterisco.' : (np ? 'Para enviar el mensaje, acepte el aviso de privacidad.' : 'Vista previa: este mensaje no se envió.'); });
 }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!still && window.Lenis){const l=new Lenis({duration:1.15,smoothWheel:true});window.__lenis=l;const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);}
+ const SEL='.page.on :is(h1,h2,.lead,.eb,.tline li,.svcard,.pil,.pair figure,.auds > *,.card,.logo-tile,.final .row,.values > div,.f-photo,.corr,.splith,.statement .row,.ct-grid > *)';
+ const io=('IntersectionObserver' in window)&&!still?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
+ window.__rv=()=>{if(!io)return;document.querySelectorAll(SEL).forEach((el,i)=>{if(el.closest('.preview')||el.classList.contains('in'))return;if(el.closest('.hero-video,.hero-ondas,#hero-foto'))return;el.classList.add('rv');io.observe(el)})};
+ window.__rv();})();
 </script>
 </body>
 </html>

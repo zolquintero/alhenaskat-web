@@ -303,7 +303,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 @media(max-width:600px){.svcards{grid-template-columns:1fr}.svcard{min-height:320px}}
 
 /* ---- v7: portada alternativa con ondas en movimiento (canvas) ---- */
-.hero-ondas{position:relative;min-height:calc(100vh - 84px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 75% 100%,rgba(30,90,200,.45),transparent 75%),var(--navy)}
+.hero-ondas{position:relative;min-height:calc(100vh - 84px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 75% 100%,var(--glow,rgba(30,90,200,.45)),transparent 75%),var(--navy)}
 .hero-ondas[hidden]{display:none}
 #waves{position:absolute;inset:0;width:100%;height:100%}
 .hero-ondas .wrap{position:relative;z-index:1;width:100%}
@@ -501,10 +501,15 @@ html[data-hf=lb] .hero-video h1{font-size:clamp(26px,3vw,44px);line-height:1.22}
 html.ov .hero-video{margin-top:calc(-1 * var(--hh,84px));padding-top:var(--hh,84px);min-height:100vh}
 @media(max-width:760px){.hero-video h1{max-width:none;font-size:clamp(28px,8vw,40px)}}
 @media(prefers-reduced-motion:reduce){.hero-video video{display:none}.hero-video{background:var(--navy) url(ondas-poster.jpg) center/cover}}
+
+/* ---- v17: comparar color de marca ---- */
+.kopts i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.7)}
+html[data-col]:not([data-col="281"]) .hero-video video{mix-blend-mode:luminosity;opacity:.9}
+.aliado:hover,.aliado:focus-within{box-shadow:0 10px 28px color-mix(in srgb,var(--navy) 10%,transparent)}
 </style>
 </head>
 <body>
-<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="video" aria-pressed="false">Video</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
+<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="al" aria-pressed="false">Alice (Looka)</button><button type="button" data-f="ms" aria-pressed="false">Montserrat</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="video" aria-pressed="false">Video</button></span><span class="fopts kopts">Color: <button type="button" data-k="281" aria-pressed="true"><i style="background:#00205B"></i>281 C</button><button type="button" data-k="2695" aria-pressed="false"><i style="background:#2E1A47"></i>2695 C</button><button type="button" data-k="2627" aria-pressed="false"><i style="background:#3C1053"></i>2627 C</button><button type="button" data-k="669" aria-pressed="false"><i style="background:#3F2A56"></i>669 C</button><button type="button" data-k="518" aria-pressed="false"><i style="background:#4B3048"></i>518 C</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="Alhena Skat Group, inicio">
@@ -916,7 +921,7 @@ html.ov .hero-video{margin-top:calc(-1 * var(--hh,84px));padding-top:var(--hh,84
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
 
   const fonts={cg:'"Cormorant Garamond",Georgia,serif',lb:'"Libre Baskerville",Georgia,serif',ms:'Montserrat,sans-serif',al:'Alice,Georgia,serif'};
-  document.querySelector('.fopts:not(.copts):not(.hopts):not(.topts)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.documentElement.dataset.hf=b.dataset.f;document.querySelectorAll('.fopts:not(.copts):not(.hopts):not(.topts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  document.querySelector('.fopts:not(.copts):not(.hopts):not(.topts):not(.kopts)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.documentElement.dataset.hf=b.dataset.f;document.querySelectorAll('.fopts:not(.copts):not(.hopts):not(.topts):not(.kopts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 
   // Portada con ondas (canvas): campo denso de líneas onduladas (referencia Pexels) que dibuja en relieve la «A» del logo
   (()=>{const cv=document.getElementById('waves'),ctx=cv.getContext('2d');let w,h,t=0,run=false,raf;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -943,6 +948,11 @@ html.ov .hero-video{margin-top:calc(-1 * var(--hh,84px));padding-top:var(--hh,84
   if(/texto=propuesto/.test(location.search))document.querySelector('.topts button[data-t=b]').click();
   // Fotos rotativas por sector
   (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const figs=[...document.querySelectorAll('.pair .rot')];figs.forEach((f,k)=>{const im=[...f.querySelectorAll('img')],cap=f.querySelector('figcaption em');let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');cap.textContent=im[i].dataset.s},5000),k*2500)})})();
+  // Comparar color de marca (281 C vs. morados)
+  {const K={'281':['#00205B','#ECEDF0','rgba(30,90,200,.45)'],'2695':['#2E1A47','#EEECF1','rgba(120,80,190,.40)'],'2627':['#3C1053','#EFEBF1','rgba(140,60,190,.40)'],'669':['#3F2A56','#EEECF1','rgba(130,95,190,.40)'],'518':['#4B3048','#F0ECEF','rgba(170,95,160,.40)']};
+   const apply=k=>{const [n,g,gl]=K[k];const r=document.documentElement;r.style.setProperty('--navy',n);r.style.setProperty('--gray',g);r.style.setProperty('--glow',gl);r.dataset.col=k;document.querySelectorAll('.kopts button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k)));};
+   document.querySelector('.kopts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.k)});
+   const m=(location.search.match(/color=(\d+)/)||[])[1];if(m&&K[m])apply(m);}
   document.querySelectorAll('form.nl').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); const c=f.querySelector('input[type=checkbox]'); f.querySelector('.note').textContent = c && !c.checked ? 'Para suscribirse, acepte el aviso de privacidad.' : 'Vista previa: la suscripción se activará al publicar el sitio.'; }));
   document.getElementById('cform').addEventListener('submit', e => { e.preventDefault(); const miss = ['f-n','f-c'].some(id => !document.getElementById(id).value.trim()); const np = !document.getElementById('f-p').checked; document.getElementById('csent').textContent = miss ? 'Complete los campos marcados con asterisco.' : (np ? 'Para enviar el mensaje, acepte el aviso de privacidad.' : 'Vista previa: este mensaje no se envió.'); });
 }

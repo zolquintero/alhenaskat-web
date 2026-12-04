@@ -558,16 +558,16 @@ html.leo footer{background:#B9B8C6}
 footer,html footer{border-top:0!important}
 /* v23 Grove Lust invertido (petróleo/rosa) y Altufan Ulu */
 html.gl{--cc:#112E33}
-html.gl :is(.corredor,.card){background:#FBCBBC}
-html.gl body :not(:is(.wash,.statement,.red-aliados,.contacto,.corredor,.card),:is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) *,.preview,.preview *){color:#FBCBBC!important}
+html.gl :is(.corredor,.card){background:var(--pk,#EFE3DC)}
+html.gl body :not(:is(.wash,.statement,.red-aliados,.contacto,.corredor,.card),:is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) *,.preview,.preview *){color:var(--pk,#EFE3DC)!important}
 html.gl :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) *{color:#112E33!important}
 html.gl body .tline .num{color:transparent!important}
-html.gl body .btn:not(.ghost){background:#FBCBBC!important;color:#112E33!important}
-html.gl body :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) .btn:not(.ghost){background:#112E33!important;color:#FBCBBC!important}
-html.gl body .btn.ghost{background:transparent!important;color:#FBCBBC!important;border-color:#FBCBBC!important}
+html.gl body .btn:not(.ghost){background:var(--pk,#EFE3DC)!important;color:#112E33!important}
+html.gl body :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) .btn:not(.ghost){background:#112E33!important;color:var(--pk,#EFE3DC)!important}
+html.gl body .btn.ghost{background:transparent!important;color:var(--pk,#EFE3DC)!important;border-color:var(--pk,#EFE3DC)!important}
 html.gl body :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) .btn.ghost{color:#112E33!important;border-color:#112E33!important}
-html.gl .ct-book,html.gl .ct-book *{color:#FBCBBC!important}
-html.gl .ct-book .btn{background:#FBCBBC!important;color:#112E33!important}
+html.gl .ct-book,html.gl .ct-book *{color:var(--pk,#EFE3DC)!important}
+html.gl .ct-book .btn{background:var(--pk,#EFE3DC)!important;color:#112E33!important}
 html.gl .ct-form :is(input,select,textarea){border-color:#112E33}
 html.altu body :not(.preview,.preview *){font-family:Inter,system-ui,sans-serif}
 html.altu :is(h1,h2,h3,.svcrow h3,.pathrow h3,.splith span,.questions li,.tline .num,.svcard h3,.lead-red,.ct-h,.ct-book h2,.h1,.h2){font-family:var(--hf)!important}
@@ -654,7 +654,7 @@ header nav a{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px!impo
 .totop svg{width:14px;height:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .totop:hover svg{transform:translateY(-4px)}
 .totop:focus-visible{outline:2px solid #fff;outline-offset:3px}
-html.gl .totop{background:#FBCBBC;color:#112E33;border-color:#112E33}
+html.gl .totop{background:var(--pk,#EFE3DC);color:#112E33;border-color:#112E33}
 html.begbtn .totop{background:#DDD0C8;color:#3B332E;border-color:#3B332E}
 html :where(h1,h2,h3,.h1,.h2) :where(span,em,strong,b,i,a){font-family:inherit!important}
 /* v29 cambios 3 dic (noche) */
@@ -879,6 +879,16 @@ html,body{overflow-x:clip}
  .band{padding:clamp(48px,12vw,64px) 0}
  .svlist li{grid-template-columns:30px 1fr!important}
 }
+/* v42 idiomas: en escritorio bajan como recuadros iguales al botón */
+@media(min-width:901px){
+ header .lang-m{min-width:0!important;width:100%;left:0;right:0;top:100%!important;padding:0!important;background:none!important;border:0!important;transform:none!important}
+ header .lang-m li:has(a[aria-current]){display:none}
+ header .lang-m a{display:block;margin-top:6px;padding:9px 14px!important;text-align:center;font:500 13px Inter,sans-serif!important;letter-spacing:.12em!important;color:#fff!important;background:var(--navy)!important;border:1px solid rgba(255,255,255,.6)!important;opacity:0;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease,background .2s,color .2s}
+ header .lang:is(:hover,:focus-within,.open) .lang-m a{opacity:1;transform:none}
+ header .lang:is(:hover,:focus-within,.open) .lang-m li:nth-child(3) a{transition-delay:.06s}
+ header .lang-m a:hover{background:#fff!important;color:var(--navy)!important;border-color:#fff!important}
+ header .lang::after{height:10px}
+}
 </style>
 <style>.preview{display:none!important}
 .ct-mail{background:#fff;border-radius:14px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
@@ -888,37 +898,37 @@ html,body{overflow-x:clip}
 .ct-mail .btn{color:var(--navy)!important;border-color:var(--navy)!important;text-transform:none;font-size:16px}
 </style><meta content="Développement des affaires et entrée sur les marchés dans le corridor Canada–Amérique latine. Intelligence de marché sur mesure, sources primaires et connaissance institutionnelle." name="description"/><style>@media(max-width:900px){nav#nav .lang-m .ln{display:none}}</style></head>
 <body>
-<div aria-label="Opciones de la vista previa" class="preview" role="group"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts hopts">Portada: <button aria-pressed="true" data-h="foto" type="button">Foto</button><button aria-pressed="false" data-h="ondas" type="button">Ondas</button><button aria-pressed="false" data-h="video" type="button">Video</button></span><span class="fopts kopts">Color: <button aria-pressed="true" data-k="281" type="button"><i style="background:#00205B"></i>281 C</button><button aria-pressed="false" data-k="beige" type="button"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button aria-pressed="false" data-k="grove" type="button"><i style="background:#112E33"></i><i style="background:#FBCBBC;margin-left:-9px"></i>Grove Lust</button><button aria-pressed="false" data-k="altu" type="button"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button aria-pressed="true" data-t="a" type="button">Actual</button><button aria-pressed="false" data-t="b" type="button">Propuesto</button></span></div>
+<div aria-label="ES · EN · FR" class="preview" role="group"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts hopts">Portada: <button aria-pressed="true" data-h="foto" type="button">Foto</button><button aria-pressed="false" data-h="ondas" type="button">Ondas</button><button aria-pressed="false" data-h="video" type="button">Video</button></span><span class="fopts kopts">Color: <button aria-pressed="true" data-k="281" type="button"><i style="background:#00205B"></i>281 C</button><button aria-pressed="false" data-k="beige" type="button"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button aria-pressed="false" data-k="grove" type="button"><i style="background:#112E33"></i><i style="background:#EFE3DC;margin-left:-9px"></i>Grove Lust</button><button aria-pressed="false" data-k="altu" type="button"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button aria-pressed="true" data-t="a" type="button">Actual</button><button aria-pressed="false" data-t="b" type="button">Propuesto</button></span></div>
 <header>
 <div class="wrap bar">
-<a aria-label="Alhena Skat Group, accueil" class="logo" href="#inicio">
+<a aria-label="Alhena Skat Group, inicio" class="logo" href="#inicio">
 <svg aria-hidden="true" height="38" viewbox="-2 -2 104 104" width="38"><path d="M0 100 L50 0 L100 100 L80 100 L40 20 M20 60 H60" fill="none" stroke="currentColor" stroke-width="3.2"></path></svg>
 <span>Alhena Skat Group</span>
 </a>
-<button aria-expanded="false" aria-label="Ouvrir le menu" class="menu" id="menu"><svg aria-hidden="true" class="i-open" height="26" viewbox="0 0 24 24" width="26"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.3"></path></svg><svg aria-hidden="true" class="i-close" height="26" viewbox="0 0 24 24" width="26"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.3"></path></svg></button>
-<nav aria-label="Principal" id="nav">
+<button aria-expanded="false" aria-label="Alhena Skat Group, accueil" class="menu" id="menu"><svg aria-hidden="true" class="i-open" height="26" viewbox="0 0 24 24" width="26"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.3"></path></svg><svg aria-hidden="true" class="i-close" height="26" viewbox="0 0 24 24" width="26"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+<nav aria-label="Ouvrir le menu" id="nav">
 <a href="#servicios">Services</a>
 <a href="#sectores">Secteurs</a>
 <a href="#nosotros">À propos</a>
 <a class="nav-ct" href="#contacto">Contact</a>
-<div class="lang"><button aria-expanded="false" aria-haspopup="true" class="lang-b" type="button">FR</button><ul class="lang-m" role="menu"><li><a href="index.html" hreflang="es" role="menuitem">ES<span class="ln"> · Español</span></a></li><li><a href="en.html" hreflang="en" role="menuitem">EN<span class="ln"> · English</span></a></li><li><a aria-current="true" href="fr.html" hreflang="fr" role="menuitem">FR<span class="ln"> · Français</span></a></li></ul></div>
+<div class="lang"><button aria-expanded="false" aria-haspopup="true" class="lang-b" type="button">FR</button><ul class="lang-m" role="menu"><li><a href="index.html" hreflang="es" role="menuitem">ES</a></li><li><a href="en.html" hreflang="en" role="menuitem">EN</a></li><li><a aria-current="true" href="fr.html" hreflang="fr" role="menuitem">FR</a></li></ul></div>
 </nav>
 </div>
 </header>
 <main>
 <!-- INICIO -->
-<section aria-label="Accueil" class="page" id="p-inicio">
+<section aria-label="Principal" class="page" id="p-inicio">
 <div id="hero-foto">
 <div class="hero"><div class="wrap">
-<h1 class="h1 big">Nous mettons en relation entreprises et investisseurs avec des occasions d'affaires et d'expansion dans le corridor Canada–Amérique latine.</h1>
+<h1 class="h1 big">Conectamos empresas e inversionistas con oportunidades de negocio y expansión en el corredor Canadá–América Latina.</h1>
 </div></div>
-<figure class="photo wide img"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1744948970154-ba29775456bf?auto=format&amp;fit=crop&amp;w=2400&amp;q=80"/><figcaption>Panama · Photo : Christian Moncada, Unsplash</figcaption></figure>
+<figure class="photo wide img"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1744948970154-ba29775456bf?auto=format&amp;fit=crop&amp;w=2400&amp;q=80"/><figcaption>Nous mettons en relation entreprises et investisseurs avec des occasions d'affaires et d'expansion dans le corridor Canada–Amérique latine.</figcaption></figure>
 </div>
 <div class="hero-ondas" hidden="" id="hero-ondas">
 <canvas aria-hidden="true" id="waves"></canvas>
 <div class="wrap">
 <span aria-hidden="true" class="rule"></span>
-<h1>Nous mettons en relation entreprises et investisseurs avec des occasions d'affaires et d'expansion dans le corridor Canada–Amérique latine.</h1>
+<h1>Conectamos empresas e inversionistas con oportunidades de negocio y expansión en el corredor Canadá–América Latina.</h1>
 </div>
 <button aria-label="Bajar a la siguiente sección" class="down" onclick="document.getElementById('corredor').scrollIntoView({behavior:'smooth'})" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="18"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
@@ -926,90 +936,90 @@ html,body{overflow-x:clip}
 <video aria-hidden="true" id="vid" loop="" muted="" playsinline="" poster="ondas-poster.jpg" preload="none"><source data-src="ondas-281c.mp4" type="video/mp4"/></video>
 <div class="wrap">
 <span aria-hidden="true" class="rule"></span>
-<h1>Nous mettons en relation entreprises et investisseurs avec des occasions d'affaires et d'expansion dans le corridor Canada–Amérique latine.</h1>
+<h1>Conectamos empresas e inversionistas con oportunidades de negocio y expansión en el corredor Canadá–América Latina.</h1>
 </div>
 <button aria-label="Bajar a la siguiente sección" class="down" onclick="document.getElementById('corredor').scrollIntoView({behavior:'smooth'})" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="18"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
 <div class="corredor" id="corredor"><div class="wrap">
-<p class="eb">Le corridor</p>
-<div aria-hidden="true" class="splith"><span>Canada</span><i></i><span class="lt">Amérique latine</span></div>
+<p class="eb">Panama · Photo : Christian Moncada, Unsplash</p>
+<div aria-hidden="true" class="splith"><span>Le corridor</span><i></i><span class="lt">Canada</span></div>
 <svg aria-labelledby="corr-t" class="corr corr-h" role="img" viewbox="0 0 1000 300">
-<title id="corr-t">Diagramme : Alhena Skat Group relie le Canada et l'Amérique latine dans les deux sens.</title>
+<title id="corr-t">Amérique latine</title>
 <defs><pattern height="16" id="dots" patternunits="userSpaceOnUse" width="16"><circle cx="2" cy="2" fill="#00205B" fill-opacity=".14" r="1.2"></circle></pattern></defs>
 <rect fill="url(#dots)" height="300" width="1000"></rect>
 <path d="M170,170 Q500,10 830,170" fill="none" id="arc1" stroke="#00205B" stroke-width="2"></path>
 <path d="M830,190 Q500,330 170,190" fill="none" id="arc2" opacity=".55" stroke="#00205B" stroke-dasharray="4 7" stroke-width="1.5"></path>
 <circle fill="#00205B" r="6"><animatemotion dur="5s" repeatcount="indefinite"><mpath href="#arc1"></mpath></animatemotion></circle>
 <circle fill="#00205B" opacity=".6" r="5"><animatemotion begin="1.5s" dur="6s" repeatcount="indefinite"><mpath href="#arc2"></mpath></animatemotion></circle>
-<g><circle cx="170" cy="180" fill="#fff" r="58" stroke="#00205B" stroke-width="2"></circle><circle cx="170" cy="180" fill="none" r="74" stroke="#00205B" stroke-opacity=".25"></circle><text class="cn" text-anchor="middle" x="170" y="186">Canada</text></g>
-<g><circle cx="830" cy="180" fill="#00205B" r="58"></circle><circle cx="830" cy="180" fill="none" r="74" stroke="#00205B" stroke-opacity=".25"></circle><text class="cn w" text-anchor="middle" x="830" y="176">Amérique</text><text class="cn w" text-anchor="middle" x="830" y="200">latine</text></g>
-<text class="fl" text-anchor="middle" x="500" y="64">ENTREPRISES · INVESTISSEURS · MÉGAPROJETS · ALLIANCES · EXPORTATION</text>
+<g><circle cx="170" cy="180" fill="#fff" r="58" stroke="#00205B" stroke-width="2"></circle><circle cx="170" cy="180" fill="none" r="74" stroke="#00205B" stroke-opacity=".25"></circle><text class="cn" text-anchor="middle" x="170" y="186">Le corridor</text></g>
+<g><circle cx="830" cy="180" fill="#00205B" r="58"></circle><circle cx="830" cy="180" fill="none" r="74" stroke="#00205B" stroke-opacity=".25"></circle><text class="cn w" text-anchor="middle" x="830" y="176">Diagramme : Alhena Skat Group relie le Canada et l'Amérique latine dans les deux sens.</text><text class="cn w" text-anchor="middle" x="830" y="200">Amérique</text></g>
+<text class="fl" text-anchor="middle" x="500" y="64">latine</text>
 </svg>
 <svg aria-labelledby="corr-tv" class="corr corr-v" role="img" viewbox="0 0 360 560">
-<title id="corr-tv">Diagramme : Alhena Skat Group relie le Canada et l'Amérique latine dans les deux sens.</title>
+<title id="corr-tv">Amérique latine</title>
 <path d="M180,110 Q330,280 180,450" fill="none" id="arc3" stroke="#00205B" stroke-width="2"></path>
 <path d="M160,450 Q30,280 160,110" fill="none" id="arc4" opacity=".55" stroke="#00205B" stroke-dasharray="4 7" stroke-width="1.5"></path>
 <circle fill="#00205B" r="6"><animatemotion dur="5s" repeatcount="indefinite"><mpath href="#arc3"></mpath></animatemotion></circle>
 <circle fill="#00205B" opacity=".6" r="5"><animatemotion begin="1.5s" dur="6s" repeatcount="indefinite"><mpath href="#arc4"></mpath></animatemotion></circle>
-<circle cx="170" cy="80" fill="#fff" r="56" stroke="#00205B" stroke-width="2"></circle><text class="cn" text-anchor="middle" x="170" y="87">Canada</text>
-<circle cx="170" cy="480" fill="#00205B" r="56"></circle><text class="cn w" text-anchor="middle" x="170" y="474">Amérique</text><text class="cn w" text-anchor="middle" x="170" y="498">latine</text>
+<circle cx="170" cy="80" fill="#fff" r="56" stroke="#00205B" stroke-width="2"></circle><text class="cn" text-anchor="middle" x="170" y="87">Le corridor</text>
+<circle cx="170" cy="480" fill="#00205B" r="56"></circle><text class="cn w" text-anchor="middle" x="170" y="474">Diagramme : Alhena Skat Group relie le Canada et l'Amérique latine dans les deux sens.</text><text class="cn w" text-anchor="middle" x="170" y="498">Amérique</text>
 <text class="fl" opacity="0" text-anchor="middle" transform="rotate(-90 180 285)" x="180" y="285">.</text>
 </svg>
 <div class="sides">
-<div><b>Depuis le Canada</b><p>Entreprises et investisseurs à la recherche de marchés, de partenaires et de projets en Amérique latine.</p></div>
-<div><b>Depuis l'Amérique latine</b><p>Entreprises et institutions à la recherche d'acheteurs, d'alliés et d'investissements au Canada.</p></div>
+<div><b>ENTREPRISES · INVESTISSEURS · MÉGAPROJETS · ALLIANCES · EXPORTATION</b><p>Depuis le Canada</p></div>
+<div><b>Entreprises et investisseurs à la recherche de marchés, de partenaires et de projets en Amérique latine.</b><p>Depuis l'Amérique latine</p></div>
 </div>
-<p class="eb aud-eb">Qui nous accompagnons</p>
+<p class="eb aud-eb">Entreprises et institutions à la recherche d'acheteurs, d'alliés et d'investissements au Canada.</p>
 <div class="auds">
-<a class="aud" href="#servicios"><span class="aud-n">01</span><h3>Entreprises</h3><p>Elles veulent vendre dans un nouveau marché, trouver des distributeurs ou conclure des alliances.</p><span class="go">Services aux entreprises <b aria-hidden="true">→</b></span></a>
-<a class="aud" href="#servicios"><span class="aud-n">02</span><h3>Investisseurs</h3><p>Ils évaluent une occasion et ont besoin de contexte, de contreparties fiables et d'accompagnement.</p><span class="go">Services aux investisseurs <b aria-hidden="true">→</b></span></a>
-<a class="aud" href="#servicios-instituciones"><span class="aud-n">03</span><h3>Institutions</h3><p>Elles organisent des missions, cherchent des alliés ou attirent des investissements de l'autre côté du corridor.</p><span class="go">Services aux institutions <b aria-hidden="true">→</b></span></a>
+<a class="aud" href="#servicios"><span class="aud-n">01</span><h3>Qui nous accompagnons</h3><p>Entreprises</p><span class="go">Elles veulent vendre dans un nouveau marché, trouver des distributeurs ou conclure des alliances. <b aria-hidden="true">→</b></span></a>
+<a class="aud" href="#servicios"><span class="aud-n">02</span><h3>Services aux entreprises</h3><p>Investisseurs</p><span class="go">Ils évaluent une occasion et ont besoin de contexte, de contreparties fiables et d'accompagnement. <b aria-hidden="true">→</b></span></a>
+<a class="aud" href="#servicios-instituciones"><span class="aud-n">03</span><h3>Services aux investisseurs</h3><p>Institutions</p><span class="go">Elles organisent des missions, cherchent des alliés ou attirent des investissements de l'autre côté du corridor. <b aria-hidden="true">→</b></span></a>
 </div>
 </div></div>
 <div class="band"><div class="wrap split2 intro-pair">
 <div>
-<p class="intro">Nous sommes une firme de développement des affaires et d'entrée sur les marchés basée au Panama. Nous identifions des partenaires, établissons le contact avec les décideurs, structurons des alliances et accompagnons les négociations jusqu'à ce que les occasions deviennent des accords et des projets concrets.</p>
-<div class="row"><a class="btn" href="#servicios">Nos services</a></div>
+<p class="intro">Services aux institutions</p>
+<div class="row"><a class="btn" href="#servicios">Nous sommes une firme de développement des affaires et d'entrée sur les marchés basée au Panama. Nous identifions des partenaires, établissons le contact avec les décideurs, structurons des alliances et accompagnons les négociations jusqu'à ce que les occasions deviennent des accords et des projets concrets.</a></div>
 </div>
 <div class="pair">
-<figure aria-label="Panama : ville, logistique, agro-industrie, énergie renouvelable et culture" class="p1 rot"><div class="im"><img alt="" class="on" data-s="Ville" loading="eager" src="https://images.unsplash.com/photo-1773424216455-a936cba886c3?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Logistique" loading="lazy" src="https://images.unsplash.com/photo-1641176716788-d4816a66dc6d?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Agro-industrie" loading="lazy" src="https://images.unsplash.com/photo-1670758611084-e216510c5433?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Énergie renouvelable" loading="lazy" src="https://images.unsplash.com/photo-1508791290064-c27cc1ef7a9a?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Culture" loading="lazy" src="https://images.unsplash.com/photo-1793925530190-8b1a8e866a71?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/></div><figcaption><span>01</span>Panama · <em>Ville</em></figcaption></figure>
-<figure aria-label="Canada : ville, ports, mines, aérospatiale et agroalimentaire" class="p2 rot"><div class="im"><img alt="" class="on" data-s="Ville" loading="eager" src="https://images.unsplash.com/photo-1559682468-a6a29e7d9517?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Ports" loading="lazy" src="https://images.unsplash.com/photo-1671463347231-f77794c9156c?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Mines" loading="lazy" src="https://images.unsplash.com/photo-1776012203102-a024822685cc?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="Satellites en orbite autour de la Terre (image d'illustration)" data-s="Aérospatiale" loading="lazy" src="https://images.unsplash.com/photo-1708738793054-32b71e3fc822?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="Mains tenant des bleuets fraîchement cueillis (image d'illustration)" data-s="Agroalimentaire" loading="lazy" src="https://images.unsplash.com/photo-1470072768013-bf9532016c10?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/></div><figcaption><span>02</span>Canada · <em>Ville</em></figcaption></figure>
+<figure aria-label="Accueil" class="p1 rot"><div class="im"><img alt="" class="on" data-s="Ville" loading="eager" src="https://images.unsplash.com/photo-1773424216455-a936cba886c3?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Logistique" loading="lazy" src="https://images.unsplash.com/photo-1641176716788-d4816a66dc6d?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Agro-industrie" loading="lazy" src="https://images.unsplash.com/photo-1670758611084-e216510c5433?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Énergie renouvelable" loading="lazy" src="https://images.unsplash.com/photo-1508791290064-c27cc1ef7a9a?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Culture" loading="lazy" src="https://images.unsplash.com/photo-1793925530190-8b1a8e866a71?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/></div><figcaption><span>01</span>Nos services <em>Panama ·</em></figcaption></figure>
+<figure aria-label="Panama : ville, logistique, agro-industrie, énergie renouvelable et culture" class="p2 rot"><div class="im"><img alt="" class="on" data-s="Ville" loading="eager" src="https://images.unsplash.com/photo-1559682468-a6a29e7d9517?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Ports" loading="lazy" src="https://images.unsplash.com/photo-1671463347231-f77794c9156c?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="" data-s="Mines" loading="lazy" src="https://images.unsplash.com/photo-1776012203102-a024822685cc?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="Canada : ville, ports, mines, aérospatiale et agroalimentaire" data-s="Aérospatiale" loading="lazy" src="https://images.unsplash.com/photo-1708738793054-32b71e3fc822?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/><img alt="Satellites en orbite autour de la Terre (image d'illustration)" data-s="Agroalimentaire" loading="lazy" src="https://images.unsplash.com/photo-1470072768013-bf9532016c10?auto=format&amp;fit=crop&amp;w=900&amp;h=1200&amp;q=75"/></div><figcaption><span>02</span>Ville <em>Panama ·</em></figcaption></figure>
 </div>
 </div></div>
 <div class="band pilares"><div class="wrap"><div class="pil-wide">
-<div class="pil-head"><p class="eb">Pourquoi Alhena Skat Group?</p><h2>Une intelligence sur mesure, fondée sur des sources primaires et une connaissance des marchés publics et privés.</h2></div>
+<div class="pil-head"><p class="eb">Canada ·</p><h2>Pourquoi Alhena Skat Group?</h2></div>
 <div class="pil-grid">
-<article class="pil"><img alt="Équipe travaillant autour d'une table (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1637979910474-38e3ad8d5cab?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">01</span><div class="pil-t"><h3>Intelligence sur mesure</h3><p>Nous développons une intelligence de marché adaptée à la décision précise de chaque client. Nous ne vendons pas de rapports standardisés ni préfabriqués.</p></div></article>
-<article class="pil"><img alt="Deux professionnels en conversation (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1763739530672-4aadafbd81ff?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">02</span><div class="pil-t"><h3>Sources primaires</h3><p>Nous parlons directement aux acheteurs, partenaires et entités publiques qui détiennent l'information. Nous allons au-delà de la recherche documentaire.</p></div></article>
-<article class="pil"><img alt="Édifice institutionnel à colonnes (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1766050587907-f7440048278d?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">03</span><div class="pil-t"><h3>Connaissance institutionnelle</h3><p>Nous savons quelle entité est compétente, comment elle évalue et quel processus s'applique, au Canada et en Amérique latine.</p></div></article>
-<article class="pil"><img alt="Vidéoconférence avec plusieurs participants (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1766074903112-79661da9ab45?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">04</span><div class="pil-t"><h3>Trilingues, avec un réseau régional</h3><p>Nous travaillons en espagnol, en anglais et en français, depuis le Panama, avec des analystes en Amérique latine qui connaissent réellement leur marché local.</p></div></article>
+<article class="pil"><img alt="Mains tenant des bleuets fraîchement cueillis (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1637979910474-38e3ad8d5cab?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">01</span><div class="pil-t"><h3>Une intelligence sur mesure, fondée sur des sources primaires et une connaissance des marchés publics et privés.</h3><p>Intelligence sur mesure</p></div></article>
+<article class="pil"><img alt="Équipe travaillant autour d'une table (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1763739530672-4aadafbd81ff?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">02</span><div class="pil-t"><h3>Nous développons une intelligence de marché adaptée à la décision précise de chaque client. Nous ne vendons pas de rapports standardisés ni préfabriqués.</h3><p>Sources primaires</p></div></article>
+<article class="pil"><img alt="Deux professionnels en conversation (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1766050587907-f7440048278d?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">03</span><div class="pil-t"><h3>Nous parlons directement aux acheteurs, partenaires et entités publiques qui détiennent l'information. Nous allons au-delà de la recherche documentaire.</h3><p>Connaissance institutionnelle</p></div></article>
+<article class="pil"><img alt="Édifice institutionnel à colonnes (image d'illustration)" loading="lazy" src="https://images.unsplash.com/photo-1766074903112-79661da9ab45?auto=format&amp;fit=crop&amp;w=900&amp;h=1300&amp;q=72"/><span aria-hidden="true" class="pil-n">04</span><div class="pil-t"><h3>Nous savons quelle entité est compétente, comment elle évalue et quel processus s'applique, au Canada et en Amérique latine.</h3><p>Trilingues, avec un réseau régional</p></div></article>
 </div>
 </div> </div></div>
 <div class="statement"><div class="wrap">
-<h2>Du premier contact à l'accord signé : un seul interlocuteur pour entrer, croître et s'associer dans le corridor.</h2>
-<div class="row" style="justify-content:center"><a class="btn dark" href="#contacto">Parlons de votre projet</a></div>
+<h2>Nous travaillons en espagnol, en anglais et en français, depuis le Panama, avec des analystes en Amérique latine qui connaissent réellement leur marché local.</h2>
+<div class="row" style="justify-content:center"><a class="btn dark" href="#contacto">Du premier contact à l'accord signé : un seul interlocuteur pour entrer, croître et s'associer dans le corridor.</a></div>
 </div></div>
 <div class="band"><div class="wrap method">
 <div class="side">
-<p class="eb">Notre façon de travailler</p>
-<h2>Une méthode claire, de la question à l'action.</h2>
-<p class="lead">Chaque étape comporte un livrable et une décision. Vous savez en tout temps où en est votre projet et quelle est la suite.</p>
+<p class="eb">Parlons de votre projet</p>
+<h2>Notre façon de travailler</h2>
+<p class="lead">Une méthode claire, de la question à l'action.</p>
 </div>
-<ol class="tline t3"><li><span aria-hidden="true" class="num">01</span><div><h3><span class="sr">Étape 1 : </span>Nous définissons</h3><p>Des séances de travail avec la direction sur les questions clés, des objectifs clairs, la portée et les secteurs prioritaires, pour livrer des résultats efficaces et consacrer chaque heure de travail à ce qui apporte réellement de la valeur.</p></div></li><li><span aria-hidden="true" class="num">02</span><div><h3><span class="sr">Étape 2 : </span>Nous analysons</h3><p>Nous étudions et évaluons le marché au moyen d'entrevues approfondies avec des sources primaires : autorités, clients et partenaires potentiels, acheteurs et distributeurs.</p></div></li><li><span aria-hidden="true" class="num">03</span><div><h3><span class="sr">Étape 3 : </span>Résultats</h3><p>Vous recevez un rapport concis et axé sur l'action, avec des constats applicables immédiatement, et non une accumulation de données.</p></div></li></ol>
+<ol class="tline t3"><li><span aria-hidden="true" class="num">01</span><div><h3><span class="sr">Chaque étape comporte un livrable et une décision. Vous savez en tout temps où en est votre projet et quelle est la suite. </span>Étape 1 :</h3><p>Nous définissons</p></div></li><li><span aria-hidden="true" class="num">02</span><div><h3><span class="sr">Des séances de travail avec la direction sur les questions clés, des objectifs clairs, la portée et les secteurs prioritaires, pour livrer des résultats efficaces et consacrer chaque heure de travail à ce qui apporte réellement de la valeur. </span>Étape 2 :</h3><p>Nous analysons</p></div></li><li><span aria-hidden="true" class="num">03</span><div><h3><span class="sr">Nous étudions et évaluons le marché au moyen d'entrevues approfondies avec des sources primaires : autorités, clients et partenaires potentiels, acheteurs et distributeurs. </span>Étape 3 :</h3><p>Résultats</p></div></li></ol>
 </div></div>
 <div class="band"><div class="wrap">
 <p class="eb">Services</p>
-<h2 class="h2" style="margin-bottom:34px">Quatre façons d'entrer, de croître et de s'associer</h2>
+<h2 class="h2" style="margin-bottom:34px">Vous recevez un rapport concis et axé sur l'action, avec des constats applicables immédiatement, et non une accumulation de données.</h2>
 <div class="svcards">
-<a class="svcard" href="#servicios"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">01</span><h3>Entrée sur les marchés et expansion</h3><p class="v-a">Demande, acheteurs, canaux et partenaires pour entrer avec une feuille de route commerciale claire.</p><div class="v-b"><p class="res">Sachez si votre offre a un marché avant d'investir.</p><p class="inc"><b>Comprend</b>Demande et acheteurs, canaux, prix de référence et exigences d'entrée.</p><p class="inc"><b>Vous recevez</b>Une recommandation claire —entrer, faire un essai ou attendre— et les prochaines étapes.</p></div><span class="more">Voir le service <b aria-hidden="true">→</b></span></a>
-<a class="svcard" href="#servicios"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">02</span><h3>Alliances et développement des affaires</h3><p class="v-a">Nous identifions des alliés et des acheteurs, et structurons des accords durables.</p><div class="v-b"><p class="res">Arrivez à la rencontre avec le décideur.</p><p class="inc"><b>Comprend</b>Identification et profil de distributeurs, d'alliés ou d'acheteurs; prise de contact en votre nom; agenda de rencontres.</p><p class="inc"><b>Vous recevez</b>Une courte liste de contreparties intéressées, avec leur profil et leur niveau d'intérêt.</p></div><span class="more">Voir le service <b aria-hidden="true">→</b></span></a>
-<a class="svcard" href="#servicios"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">03</span><h3>Relations institutionnelles et projets public-privé</h3><p class="v-a">Quelle entité décide, quel processus s'applique et comment présenter l'initiative.</p><div class="v-b"><p class="res">Présentez votre initiative à la bonne entité, par la bonne voie.</p><p class="inc"><b>Comprend</b>Entités compétentes, priorités publiques, mécanisme formel applicable et préparation de la présentation.</p><p class="inc"><b>Vous recevez</b>Une feuille de route institutionnelle : à qui s'adresser, comment et dans quel ordre.</p></div><span class="more">Voir le service <b aria-hidden="true">→</b></span></a>
-<a class="svcard" href="#servicios-instituciones"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1645932691293-7befeb2d4d07?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">04</span><h3>Missions commerciales et attraction d'investissements</h3><p class="v-a">Agendas, délégations et rencontres avec des contreparties qui peuvent décider.</p><div class="v-b"><p class="res">Des agendas avec des contreparties qui peuvent décider, pas des visites de courtoisie.</p><p class="inc"><b>Comprend</b>Sélection des contreparties, agenda, logistique et accompagnement sur le terrain.</p><p class="inc"><b>Vous recevez</b>Un rapport sur la réaction du marché et les contacts pour le suivi.</p></div><span class="more">Voir le service <b aria-hidden="true">→</b></span></a>
+<a class="svcard" href="#servicios"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">01</span><h3>Quatre façons d'entrer, de croître et de s'associer</h3><p class="v-a">Entrée sur les marchés et expansion</p><div class="v-b"><p class="res">Demande, acheteurs, canaux et partenaires pour entrer avec une feuille de route commerciale claire.</p><p class="inc"><b>Sachez si votre offre a un marché avant d'investir.</b>Comprend</p><p class="inc"><b>Demande et acheteurs, canaux, prix de référence et exigences d'entrée.</b>Vous recevez</p></div><span class="more">Une recommandation claire —entrer, faire un essai ou attendre— et les prochaines étapes. <b aria-hidden="true">→</b></span></a>
+<a class="svcard" href="#servicios"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">02</span><h3>Voir le service</h3><p class="v-a">Alliances et développement des affaires</p><div class="v-b"><p class="res">Nous identifions des alliés et des acheteurs, et structurons des accords durables.</p><p class="inc"><b>Sachez si votre offre a un marché avant d'investir.</b>Arrivez à la rencontre avec le décideur.</p><p class="inc"><b>Demande et acheteurs, canaux, prix de référence et exigences d'entrée.</b>Identification et profil de distributeurs, d'alliés ou d'acheteurs; prise de contact en votre nom; agenda de rencontres.</p></div><span class="more">Une recommandation claire —entrer, faire un essai ou attendre— et les prochaines étapes. <b aria-hidden="true">→</b></span></a>
+<a class="svcard" href="#servicios"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">03</span><h3>Une courte liste de contreparties intéressées, avec leur profil et leur niveau d'intérêt.</h3><p class="v-a">Relations institutionnelles et projets public-privé</p><div class="v-b"><p class="res">Quelle entité décide, quel processus s'applique et comment présenter l'initiative.</p><p class="inc"><b>Sachez si votre offre a un marché avant d'investir.</b>Présentez votre initiative à la bonne entité, par la bonne voie.</p><p class="inc"><b>Demande et acheteurs, canaux, prix de référence et exigences d'entrée.</b>Entités compétentes, priorités publiques, mécanisme formel applicable et préparation de la présentation.</p></div><span class="more">Une recommandation claire —entrer, faire un essai ou attendre— et les prochaines étapes. <b aria-hidden="true">→</b></span></a>
+<a class="svcard" href="#servicios-instituciones"><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1645932691293-7befeb2d4d07?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/><span class="n">04</span><h3>Une feuille de route institutionnelle : à qui s'adresser, comment et dans quel ordre.</h3><p class="v-a">Missions commerciales et attraction d'investissements</p><div class="v-b"><p class="res">Agendas, délégations et rencontres avec des contreparties qui peuvent décider.</p><p class="inc"><b>Sachez si votre offre a un marché avant d'investir.</b>Des agendas avec des contreparties qui peuvent décider, pas des visites de courtoisie.</p><p class="inc"><b>Demande et acheteurs, canaux, prix de référence et exigences d'entrée.</b>Sélection des contreparties, agenda, logistique et accompagnement sur le terrain.</p></div><span class="more">Une recommandation claire —entrer, faire un essai ou attendre— et les prochaines étapes. <b aria-hidden="true">→</b></span></a>
 </div>
 </div></div>
 <div hidden="" id="latest"></div>
 <div class="final"><div class="wrap">
-<h2 class="fin2"><span>Vous envisagez d'entrer dans un nouveau marché?</span> <span>Parlons de la décision que vous devez prendre.</span></h2>
+<h2 class="fin2"><span>Un rapport sur la réaction du marché et les contacts pour le suivi.</span> <span>Vous envisagez d'entrer dans un nouveau marché?</span></h2>
 <div class="row" style="justify-content:center"><a class="btn" href="#contacto">Contact</a></div>
 </div></div>
 </section>
@@ -1017,34 +1027,34 @@ html,body{overflow-x:clip}
 <section aria-label="Services" class="page" id="p-servicios">
 <div class="navy band"><div class="wrap">
 <p class="eb">Services</p>
-<h1 class="h1">De la stratégie à l'exécution, en un seul mandat</h1>
-<p class="lead" style="margin-top:20px">Nous travaillons pour des entreprises, des investisseurs et des institutions. Vous avez un seul interlocuteur; nous coordonnons chaque acteur du projet.</p>
+<h1 class="h1">Parlons de la décision que vous devez prendre.</h1>
+<p class="lead" style="margin-top:20px">De la stratégie à l'exécution, en un seul mandat</p>
 </div></div>
 <div class="band pasos-srv"><div class="wrap">
-<p class="eb">Notre façon de travailler, étape par étape</p>
-<h2 class="h2" style="margin-bottom:34px">Du diagnostic à l'accord</h2>
-<div class="journey-w"><ol class="journey"><li><span aria-hidden="true" class="jn">01</span><h3><span class="sr">Étape 1 : </span>Diagnostic</h3><p>Nous évaluons votre objectif, votre offre et le marché avant d'engager des ressources. Si l'occasion n'est pas réelle, vous le saurez dès le départ.</p></li><li><span aria-hidden="true" class="jn">02</span><h3><span class="sr">Étape 2 : </span>Carte du marché et des acteurs</h3><p>Nous identifions les acheteurs, partenaires, concurrents et entités publiques qui interviennent dans la décision.</p></li><li><span aria-hidden="true" class="jn">03</span><h3><span class="sr">Étape 3 : </span>Liste priorisée</h3><p>Nous sélectionnons avec vous les partenaires, acheteurs ou entités les plus susceptibles d'avancer.</p></li><li><span aria-hidden="true" class="jn">04</span><h3><span class="sr">Étape 4 : </span>Contact avec le décideur</h3><p>Nous joignons les personnes qui prennent la décision, avec une proposition claire pour chacune.</p></li><li><span aria-hidden="true" class="jn">05</span><h3><span class="sr">Étape 5 : </span>Structuration et négociation</h3><p>Nous définissons l'apport de chaque partie et accompagnons la négociation des modalités.</p></li><li><span aria-hidden="true" class="jn">06</span><h3><span class="sr">Étape 6 : </span>Accompagnement jusqu'à l'accord</h3><p>Nous suivons le processus jusqu'à ce que l'occasion devienne un accord ou un projet concret.</p></li></ol></div>
+<p class="eb">Nous travaillons pour des entreprises, des investisseurs et des institutions. Vous avez un seul interlocuteur; nous coordonnons chaque acteur du projet.</p>
+<h2 class="h2" style="margin-bottom:34px">Notre façon de travailler, étape par étape</h2>
+<div class="journey-w"><ol class="journey"><li><span aria-hidden="true" class="jn">01</span><h3><span class="sr">Chaque étape comporte un livrable et une décision. Vous savez en tout temps où en est votre projet et quelle est la suite. </span>Du diagnostic à l'accord</h3><p>Diagnostic</p></li><li><span aria-hidden="true" class="jn">02</span><h3><span class="sr">Des séances de travail avec la direction sur les questions clés, des objectifs clairs, la portée et les secteurs prioritaires, pour livrer des résultats efficaces et consacrer chaque heure de travail à ce qui apporte réellement de la valeur. </span>Nous évaluons votre objectif, votre offre et le marché avant d'engager des ressources. Si l'occasion n'est pas réelle, vous le saurez dès le départ.</h3><p>Carte du marché et des acteurs</p></li><li><span aria-hidden="true" class="jn">03</span><h3><span class="sr">Nous étudions et évaluons le marché au moyen d'entrevues approfondies avec des sources primaires : autorités, clients et partenaires potentiels, acheteurs et distributeurs. </span>Nous identifions les acheteurs, partenaires, concurrents et entités publiques qui interviennent dans la décision.</h3><p>Liste priorisée</p></li><li><span aria-hidden="true" class="jn">04</span><h3><span class="sr">Nous sélectionnons avec vous les partenaires, acheteurs ou entités les plus susceptibles d'avancer. </span>Étape 4 :</h3><p>Contact avec le décideur</p></li><li><span aria-hidden="true" class="jn">05</span><h3><span class="sr">Nous joignons les personnes qui prennent la décision, avec une proposition claire pour chacune. </span>Étape 5 :</h3><p>Structuration et négociation</p></li><li><span aria-hidden="true" class="jn">06</span><h3><span class="sr">Nous définissons l'apport de chaque partie et accompagnons la négociation des modalités. </span>Étape 6 :</h3><p>Accompagnement jusqu'à l'accord</p></li></ol></div>
 </div></div>
 <div class="band"><div class="wrap">
-<p class="eb">Pour les entreprises et les investisseurs</p>
-<ol class="steps6 svlist"><li><span aria-hidden="true" class="num">01</span><div><h3>Entrée sur les marchés et expansion</h3><p>Lecture du marché, carte des acteurs et feuille de route d'entrée par étapes.</p><p class="inc2"><b>Comprend</b> Étude de marché et de la concurrence · Choix du marché et du mode d'entrée · Plan d'entrée par phases</p></div></li><li><span aria-hidden="true" class="num">02</span><div><h3>Alliances et développement des affaires</h3><p>Les bons partenaires, une collaboration structurée et des négociations accompagnées.</p><p class="inc2"><b>Comprend</b> Recherche et vérification de partenaires et de distributeurs · Agendas de rencontres B2B · Accompagnement des négociations</p></div></li><li><span aria-hidden="true" class="num">03</span><div><h3><span class="nl">Relations institutionnelles et</span> <span class="nl">projets public-privé</span></h3><p>Liaison avec les institutions, chambres et associations professionnelles, selon le processus applicable.</p><p class="inc2"><b>Comprend</b> Carte des acteurs publics et privés · Agendas institutionnels · Accompagnement d'initiatives public-privé</p></div></li></ol>
+<p class="eb">Nous suivons le processus jusqu'à ce que l'occasion devienne un accord ou un projet concret.</p>
+<ol class="steps6 svlist"><li><span aria-hidden="true" class="num">01</span><div><h3>Quatre façons d'entrer, de croître et de s'associer</h3><p>Pour les entreprises et les investisseurs</p><p class="inc2"><b>Sachez si votre offre a un marché avant d'investir.</b> Lecture du marché, carte des acteurs et feuille de route d'entrée par étapes.</p></div></li><li><span aria-hidden="true" class="num">02</span><div><h3>Voir le service</h3><p>Étude de marché et de la concurrence · Choix du marché et du mode d'entrée · Plan d'entrée par phases</p><p class="inc2"><b>Sachez si votre offre a un marché avant d'investir.</b> Les bons partenaires, une collaboration structurée et des négociations accompagnées.</p></div></li><li><span aria-hidden="true" class="num">03</span><div><h3><span class="nl">Recherche et vérification de partenaires et de distributeurs · Agendas de rencontres B2B · Accompagnement des négociations</span> <span class="nl">Relations institutionnelles et</span></h3><p>projets public-privé</p><p class="inc2"><b>Sachez si votre offre a un marché avant d'investir.</b> Liaison avec les institutions, chambres et associations professionnelles, selon le processus applicable.</p></div></li></ol>
 </div></div>
 <div class="wash band" id="servicios-instituciones"><div class="wrap">
-<p class="eb">Pour les institutions</p>
-<h2 class="h2">Agences, chambres et associations professionnelles</h2>
-<ol class="steps6 svlist"><li><span aria-hidden="true" class="num">01</span><div><h3>Missions commerciales</h3><p>Conception et coordination de missions sortantes et d'accueil, avec des agendas de rencontres qualifiées.</p></div></li><li><span aria-hidden="true" class="num">02</span><div><h3>Attraction d'investissements</h3><p>Identification et approche d'investisseurs et d'entreprises ayant un intérêt réel pour votre marché.</p></div></li><li><span aria-hidden="true" class="num">03</span><div><h3>Forums et conférenciers</h3><p>Mise en relation de conférenciers, de délégations et d'alliés pour des forums et conférences internationaux.</p></div></li></ol>
-<div class="row"><a class="btn" href="#contacto">Parlons de votre projet</a></div>
+<p class="eb">Carte des acteurs publics et privés · Agendas institutionnels · Accompagnement d'initiatives public-privé</p>
+<h2 class="h2">Pour les institutions</h2>
+<ol class="steps6 svlist"><li><span aria-hidden="true" class="num">01</span><div><h3>Agences, chambres et associations professionnelles</h3><p>Missions commerciales</p></div></li><li><span aria-hidden="true" class="num">02</span><div><h3>Conception et coordination de missions sortantes et d'accueil, avec des agendas de rencontres qualifiées.</h3><p>Attraction d'investissements</p></div></li><li><span aria-hidden="true" class="num">03</span><div><h3>Identification et approche d'investisseurs et d'entreprises ayant un intérêt réel pour votre marché.</h3><p>Forums et conférenciers</p></div></li></ol>
+<div class="row"><a class="btn" href="#contacto">Du premier contact à l'accord signé : un seul interlocuteur pour entrer, croître et s'associer dans le corridor.</a></div>
 </div></div>
 </section>
 <!-- SECTORES -->
 <section aria-label="Secteurs" class="page" id="p-sectores">
 <div class="navy band"><div class="wrap">
 <p class="eb">Secteurs</p>
-<h1 class="h1">Secteurs où nous intervenons</h1>
-<p class="lead" style="margin-top:20px">Une expérience dans des industries où le corridor Canada–Amérique latine offre des occasions concrètes.</p>
+<h1 class="h1">Mise en relation de conférenciers, de délégations et d'alliés pour des forums et conférences internationaux.</h1>
+<p class="lead" style="margin-top:20px">Secteurs où nous intervenons</p>
 </div></div>
 <div class="band"><div class="wrap">
-<ul class="sect-list"><li>Aérospatiale et défense</li><li>Agro-industrie</li><li>Aliments et boissons</li><li>Biotechnologie</li><li>Camions lourds et équipement hors route</li><li>Construction et génie civil</li><li>Énergie</li><li>Équipement de transformation alimentaire</li><li>Pharmaceutique</li><li>Imprimerie et arts graphiques</li><li>Logistique et commerce</li><li>Machinerie et équipement agricoles</li><li>Matériaux et fournitures de construction</li><li>Mines et fournitures minières</li><li>Commerce de détail</li><li>Santé</li><li>Sécurité et protection</li><li>Services financiers et fintech</li><li>Technologie : matériel et logiciels</li></ul>
+<ul class="sect-list"><li>Une expérience dans des industries où le corridor Canada–Amérique latine offre des occasions concrètes.</li><li>Aérospatiale et défense</li><li>Agro-industrie</li><li>Aliments et boissons</li><li>Biotechnologie</li><li>Camions lourds et équipement hors route</li><li>Construction et génie civil</li><li>Énergie</li><li>Équipement de transformation alimentaire</li><li>Pharmaceutique</li><li>Imprimerie et arts graphiques</li><li>Logistique et commerce</li><li>Machinerie et équipement agricoles</li><li>Matériaux et fournitures de construction</li><li>Mines et fournitures minières</li><li>Commerce de détail</li><li>Santé</li><li>Sécurité et protection</li><li>Services financiers et fintech</li></ul>
 </div></div>
 </section>
 <!-- PERSPECTIVAS -->
@@ -1057,55 +1067,55 @@ html,body{overflow-x:clip}
 <section aria-label="À propos" class="page" id="p-nosotros">
 <div class="navy band"><div class="wrap">
 <p class="eb">À propos</p>
-<h1 class="h1">Une firme du corridor Canada–Amérique latine</h1>
-<p class="lead" style="margin-top:20px">Nous combinons intelligence de marché, stratégie commerciale et travail avec les acteurs publics et privés.</p>
+<h1 class="h1">Technologie : matériel et logiciels</h1>
+<p class="lead" style="margin-top:20px">Une firme du corridor Canada–Amérique latine</p>
 </div></div>
 <div class="band"><div class="wrap about about-f">
-<figure class="f-photo"><img alt="Solange Quintero, fondatrice d'Alhena Skat Group" loading="lazy" src="fundadora.jpg"/></figure>
+<figure class="f-photo"><img alt="Vidéoconférence avec plusieurs participants (image d'illustration)" loading="lazy" src="fundadora.jpg"/></figure>
 <div>
-<p class="eb">Notre fondatrice</p>
-<h2 class="h2">Solange Quintero</h2>
+<p class="eb">Nous combinons intelligence de marché, stratégie commerciale et travail avec les acteurs publics et privés.</p>
+<h2 class="h2">Notre fondatrice</h2>
+<p class="lead nos-l">Alhena Skat Group fue fundada por Solange Quintero.</p>
 <p class="lead nos-l">Alhena Skat Group a été fondée par Solange Quintero.</p>
-<p class="lead nos-l">La firme accompagne entreprises, investisseurs et institutions grâce à plus de 15 ans d'expérience alliant marketing, développement des affaires et relations institutionnelles.</p>
 </div>
 </div></div>
 <div class="band nos-firma"><div class="wrap">
 <div class="nf-grid">
-<div><p class="eb">Notre parcours</p></div>
+<div><p class="eb">La firme accompagne entreprises, investisseurs et institutions grâce à plus de 15 ans d'expérience alliant marketing, développement des affaires et relations institutionnelles.</p></div>
 <div>
-<h2 class="h2 nf-h">Stratégie commerciale, marketing et relations avec les gouvernements et les institutions, en un seul mandat.</h2>
+<h2 class="h2 nf-h">Notre parcours</h2>
+<p class="nos-p">Stratégie commerciale, marketing et relations avec les gouvernements et les institutions, en un seul mandat.</p>
 <p class="nos-p">Notre expérience comprend la promotion du commerce et de l'investissement entre gouvernements et secteur privé, des partenariats avec des universités, des organismes de coopération et des entités publiques, ainsi que la direction du marketing régional pour des entreprises présentes dans plusieurs pays.</p>
-<p class="nos-p">Nous avons travaillé dans des secteurs comme l'aviation et le tourisme, la logistique et le commerce maritime, le commerce de détail, les marques de luxe, l'éducation et l'alimentation, directement ou avec nos alliés.</p>
 <div class="nf-stats">
-<div><b>15+</b><span>Années d'expérience</span></div>
-<div><b>4</b><span>Années en diplomatie économique</span></div>
-<div><b>3</b><span>Langues de travail</span></div>
+<div><b>15+</b><span>Nous avons travaillé dans des secteurs comme l'aviation et le tourisme, la logistique et le commerce maritime, le commerce de détail, les marques de luxe, l'éducation et l'alimentation, directement ou avec nos alliés.</span></div>
+<div><b>4</b><span>Années d'expérience</span></div>
+<div><b>3</b><span>Années en diplomatie économique</span></div>
 </div>
 </div>
 </div>
 </div></div>
 <div class="band compromiso"><div class="wrap">
-<p class="eb">Nos valeurs</p>
-<h2 class="h2">Les principes qui guident notre travail</h2>
-<ol class="journey cmp"><li><span aria-hidden="true" class="jn">01</span><h3>Un seul interlocuteur</h3><p>Nous coordonnons chaque acteur du projet.</p></li><li><span aria-hidden="true" class="jn">02</span><h3>Portée claire</h3><p>Livrables, échéances et honoraires définis dès le départ.</p></li><li><span aria-hidden="true" class="jn">03</span><h3>Engagements réalistes</h3><p>Nous nous engageons sur ce que nous contrôlons, pas sur les décisions de tiers.</p></li><li><span aria-hidden="true" class="jn">04</span><h3>Transparence</h3><p>Nous vous informons clairement et à temps à chaque étape : progrès, risques et ce qui dépend de tiers.</p></li><li><span aria-hidden="true" class="jn">05</span><h3>Conformité</h3><p>Nous appliquons une diligence raisonnable et vérifions chaque contrepartie. Ce qui exige un examen juridique est traité avec des experts juridiques de notre réseau.</p></li></ol>
+<p class="eb">Langues de travail</p>
+<h2 class="h2">Nos valeurs</h2>
+<ol class="journey cmp"><li><span aria-hidden="true" class="jn">01</span><h3>Les principes qui guident notre travail</h3><p>Un seul interlocuteur</p></li><li><span aria-hidden="true" class="jn">02</span><h3>Nous coordonnons chaque acteur du projet.</h3><p>Portée claire</p></li><li><span aria-hidden="true" class="jn">03</span><h3>Livrables, échéances et honoraires définis dès le départ.</h3><p>Engagements réalistes</p></li><li><span aria-hidden="true" class="jn">04</span><h3>Nous nous engageons sur ce que nous contrôlons, pas sur les décisions de tiers.</h3><p>Transparence</p></li><li><span aria-hidden="true" class="jn">05</span><h3>Nous vous informons clairement et à temps à chaque étape : progrès, risques et ce qui dépend de tiers.</h3><p>Conformité</p></li></ol>
 </div></div>
 </section>
 <!-- CONTACTO -->
 <section aria-label="Contact" class="page" id="p-contacto">
 <div class="contacto"><div class="wrap">
 <p class="eb">Contact</p>
-<h1 class="ct-h">Dites-nous quelle décision vous devez prendre.</h1>
-<p class="ct-sub">Nous vous répondons personnellement avec une première lecture de votre dossier et vous disons franchement si nous pouvons vous aider ou ce qu'il vous faudrait d'abord.</p>
+<h1 class="ct-h">Nous appliquons une diligence raisonnable et vérifions chaque contrepartie. Ce qui exige un examen juridique est traité avec des experts juridiques de notre réseau.</h1>
+<p class="ct-sub">Dites-nous quelle décision vous devez prendre.</p>
 <div class="ct-grid">
-<div class="ct-mail"><p class="ct-mail-t">Écrivez-nous directement et nous vous répondrons personnellement.</p><a class="btn" href="mailto:info@alhenaskat.com">info@alhenaskat.com</a></div><form hidden="" id="cform"></form>
+<div class="ct-mail"><p class="ct-mail-t">Nous vous répondons personnellement avec une première lecture de votre dossier et vous disons franchement si nous pouvons vous aider ou ce qu'il vous faudrait d'abord.</p><a class="btn" href="mailto:info@alhenaskat.com">Écrivez-nous directement et nous vous répondrons personnellement.</a></div><form hidden="" id="cform"></form>
 <div class="ct-side">
 <aside class="ct-info">
 <dl>
-<div><dt>Courriel direct</dt><dd><a href="mailto:info@alhenaskat.com" rel="noopener" target="_blank">info@alhenaskat.com</a></dd></div>
-<div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/solangequintero/" rel="noopener" target="_blank">linkedin.com/in/solangequintero</a></dd></div>
-<div><dt>Base</dt><dd>Panama</dd></div>
-<div><dt>Corridor</dt><dd>Canada · Amérique latine</dd></div>
-<div><dt>Langues</dt><dd>Español · English · Français</dd></div>
+<div><dt>Correo directo</dt><dd><a href="mailto:info@alhenaskat.com" rel="noopener" target="_blank">Écrivez-nous directement et nous vous répondrons personnellement.</a></dd></div>
+<div><dt>Courriel direct</dt><dd><a href="https://www.linkedin.com/in/solangequintero/" rel="noopener" target="_blank">linkedin.com/in/solangequintero</a></dd></div>
+<div><dt>Base</dt><dd>Base</dd></div>
+<div><dt>Panama</dt><dd>Corridor</dd></div>
+<div><dt>Canada · Amérique latine</dt><dd>Langues</dd></div>
 </dl>
 </aside>
 </div>
@@ -1117,19 +1127,19 @@ html,body{overflow-x:clip}
 </main>
 <footer>
 <div class="wrap" style="position:relative">
-<button aria-label="Retour en haut" class="totop on" type="button"><svg aria-hidden="true" viewbox="0 0 14 18"><path d="M7 17V1.5M1.5 7 7 1.5 12.5 7" fill="none" stroke="currentColor" stroke-width="1.2"></path></svg></button>
+<button aria-label="Solange Quintero, fondatrice d'Alhena Skat Group" class="totop on" type="button"><svg aria-hidden="true" viewbox="0 0 14 18"><path d="M7 17V1.5M1.5 7 7 1.5 12.5 7" fill="none" stroke="currentColor" stroke-width="1.2"></path></svg></button>
 <div class="foot">
 <div>
-<a aria-label="Alhena Skat Group, accueil" class="logo" href="#inicio" style="color:var(--white);align-items:center">
+<a aria-label="Alhena Skat Group, inicio" class="logo" href="#inicio" style="color:var(--white);align-items:center">
 <svg aria-hidden="true" height="40" viewbox="-2 -2 104 104" width="40"><path d="M0 100 L50 0 L100 100 L80 100 L40 20 M20 60 H60" fill="none" stroke="currentColor" stroke-width="3"></path></svg>
 <span>Alhena Skat Group</span>
 </a>
-<p style="margin-top:16px;color:rgba(255,255,255,.86)">Développement des affaires | Entrée sur les marchés</p>
+<p style="margin-top:16px;color:rgba(255,255,255,.86)">Desarrollo de negocios | Market Entry</p>
 </div>
-<div><h3>Firme</h3><ul><li><a href="#servicios">Services</a></li><li><a href="#sectores">Secteurs</a></li><li><a href="#nosotros">À propos</a></li></ul></div>
-<div><h3>Contact</h3><ul><li><a href="#contacto">Écrivez-nous</a></li><li><a href="https://www.linkedin.com/in/solangequintero/" rel="noopener" target="_blank">LinkedIn</a></li></ul></div>
+<div><h3>Développement des affaires | Entrée sur les marchés</h3><ul><li><a href="#servicios">Services</a></li><li><a href="#sectores">Secteurs</a></li><li><a href="#nosotros">À propos</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="#contacto">Firme</a></li><li><a href="https://www.linkedin.com/in/solangequintero/" rel="noopener" target="_blank">Courriel direct</a></li></ul></div>
 </div>
-<div class="copy"><span>© 2026 Alhena Skat Group</span><span><a href="index.html" style="color:inherit">ES</a> · <a href="en.html" style="color:inherit">EN</a> · <a href="fr.html" style="color:inherit">FR</a></span></div>
+<div class="copy"><span>Écrivez-nous</span><span><a href="index.html" style="color:inherit">ES</a> · <a href="en.html" style="color:inherit">EN</a> · <a href="fr.html" style="color:inherit">FR</a></span></div>
 </div>
 </footer>
 <script>
@@ -1199,7 +1209,7 @@ html,body{overflow-x:clip}
   // Fotos rotativas por sector
   (()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const figs=[...document.querySelectorAll('.pair .rot')];figs.forEach((f,k)=>{const im=[...f.querySelectorAll('img')],cap=f.querySelector('figcaption em');let i=0;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');cap.textContent=im[i].dataset.s},5000),k*2500)})})();
   // Comparar color de marca (281 C vs. morados)
-  {const K={'281':['#00205B','#ECEDF0','rgba(30,90,200,.45)','',''],'beige':['#3B332E','#DDD0C8','rgba(221,208,200,.22)','#DDD0C8','acc acct begbtn'],'grove':['#112E33','#FBCBBC','rgba(251,203,188,.22)','#FBCBBC','acc gl'],'altu':['#050A34','#F5F0E8','rgba(120,130,200,.25)','','altu']};
+  {const K={'281':['#00205B','#ECEDF0','rgba(30,90,200,.45)','',''],'beige':['#3B332E','#DDD0C8','rgba(221,208,200,.22)','#DDD0C8','acc acct begbtn'],'grove':['#112E33','#EFE3DC','rgba(239,227,220,.22)','#EFE3DC','acc gl'],'altu':['#050A34','#F5F0E8','rgba(120,130,200,.25)','','altu']};
    const apply=k=>{const [n,g,gl,ac,cl,dk,dkr]=K[k];const r=document.documentElement;if(dk){r.style.setProperty('--dk',dk);r.style.setProperty('--dkr',dkr)}r.style.setProperty('--navy',n);r.style.setProperty('--gray',g);r.style.setProperty('--glow',gl);r.classList.remove('acc','inv','acct','accbtn','leo','begbtn','gl','altu');if(ac)r.style.setProperty('--acc',ac);else r.style.removeProperty('--acc');if(cl)cl.split(' ').forEach(c=>r.classList.add(c));r.dataset.col=k;document.querySelectorAll('.kopts button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===k)));};
    document.querySelector('.kopts').addEventListener('click',e=>{const b=e.target.closest('button');if(b)apply(b.dataset.k)});
    const m=(location.search.match(/color=(\w+)/)||[])[1];if(m&&K[m])apply(m);}

@@ -773,6 +773,26 @@ main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud 
 .pasos-srv .steps6 .num{color:color-mix(in srgb,var(--navy) 55%,transparent)}
 .pasos-srv .steps6 h3{color:var(--navy)!important}
 .pasos-srv .steps6 p{color:var(--gray-ink)!important}
+/* v34 servicios en formato de lista numerada; pasos como recorrido */
+.svlist{margin-top:26px}
+.svlist .inc2{margin-top:10px;font-size:14px!important;color:rgba(255,255,255,.62)!important;text-align:left!important}
+.svlist .inc2 b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-right:6px;color:rgba(255,255,255,.85)}
+.wash .steps6 li{border-top-color:color-mix(in srgb,var(--navy) 18%,transparent)}
+.wash .steps6 .num{color:color-mix(in srgb,var(--navy) 55%,transparent)}
+.wash .steps6 h3{color:var(--navy)!important}
+.wash .steps6 p{color:var(--gray-ink)!important}
+.wash .svlist .inc2 b{color:var(--navy)}
+.wash h2.h2{margin-bottom:6px}
+.journey{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.8vw,28px);position:relative;counter-reset:none}
+.journey::before{content:"";position:absolute;left:24px;right:24px;top:24px;height:1px;background:color-mix(in srgb,var(--navy) 28%,transparent)}
+.journey::after{content:"";position:absolute;left:24px;top:24px;height:1px;width:0;background:var(--navy);transition:width 1.8s cubic-bezier(.2,.7,.2,1)}
+.journey.in::after,.journey:not(.rv)::after{width:calc(100% - 48px)}
+.journey li{position:relative;z-index:1}
+.jn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--navy);background:var(--gray);color:var(--navy);font-family:var(--hf);font-size:17px;margin-bottom:18px;transition:background .3s,color .3s}
+.journey li:hover .jn{background:var(--navy);color:#fff}
+.journey h3{font-family:var(--hf)!important;font-weight:400!important;font-size:clamp(16px,1.25vw,19px)!important;line-height:1.25;color:var(--navy)!important;margin:0 0 8px;min-height:2.5em}
+.journey p{font-size:14px!important;line-height:1.55;color:var(--gray-ink)!important;text-align:left!important}
+@media(max-width:900px){.journey{grid-template-columns:1fr;gap:0}.journey::before,.journey::after{left:23px;right:auto;top:24px;bottom:24px;width:1px!important;height:auto}.journey li{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding-bottom:26px}.journey li .jn{grid-row:span 2;margin:0}.journey h3{min-height:0}}
 </style>
 </head>
 <body>
@@ -933,24 +953,16 @@ main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud 
   <div class="band pasos-srv"><div class="wrap">
     <p class="eb">Cómo trabajamos, paso a paso</p>
     <h2 class="h2" style="margin-bottom:34px">Del diagnóstico al acuerdo</h2>
-    <ol class="steps6"><li><span class="num" aria-hidden="true">01</span><div><h3><span class="sr">Paso 1: </span>Diagnóstico</h3><p>Evaluamos su objetivo, su oferta y el mercado antes de comprometer recursos. Si la oportunidad no es real, lo sabrá desde el inicio.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3><span class="sr">Paso 2: </span>Mapa de mercado y actores</h3><p>Identificamos compradores, socios, competidores y las entidades públicas que intervienen en la decisión.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3><span class="sr">Paso 3: </span>Lista priorizada</h3><p>Seleccionamos con usted los socios, compradores o entidades con mayor probabilidad de avanzar.</p></div></li><li><span class="num" aria-hidden="true">04</span><div><h3><span class="sr">Paso 4: </span>Contacto con quien decide</h3><p>Llegamos a las personas que toman la decisión, con una propuesta clara para cada una.</p></div></li><li><span class="num" aria-hidden="true">05</span><div><h3><span class="sr">Paso 5: </span>Estructuración y negociación</h3><p>Definimos el aporte de cada parte y acompañamos la negociación de los términos.</p></div></li><li><span class="num" aria-hidden="true">06</span><div><h3><span class="sr">Paso 6: </span>Acompañamiento hasta el acuerdo</h3><p>Seguimos el proceso hasta que la oportunidad se convierte en un acuerdo o un proyecto concreto.</p></div></li></ol>
+    <ol class="journey"><li><span class="jn" aria-hidden="true">01</span><h3><span class="sr">Paso 1: </span>Diagnóstico</h3><p>Evaluamos su objetivo, su oferta y el mercado antes de comprometer recursos. Si la oportunidad no es real, lo sabrá desde el inicio.</p></li><li><span class="jn" aria-hidden="true">02</span><h3><span class="sr">Paso 2: </span>Mapa de mercado y actores</h3><p>Identificamos compradores, socios, competidores y las entidades públicas que intervienen en la decisión.</p></li><li><span class="jn" aria-hidden="true">03</span><h3><span class="sr">Paso 3: </span>Lista priorizada</h3><p>Seleccionamos con usted los socios, compradores o entidades con mayor probabilidad de avanzar.</p></li><li><span class="jn" aria-hidden="true">04</span><h3><span class="sr">Paso 4: </span>Contacto con quien decide</h3><p>Llegamos a las personas que toman la decisión, con una propuesta clara para cada una.</p></li><li><span class="jn" aria-hidden="true">05</span><h3><span class="sr">Paso 5: </span>Estructuración y negociación</h3><p>Definimos el aporte de cada parte y acompañamos la negociación de los términos.</p></li><li><span class="jn" aria-hidden="true">06</span><h3><span class="sr">Paso 6: </span>Acompañamiento hasta el acuerdo</h3><p>Seguimos el proceso hasta que la oportunidad se convierte en un acuerdo o un proyecto concreto.</p></li></ol>
   </div></div>
   <div class="band"><div class="wrap">
     <p class="eb">Para empresas e inversionistas</p>
-    <div class="grid3" style="margin-top:20px">
-      <div class="svc"><h3>Entrada a mercados y expansión</h3><p>Lectura del mercado, mapa de actores y una ruta de entrada por etapas.</p><ul><li>Estudio de mercado y competencia</li><li>Selección de mercado y modalidad de entrada</li><li>Plan de entrada por fases</li></ul></div>
-      <div class="svc"><h3>Alianzas y desarrollo de negocios</h3><p>Socios adecuados, colaboración estructurada y negociaciones acompañadas.</p><ul><li>Búsqueda y verificación de socios y distribuidores</li><li>Agendas de reuniones B2B</li><li>Acompañamiento en negociaciones</li></ul></div>
-      <div class="svc"><h3>Relaciones institucionales y proyectos público-privados</h3><p>Articulación con instituciones, cámaras y gremios, con el proceso que corresponde.</p><ul><li>Mapa de actores públicos y privados</li><li>Agendas institucionales</li><li>Acompañamiento de iniciativas público-privadas</li></ul></div>
-    </div>
+    <ol class="steps6 svlist"><li><span class="num" aria-hidden="true">01</span><div><h3>Entrada a mercados y expansión</h3><p>Lectura del mercado, mapa de actores y una ruta de entrada por etapas.</p><p class="inc2"><b>Incluye</b> Estudio de mercado y competencia · Selección de mercado y modalidad de entrada · Plan de entrada por fases</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Alianzas y desarrollo de negocios</h3><p>Socios adecuados, colaboración estructurada y negociaciones acompañadas.</p><p class="inc2"><b>Incluye</b> Búsqueda y verificación de socios y distribuidores · Agendas de reuniones B2B · Acompañamiento en negociaciones</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Relaciones institucionales y proyectos público-privados</h3><p>Articulación con instituciones, cámaras y gremios, con el proceso que corresponde.</p><p class="inc2"><b>Incluye</b> Mapa de actores públicos y privados · Agendas institucionales · Acompañamiento de iniciativas público-privadas</p></div></li></ol>
   </div></div>
   <div class="wash band" id="servicios-instituciones"><div class="wrap">
     <p class="eb">Para instituciones</p>
     <h2 class="h2">Agencias, cámaras y gremios</h2>
-    <div class="grid3" style="margin-top:20px">
-      <div class="svc"><h3>Misiones comerciales</h3><p>Diseño y coordinación de misiones de salida y de recepción, con agendas de reuniones calificadas.</p></div>
-      <div class="svc"><h3>Atracción de inversión</h3><p>Identificación y acercamiento a inversionistas y empresas con interés real en su mercado.</p></div>
-      <div class="svc"><h3>Foros y ponentes</h3><p>Vinculación de ponentes, delegaciones y aliados para foros y conferencias internacionales.</p></div>
-    </div>
+    <ol class="steps6 svlist"><li><span class="num" aria-hidden="true">01</span><div><h3>Misiones comerciales</h3><p>Diseño y coordinación de misiones de salida y de recepción, con agendas de reuniones calificadas.</p></div></li><li><span class="num" aria-hidden="true">02</span><div><h3>Atracción de inversión</h3><p>Identificación y acercamiento a inversionistas y empresas con interés real en su mercado.</p></div></li><li><span class="num" aria-hidden="true">03</span><div><h3>Foros y ponentes</h3><p>Vinculación de ponentes, delegaciones y aliados para foros y conferencias internacionales.</p></div></li></ol>
     <div class="row"><a class="btn" href="#contacto">Hablemos de su proyecto</a></div>
   </div></div>
 </section>
@@ -1257,7 +1269,7 @@ main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud 
 <script>
 (()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(!still && window.Lenis){const l=new Lenis({duration:1.15,smoothWheel:true});window.__lenis=l;const f=t=>{l.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f);}
- const SEL='.page.on :is(h1,h2,.lead,.eb,.tline li,.svcard,.pil,.pair figure,.auds > *,.card,.logo-tile,.final .row,.values > div,.f-photo,.corr,.splith,.statement .row,.ct-grid > *)';
+ const SEL='.page.on :is(h1,h2,.lead,.eb,.tline li,.svcard,.pil,.pair figure,.auds > *,.card,.logo-tile,.final .row,.values > div,.f-photo,.corr,.splith,.statement .row,.ct-grid > *,.journey)';
  const io=('IntersectionObserver' in window)&&!still?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
  window.__rv=()=>{if(!io)return;document.querySelectorAll(SEL).forEach((el,i)=>{if(el.closest('.preview')||el.classList.contains('in'))return;if(el.closest('.hero-video,.hero-ondas,#hero-foto'))return;el.classList.add('rv');io.observe(el)})};
  window.__rv();})();

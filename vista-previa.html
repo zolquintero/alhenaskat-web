@@ -672,7 +672,7 @@ header .btn::after{display:inline-block!important}
 .eb,.navy .eb{font-family:var(--hf)!important;font-weight:400!important;font-size:clamp(14px,1.1vw,16px)!important;letter-spacing:.06em!important;text-transform:uppercase}
 .intro{font-family:var(--hf)!important;font-weight:400!important;font-size:clamp(18px,1.55vw,22px)!important;line-height:1.7}
 .method .lead{font-family:var(--hf)!important}
-.intro-pair{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)!important;max-width:1440px}
+.intro-pair{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)!important;max-width:1200px}
 .intro-pair .pair .im{aspect-ratio:4/5.6}
 .pair img{filter:none!important}
 .aud-eb{margin-top:clamp(48px,6vw,80px)}
@@ -724,6 +724,8 @@ footer .totop svg{width:16px;height:22px}
 .nf-stats b{display:block;font:300 clamp(40px,4vw,58px)/1 Inter,sans-serif;color:#fff}
 .nf-stats span{display:block;margin-top:10px;font-size:14px;color:rgba(255,255,255,.72)}
 @media(max-width:800px){.nf-grid{grid-template-columns:1fr}.nf-stats{grid-template-columns:1fr 1fr}}
+.pilares .pil-head{grid-template-columns:minmax(0,.7fr) minmax(0,2.7fr)!important}
+.pilares .pil-head h2,html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(19px,2vw,32px)!important}
 </style>
 </head>
 <body>
@@ -1222,10 +1224,10 @@ footer .totop svg{width:16px;height:22px}
  b.addEventListener('click',()=>{if(window.__lenis)window.__lenis.scrollTo(0,{duration:1.6});else scrollTo({top:0,behavior:'smooth'})});})();
 </script>
 <script>
-(()=>{const run=()=>{const cs=[...document.querySelectorAll('.svcards .svcard')];if(!cs.length)return;cs.forEach(c=>c.querySelector('h3').style.marginBottom='');
+(()=>{const run=()=>{const cs=[...document.querySelectorAll('.svcards .svcard')];if(!cs.length)return;cs.forEach(c=>c.style.paddingBottom='');
  const vis=el=>el.offsetParent!==null;const after=c=>{let h=0,n=c.querySelector('h3').nextElementSibling;while(n){if(vis(n)){const st=getComputedStyle(n);h+=n.offsetHeight+parseFloat(st.marginTop)+parseFloat(st.marginBottom)}n=n.nextElementSibling}return h};
  const rows={};cs.forEach(c=>{(rows[c.offsetTop]=rows[c.offsetTop]||[]).push(c)});
- Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(after),mx=Math.max(...hs);r.forEach((c,k)=>{const h3=c.querySelector('h3');h3.style.marginBottom=(parseFloat(getComputedStyle(h3).marginBottom)+mx-hs[k])+'px'})})};
+ Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(after),mx=Math.max(...hs);r.forEach((c,k)=>{c.style.paddingBottom='';c.style.paddingBottom=(parseFloat(getComputedStyle(c).paddingBottom)+mx-hs[k])+'px'})})};
  addEventListener('resize',run);document.fonts&&document.fonts.ready.then(run);addEventListener('hashchange',()=>setTimeout(run,700));document.addEventListener('click',e=>{if(e.target.closest('.topts'))setTimeout(run,60)});setTimeout(run,300);})();
 </script>
 </body>

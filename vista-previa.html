@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-hf="lb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,7 +129,7 @@ footer a{color:var(--white);text-decoration:none}
 @media(max-width:600px){.grid3,.grid2,.cards,.sect,.steps,.foot,.cform{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- Tema oscuro continuo (v2) ---- */
-:root{--hf:"Cormorant Garamond",Georgia,serif}
+:root{--hf:"Libre Baskerville",Georgia,serif}
 body{background:var(--navy);color:var(--white);font-weight:300}
 h1,h2,h3{color:var(--white);font-family:var(--hf);font-weight:500;letter-spacing:.005em}
 .h1{font-weight:400;font-size:clamp(36px,5vw,64px);line-height:1.08}
@@ -644,10 +644,22 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
 @media(max-width:900px){.pilares .pil-head{grid-template-columns:1fr!important}}
 @media(max-width:700px){.pilares .pil-grid{grid-template-columns:1fr!important}.pilares .pil{height:72vh;max-height:620px}}
 .pilares .pil-head h2{font-size:clamp(20px,1.85vw,27px)!important}html[data-hf=is] .pilares .pil-head h2{font-size:clamp(22px,2.05vw,31px)!important}html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(16px,1.3vw,19px)!important}html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!important}html[data-hf=nr] .pilares .pil-head h2{font-size:clamp(20px,1.85vw,28px)!important}
+/* v28 Libre en títulos, menú en mayúsculas, cierre en dos líneas, flecha para subir */
+.final h2.fin2{max-width:none;font-size:clamp(20px,2.55vw,37px)!important;line-height:1.3}
+.final h2.fin2 span{display:block;white-space:nowrap}
+@media(max-width:760px){.final h2.fin2 span{white-space:normal}.final h2.fin2{font-size:clamp(22px,6.4vw,30px)!important}}
+header nav a{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px!important}
+.totop{position:fixed;right:24px;bottom:110px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .4s,transform .4s,background .3s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:14px;height:18px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.totop:hover svg{transform:translateY(-4px)}
+.totop:focus-visible{outline:2px solid #fff;outline-offset:3px}
+html.gl .totop{background:#FBCBBC;color:#112E33;border-color:#112E33}
+html.begbtn .totop{background:#DDD0C8;color:#3B332E;border-color:#3B332E}
 </style>
 </head>
 <body>
-<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts">Títulos: <button type="button" data-f="cg" aria-pressed="true">Cormorant Garamond</button><button type="button" data-f="lb" aria-pressed="false">Libre Baskerville</button><button type="button" data-f="nr" aria-pressed="false">Newsreader (≈ Victor Serif)</button><button type="button" data-f="ss" aria-pressed="false">Source Serif 4</button><button type="button" data-f="is" aria-pressed="false">Instrument Serif</button></span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="video" aria-pressed="false">Video</button></span><span class="fopts kopts">Color: <button type="button" data-k="281" aria-pressed="true"><i style="background:#00205B"></i>281 C</button><button type="button" data-k="beige" aria-pressed="false"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button type="button" data-k="grove" aria-pressed="false"><i style="background:#112E33"></i><i style="background:#FBCBBC;margin-left:-9px"></i>Grove Lust</button><button type="button" data-k="altu" aria-pressed="false"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
+<div class="preview" role="group" aria-label="Opciones de la vista previa"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts hopts">Portada: <button type="button" data-h="foto" aria-pressed="true">Foto</button><button type="button" data-h="ondas" aria-pressed="false">Ondas</button><button type="button" data-h="video" aria-pressed="false">Video</button></span><span class="fopts kopts">Color: <button type="button" data-k="281" aria-pressed="true"><i style="background:#00205B"></i>281 C</button><button type="button" data-k="beige" aria-pressed="false"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button type="button" data-k="grove" aria-pressed="false"><i style="background:#112E33"></i><i style="background:#FBCBBC;margin-left:-9px"></i>Grove Lust</button><button type="button" data-k="altu" aria-pressed="false"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button type="button" data-t="a" aria-pressed="true">Actual</button><button type="button" data-t="b" aria-pressed="false">Propuesto</button></span></div>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="Alhena Skat Group, inicio">
@@ -802,7 +814,7 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
   </div></div>
 
   <div class="final"><div class="wrap">
-    <h2>¿Evalúa entrar a un nuevo mercado? Conversemos sobre la decisión que necesita tomar.</h2>
+    <h2 class="fin2"><span>¿Evalúa entrar a un nuevo mercado?</span> <span>Conversemos sobre la decisión que necesita tomar.</span></h2>
     <div class="row" style="justify-content:center"><a class="btn" href="#contacto">Contacto</a></div>
   </div></div>
 </section>
@@ -1019,6 +1031,7 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
 </section>
 </main>
 
+<button type="button" class="totop" aria-label="Volver al inicio"><svg viewBox="0 0 14 18" aria-hidden="true"><path d="M7 17V1.5M1.5 7 7 1.5 12.5 7" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
 <footer>
   <div class="wrap">
     <div class="foot">
@@ -1027,7 +1040,7 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
           <svg width="40" height="40" viewBox="-2 -2 104 104" aria-hidden="true"><path d="M0 100 L50 0 L100 100 L80 100 L40 20 M20 60 H60" fill="none" stroke="currentColor" stroke-width="3"/></svg>
           <span>Alhena Skat Group</span>
         </a>
-        <p style="margin-top:16px;color:rgba(255,255,255,.86)">Desarrollo de negocios y relaciones institucionales en el corredor Canadá–América Latina.</p>
+        <p style="margin-top:16px;color:rgba(255,255,255,.86)">Desarrollo de negocios y Market Entry</p>
       </div>
       <div><h3>Firma</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#sectores">Sectores</a></li><li><a href="#nosotros">Nosotros</a></li></ul></div>
       <div><h3>Perspectivas</h3><ul><li><a href="#perspectivas">Todas</a></li><li><a href="#perspectivas">Análisis</a></li><li><a href="#perspectivas">Misiones y eventos</a></li><li><a href="#perspectivas">Fichas país</a></li></ul></div>
@@ -1076,7 +1089,7 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
 
   const fonts={cg:'"Cormorant Garamond",Georgia,serif',lb:'"Libre Baskerville",Georgia,serif',nr:'Newsreader,Georgia,serif',ss:'"Source Serif 4",Georgia,serif',is:'"Instrument Serif",Georgia,serif',ms:'Montserrat,sans-serif',al:'Alice,Georgia,serif'};
-  document.querySelector('.fopts:not(.copts):not(.hopts):not(.topts):not(.kopts)').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.documentElement.dataset.hf=b.dataset.f;document.querySelectorAll('.fopts:not(.copts):not(.hopts):not(.topts):not(.kopts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
+  document.querySelector('.fopts:not(.copts):not(.hopts):not(.topts):not(.kopts)')?.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.documentElement.style.setProperty('--hf',fonts[b.dataset.f]);document.documentElement.dataset.hf=b.dataset.f;document.querySelectorAll('.fopts:not(.copts):not(.hopts):not(.topts):not(.kopts) button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
 
   // Portada con ondas (canvas): campo denso de líneas onduladas (referencia Pexels) que dibuja en relieve la «A» del logo
   (()=>{const cv=document.getElementById('waves'),ctx=cv.getContext('2d');let w,h,t=0,run=false,raf;const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1121,6 +1134,12 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
  const io=('IntersectionObserver' in window)&&!still?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
  window.__rv=()=>{if(!io)return;document.querySelectorAll(SEL).forEach((el,i)=>{if(el.closest('.preview')||el.classList.contains('in'))return;if(el.closest('.hero-video,.hero-ondas,#hero-foto'))return;el.classList.add('rv');io.observe(el)})};
  window.__rv();})();
+</script>
+<script>
+(()=>{const b=document.querySelector('.totop');if(!b)return;const f=document.querySelector('footer');
+ const chk=()=>{const near=scrollY+innerHeight>document.documentElement.scrollHeight-Math.max(600,f.offsetHeight+200);b.classList.toggle('on',near&&scrollY>400)};
+ addEventListener('scroll',chk,{passive:true});addEventListener('resize',chk);chk();
+ b.addEventListener('click',()=>{if(window.__lenis)window.__lenis.scrollTo(0,{duration:1.6});else scrollTo({top:0,behavior:'smooth'})});})();
 </script>
 </body>
 </html>

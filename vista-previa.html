@@ -729,6 +729,36 @@ footer .totop svg{width:16px;height:22px}
 .pilares .pil-head .eb{white-space:normal!important;max-width:15em}
 .pilares .pil-t h3{min-height:3.5em!important;font-size:clamp(20px,1.6vw,27px)!important}
 .pil-t{top:40%!important}
+/* v31 marco de página, encabezado, a quién acompañamos, ajustes */
+.wrap{max-width:none!important;padding:0 clamp(16px,2.6vw,40px)!important}
+.pilares .pil-wide{width:auto!important;margin-left:0!important;padding:0!important}
+.pilares .pil-head{grid-template-columns:minmax(0,.62fr) minmax(0,2.38fr)!important}
+.pilares .pil-head h2,html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(24px,2.7vw,46px)!important;line-height:1.2!important;max-width:none!important}
+.splith span{font-size:clamp(26px,3.4vw,50px)!important}
+.intro{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.intro-pair{grid-template-columns:minmax(0,.72fr) minmax(0,1.5fr)!important;max-width:none!important;gap:clamp(32px,5vw,90px)!important}
+.intro-pair .pair{gap:clamp(12px,1.4vw,22px)!important}
+.intro-pair .pair .im{aspect-ratio:4/5!important}
+.corredor .auds{grid-template-columns:repeat(3,minmax(0,1fr));gap:0!important;border-top:1px solid color-mix(in srgb,var(--navy) 25%,transparent)}
+.corredor .aud{border:0!important;border-radius:0!important;padding:28px clamp(18px,2.4vw,36px) 32px!important;background:none!important;border-left:1px solid color-mix(in srgb,var(--navy) 18%,transparent)!important;gap:14px}
+.corredor .aud:first-child{border-left:0!important;padding-left:0!important}
+.corredor .aud:hover{background:none!important}
+.corredor .aud:hover .go b{transform:translateX(5px)}
+.corredor .aud .go b{display:inline-block;transition:transform .35s}
+.aud-n{font:500 12px Inter,sans-serif;letter-spacing:.14em;color:color-mix(in srgb,var(--navy) 55%,transparent)}
+.corredor .aud h3{font-size:clamp(26px,2.3vw,34px)!important}
+@media(max-width:800px){.corredor .auds{grid-template-columns:1fr}.corredor .aud{border-left:0!important;padding-left:0!important;border-bottom:1px solid color-mix(in srgb,var(--navy) 18%,transparent)!important}}
+html body footer .foot h3,html.altu.altu body footer .foot h3{font-size:14px!important;letter-spacing:.09em!important}
+header nav a{font-size:14px!important}
+header nav a.nav-ct{color:rgba(255,255,255,.78)}
+.lang{position:relative}
+.lang-b{background:none;border:1px solid rgba(255,255,255,.6);color:#fff;font:500 13px Inter,sans-serif;letter-spacing:.12em;padding:9px 14px;cursor:pointer;min-width:52px}
+.lang-m{list-style:none;margin:0;padding:6px 0;position:absolute;right:0;top:calc(100% + 6px);min-width:150px;background:var(--navy);border:1px solid rgba(255,255,255,.25);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s,transform .2s,visibility .2s;z-index:40}
+.lang:hover .lang-m,.lang:focus-within .lang-m,.lang.open .lang-m{opacity:1;visibility:visible;transform:none}
+.lang::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.lang-m a{display:block;padding:9px 16px!important;font-size:13px!important;color:rgba(255,255,255,.8)!important;text-transform:none!important;letter-spacing:.02em!important;border:0!important}
+.lang-m a:hover,.lang-m a[aria-current]{color:#fff!important;background:rgba(255,255,255,.08)}
+@media(max-width:900px){.lang-m{position:static;opacity:1;visibility:visible;transform:none;border:0;background:none}.lang-b{display:none}}
 </style>
 </head>
 <body>
@@ -745,8 +775,8 @@ footer .totop svg{width:16px;height:22px}
       <a href="#sectores">Sectores</a>
       <a href="#perspectivas">Perspectivas</a>
       <a href="#nosotros">Nosotros</a>
-      <span class="langs"><b>ES</b> · EN · FR</span>
-      <a class="btn" href="#contacto">Contacto</a>
+      <a href="#contacto" class="nav-ct">Contacto</a>
+      <div class="lang"><button type="button" class="lang-b" aria-haspopup="true" aria-expanded="false">ES</button><ul class="lang-m" role="menu"><li><a href="#" role="menuitem" aria-current="true">ES · Español</a></li><li><a href="#" role="menuitem">EN · English</a></li><li><a href="#" role="menuitem">FR · Français</a></li></ul></div>
     </nav>
   </div>
 </header>
@@ -810,9 +840,9 @@ footer .totop svg{width:16px;height:22px}
     </div>
     <p class="eb aud-eb">A quién acompañamos</p>
     <div class="auds">
-      <a class="aud" href="#servicios"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V8l6-4v17M9 21V4l12 5v12M3 21h18M13 12h4M13 16h4"/></svg><h3>Empresas</h3><p>Quieren vender en un nuevo mercado, encontrar distribuidores o cerrar alianzas.</p><span class="go">Ver servicios para empresas <b aria-hidden="true">→</b></span></a>
-      <a class="aud" href="#servicios"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><h3>Inversionistas</h3><p>Evalúan una oportunidad y necesitan contexto, contrapartes confiables y acompañamiento.</p><span class="go">Ver servicios para inversionistas <b aria-hidden="true">→</b></span></a>
-      <a class="aud" href="#servicios-instituciones"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"/></svg><h3>Instituciones</h3><p>Organizan misiones, buscan aliados o atraen inversión al otro lado del corredor.</p><span class="go">Ver servicios para instituciones <b aria-hidden="true">→</b></span></a>
+      <a class="aud" href="#servicios"><span class="aud-n">01</span><h3>Empresas</h3><p>Quieren vender en un nuevo mercado, encontrar distribuidores o cerrar alianzas.</p><span class="go">Ver servicios para empresas <b aria-hidden="true">→</b></span></a>
+      <a class="aud" href="#servicios"><span class="aud-n">02</span><h3>Inversionistas</h3><p>Evalúan una oportunidad y necesitan contexto, contrapartes confiables y acompañamiento.</p><span class="go">Ver servicios para inversionistas <b aria-hidden="true">→</b></span></a>
+      <a class="aud" href="#servicios-instituciones"><span class="aud-n">03</span><h3>Instituciones</h3><p>Organizan misiones, buscan aliados o atraen inversión al otro lado del corredor.</p><span class="go">Ver servicios para instituciones <b aria-hidden="true">→</b></span></a>
     </div>
   </div></div>
 
@@ -1123,7 +1153,7 @@ footer .totop svg{width:16px;height:22px}
           <svg width="40" height="40" viewBox="-2 -2 104 104" aria-hidden="true"><path d="M0 100 L50 0 L100 100 L80 100 L40 20 M20 60 H60" fill="none" stroke="currentColor" stroke-width="3"/></svg>
           <span>Alhena Skat Group</span>
         </a>
-        <p style="margin-top:16px;color:rgba(255,255,255,.86)">Desarrollo de negocios y Market Entry</p>
+        <p style="margin-top:16px;color:rgba(255,255,255,.86)">Desarrollo de negocios | Market Entry</p>
       </div>
       <div><h3>Firma</h3><ul><li><a href="#servicios">Servicios</a></li><li><a href="#sectores">Sectores</a></li><li><a href="#nosotros">Nosotros</a></li></ul></div>
       <div><h3>Perspectivas</h3><ul><li><a href="#perspectivas">Todas</a></li><li><a href="#perspectivas">Análisis</a></li><li><a href="#perspectivas">Misiones y eventos</a></li><li><a href="#perspectivas">Fichas país</a></li></ul></div>
@@ -1230,6 +1260,9 @@ footer .totop svg{width:16px;height:22px}
  const rows={};cs.forEach(c=>{(rows[c.offsetTop]=rows[c.offsetTop]||[]).push(c)});
  Object.values(rows).forEach(r=>{if(r.length<2)return;const hs=r.map(after),mx=Math.max(...hs);r.forEach((c,k)=>{c.style.paddingBottom='';c.style.paddingBottom=(parseFloat(getComputedStyle(c).paddingBottom)+mx-hs[k])+'px'})})};
  addEventListener('resize',run);document.fonts&&document.fonts.ready.then(run);addEventListener('hashchange',()=>setTimeout(run,700));document.addEventListener('click',e=>{if(e.target.closest('.topts'))setTimeout(run,60)});setTimeout(run,300);})();
+</script>
+<script>
+(()=>{const l=document.querySelector('.lang');if(!l)return;const b=l.querySelector('.lang-b');b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});l.querySelectorAll('.lang-m a').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));document.addEventListener('click',e=>{if(!l.contains(e.target)){l.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
 </script>
 </body>
 </html>

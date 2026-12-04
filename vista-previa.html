@@ -762,6 +762,17 @@ header nav a.nav-ct{color:rgba(255,255,255,.78)}
 .pilares .pil-wide{width:100vw!important;margin-left:calc(50% - 50vw)!important;padding:0 clamp(16px,2.6vw,40px)!important;box-sizing:border-box}
 .wrap.intro-pair{max-width:none!important;padding:0 clamp(16px,2.6vw,40px)!important}
 main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud p,.ct-sub,.intro-red,.svcard p,.svc p,.legal p,.card p,.ct-book p,.values p){text-align:justify;hyphens:none}
+/* v33 sin líneas divisorias; servicios alterna oscuro/claro y se lee de corrido */
+.band{border-top:0!important}
+#p-servicios .band{padding:clamp(52px,6vw,84px) 0}
+#p-servicios .navy.band{padding-bottom:clamp(40px,4.5vw,64px)}
+.pasos-srv{background:var(--gray)}
+.pasos-srv .eb{color:color-mix(in srgb,var(--navy) 70%,transparent)!important}
+.pasos-srv h2{color:var(--navy)!important}
+.pasos-srv .steps6 li{border-top-color:color-mix(in srgb,var(--navy) 18%,transparent)}
+.pasos-srv .steps6 .num{color:color-mix(in srgb,var(--navy) 55%,transparent)}
+.pasos-srv .steps6 h3{color:var(--navy)!important}
+.pasos-srv .steps6 p{color:var(--gray-ink)!important}
 </style>
 </head>
 <body>

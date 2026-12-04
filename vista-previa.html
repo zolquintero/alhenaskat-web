@@ -730,8 +730,6 @@ footer .totop svg{width:16px;height:22px}
 .pilares .pil-t h3{min-height:3.5em!important;font-size:clamp(20px,1.6vw,27px)!important}
 .pil-t{top:40%!important}
 /* v31 marco de página, encabezado, a quién acompañamos, ajustes */
-.wrap{max-width:none!important;padding:0 clamp(16px,2.6vw,40px)!important}
-.pilares .pil-wide{width:auto!important;margin-left:0!important;padding:0!important}
 .pilares .pil-head{grid-template-columns:minmax(0,.62fr) minmax(0,2.38fr)!important}
 .pilares .pil-head h2,html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(24px,2.7vw,46px)!important;line-height:1.2!important;max-width:none!important}
 .splith span{font-size:clamp(26px,3.4vw,50px)!important}
@@ -760,6 +758,10 @@ header nav a.nav-ct{color:rgba(255,255,255,.78)}
 .lang-m a:hover,.lang-m a[aria-current]{color:#fff!important;background:rgba(255,255,255,.08)}
 @media(max-width:900px){.lang-m{position:static;opacity:1;visibility:visible;transform:none;border:0;background:none}.lang-b{display:none}}
 .pilares .pil-head h2,html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(20px,2.05vw,34px)!important}
+/* v32 marco = límite; solo pilares y fotos de la firma usan todo el ancho; textos justificados */
+.pilares .pil-wide{width:100vw!important;margin-left:calc(50% - 50vw)!important;padding:0 clamp(16px,2.6vw,40px)!important;box-sizing:border-box}
+.wrap.intro-pair{max-width:none!important;padding:0 clamp(16px,2.6vw,40px)!important}
+main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud p,.ct-sub,.intro-red,.svcard p,.svc p,.legal p,.card p,.ct-book p,.values p){text-align:justify;hyphens:none}
 </style>
 </head>
 <body>

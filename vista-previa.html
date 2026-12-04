@@ -817,6 +817,26 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 .svlist{column-gap:28px!important}
 .svlist li{grid-template-columns:34px 1fr!important;gap:10px!important}
 .svlist h3{font-size:clamp(16px,1.25vw,19px)!important}
+.journey .jn{animation:none!important}
+.jdot{display:none!important}
+/* v36 páginas internas: un solo fondo azul profundo y espaciado compacto */
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.band,:is(.pasos-srv,.wash,.contacto,.red-aliados,.statement)){background:transparent!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .band,:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.pasos-srv,.wash,.contacto,.red-aliados,.statement){padding:clamp(34px,3.6vw,52px) 0!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) > div:first-child{padding-top:clamp(56px,6vw,88px)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) > div:last-child{padding-bottom:clamp(64px,7vw,100px)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.pasos-srv,.wash,.contacto,.red-aliados,.statement) :is(h1,h2,h3,.eb,.ct-h,.jn,b):not(.ct-form,.ct-form *,.ct-info,.ct-info *,.logo-tile,.logo-tile *,.card,.card *,input,select,textarea,.btn){color:#fff!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.pasos-srv,.wash,.contacto,.red-aliados,.statement) :is(p,li,span,dd,dt,label,small,.ct-sub,.intro-red,.nota):not(.ct-form,.ct-form *,.ct-info,.ct-info *,.logo-tile,.logo-tile *,.card,.card *,input,select,textarea,.btn){color:rgba(255,255,255,.78)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .eb{color:rgba(255,255,255,.62)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey::before{background:rgba(255,255,255,.3)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey::after{background:#fff!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .jn{background:var(--navy)!important;border-color:rgba(255,255,255,.8)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey li:hover .jn{background:#fff!important;color:var(--navy)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .steps6 li{border-top-color:rgba(255,255,255,.18)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .steps6 .num{color:rgba(255,255,255,.6)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .svlist .inc2 b{color:rgba(255,255,255,.9)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.pasos-srv,.wash,.contacto,.red-aliados,.statement) .btn:not(.ct-form .btn){color:#fff!important;border-color:rgba(255,255,255,.75)!important}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .ct-book{border:1px solid rgba(255,255,255,.22)}
+:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .ct-book *{color:#fff!important}
 </style>
 </head>
 <body>
@@ -977,7 +997,7 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
   <div class="band pasos-srv"><div class="wrap">
     <p class="eb">Cómo trabajamos, paso a paso</p>
     <h2 class="h2" style="margin-bottom:34px">Del diagnóstico al acuerdo</h2>
-    <div class="journey-w"><span class="jdot" aria-hidden="true"></span><ol class="journey"><li><span class="jn" aria-hidden="true">01</span><h3><span class="sr">Paso 1: </span>Diagnóstico</h3><p>Evaluamos su objetivo, su oferta y el mercado antes de comprometer recursos. Si la oportunidad no es real, lo sabrá desde el inicio.</p></li><li><span class="jn" aria-hidden="true">02</span><h3><span class="sr">Paso 2: </span>Mapa de mercado y actores</h3><p>Identificamos compradores, socios, competidores y las entidades públicas que intervienen en la decisión.</p></li><li><span class="jn" aria-hidden="true">03</span><h3><span class="sr">Paso 3: </span>Lista priorizada</h3><p>Seleccionamos con usted los socios, compradores o entidades con mayor probabilidad de avanzar.</p></li><li><span class="jn" aria-hidden="true">04</span><h3><span class="sr">Paso 4: </span>Contacto con quien decide</h3><p>Llegamos a las personas que toman la decisión, con una propuesta clara para cada una.</p></li><li><span class="jn" aria-hidden="true">05</span><h3><span class="sr">Paso 5: </span>Estructuración y negociación</h3><p>Definimos el aporte de cada parte y acompañamos la negociación de los términos.</p></li><li><span class="jn" aria-hidden="true">06</span><h3><span class="sr">Paso 6: </span>Acompañamiento hasta el acuerdo</h3><p>Seguimos el proceso hasta que la oportunidad se convierte en un acuerdo o un proyecto concreto.</p></li></ol></div>
+    <div class="journey-w"><ol class="journey"><li><span class="jn" aria-hidden="true">01</span><h3><span class="sr">Paso 1: </span>Diagnóstico</h3><p>Evaluamos su objetivo, su oferta y el mercado antes de comprometer recursos. Si la oportunidad no es real, lo sabrá desde el inicio.</p></li><li><span class="jn" aria-hidden="true">02</span><h3><span class="sr">Paso 2: </span>Mapa de mercado y actores</h3><p>Identificamos compradores, socios, competidores y las entidades públicas que intervienen en la decisión.</p></li><li><span class="jn" aria-hidden="true">03</span><h3><span class="sr">Paso 3: </span>Lista priorizada</h3><p>Seleccionamos con usted los socios, compradores o entidades con mayor probabilidad de avanzar.</p></li><li><span class="jn" aria-hidden="true">04</span><h3><span class="sr">Paso 4: </span>Contacto con quien decide</h3><p>Llegamos a las personas que toman la decisión, con una propuesta clara para cada una.</p></li><li><span class="jn" aria-hidden="true">05</span><h3><span class="sr">Paso 5: </span>Estructuración y negociación</h3><p>Definimos el aporte de cada parte y acompañamos la negociación de los términos.</p></li><li><span class="jn" aria-hidden="true">06</span><h3><span class="sr">Paso 6: </span>Acompañamiento hasta el acuerdo</h3><p>Seguimos el proceso hasta que la oportunidad se convierte en un acuerdo o un proyecto concreto.</p></li></ol></div>
   </div></div>
   <div class="band"><div class="wrap">
     <p class="eb">Para empresas e inversionistas</p>

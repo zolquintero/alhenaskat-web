@@ -793,6 +793,10 @@ main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud 
 .journey h3{font-family:var(--hf)!important;font-weight:400!important;font-size:clamp(16px,1.25vw,19px)!important;line-height:1.25;color:var(--navy)!important;margin:0 0 8px;min-height:2.5em}
 .journey p{font-size:14px!important;line-height:1.55;color:var(--gray-ink)!important;text-align:left!important}
 @media(max-width:900px){.journey{grid-template-columns:1fr;gap:0}.journey::before,.journey::after{left:23px;right:auto;top:24px;bottom:24px;width:1px!important;height:auto}.journey li{display:grid;grid-template-columns:48px 1fr;column-gap:18px;padding-bottom:26px}.journey li .jn{grid-row:span 2;margin:0}.journey h3{min-height:0}}
+.svlist{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){.svlist{grid-template-columns:1fr!important}}
+.svlist li{grid-template-columns:44px 1fr!important}
+.journey::before{background:color-mix(in srgb,var(--navy) 45%,transparent)!important}
 </style>
 </head>
 <body>

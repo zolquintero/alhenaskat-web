@@ -844,6 +844,41 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey :is(h3,.jn){color:#fff!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey p{color:rgba(255,255,255,.75)!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey li:hover .jn{background:#fff!important;color:var(--navy)!important}
+/* v38 móvil: menú a pantalla completa, pilares deslizables, sin justificado, columnas apiladas */
+html,body{overflow-x:clip}
+.menu .i-close{display:none}
+.menu[aria-expanded=true] .i-open{display:none}
+.menu[aria-expanded=true] .i-close{display:block}
+@media(max-width:900px){
+ header .bar{position:relative}
+ .logo,.menu{position:relative;z-index:7}
+ nav#nav{position:fixed!important;inset:0!important;height:100dvh;display:flex!important;flex-direction:column;align-items:flex-start!important;justify-content:flex-start;gap:0!important;padding:118px 24px 40px!important;background:var(--navy)!important;border:0!important;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s;z-index:6;overflow-y:auto}
+ nav#nav.open{opacity:1;visibility:visible}
+ nav#nav > a{font-size:22px!important;letter-spacing:.06em!important;padding:9px 0!important;border:0!important;color:#fff!important;opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+ nav#nav.open > a{opacity:1;transform:none}
+ nav#nav.open > a:nth-child(1){transition-delay:.06s}nav#nav.open > a:nth-child(2){transition-delay:.12s}nav#nav.open > a:nth-child(3){transition-delay:.18s}nav#nav.open > a:nth-child(4){transition-delay:.24s}nav#nav.open > a:nth-child(5){transition-delay:.30s}nav#nav.open > a:nth-child(6){transition-delay:.36s}
+ nav#nav:has(> a:active) > a:not(:active){opacity:.35}
+ nav#nav .lang{margin-top:38px;opacity:0;transition:opacity .5s .4s}
+ nav#nav.open .lang{opacity:1}
+ nav#nav .lang-b{display:none}
+ nav#nav .lang-m{position:static!important;display:flex!important;gap:8px;padding:0!important;border:0!important;background:none!important;opacity:1!important;visibility:visible!important;transform:none!important}
+ nav#nav .lang-m a{border:1px solid rgba(255,255,255,.55)!important;padding:8px 12px!important;font-size:12px!important;letter-spacing:.12em!important}
+ .wrap.intro-pair{grid-template-columns:1fr!important;gap:30px!important}
+ .intro-pair .pair .im{aspect-ratio:3/4!important}
+ .pilares .pil-head{grid-template-columns:1fr!important;gap:10px!important}
+ .pilares .pil-head .eb{max-width:none!important}
+ .pilares .pil-head h2{font-size:clamp(22px,6vw,28px)!important}
+ .pilares .pil-grid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px!important;padding-bottom:6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .pilares .pil-grid::-webkit-scrollbar{display:none}
+ .pilares .pil{flex:0 0 82%;height:min(72vh,560px)!important;scroll-snap-align:start}
+ .pilares .pil:hover{transform:none}
+ .journey.cmp{grid-template-columns:1fr!important}
+}
+@media(max-width:700px){
+ main p,main li,main dd{text-align:left!important}
+ .band{padding:clamp(48px,12vw,64px) 0}
+ .svlist li{grid-template-columns:30px 1fr!important}
+}
 </style>
 <style>.preview{display:none!important}
 .ct-mail{background:#fff;border-radius:14px;padding:clamp(26px,3vw,40px);display:flex;flex-direction:column;gap:18px;align-items:flex-start}
@@ -851,7 +886,7 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 #p-contacto .contacto .ct-mail p.ct-mail-t{color:var(--navy)!important}
 #p-contacto .contacto .ct-mail a.btn.btn.btn{color:var(--navy)!important;border-color:var(--navy)!important}
 .ct-mail .btn{color:var(--navy)!important;border-color:var(--navy)!important;text-transform:none;font-size:16px}
-</style><meta content="Développement des affaires et entrée sur les marchés dans le corridor Canada–Amérique latine. Intelligence de marché sur mesure, sources primaires et connaissance institutionnelle." name="description"/><meta content="noindex" name="robots"/></head>
+</style><meta content="Développement des affaires et entrée sur les marchés dans le corridor Canada–Amérique latine. Intelligence de marché sur mesure, sources primaires et connaissance institutionnelle." name="description"/><meta content="noindex" name="robots"/><style>@media(max-width:900px){nav#nav .lang-m .ln{display:none}}</style></head>
 <body>
 <div aria-label="Opciones de la vista previa" class="preview" role="group"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts hopts">Portada: <button aria-pressed="true" data-h="foto" type="button">Foto</button><button aria-pressed="false" data-h="ondas" type="button">Ondas</button><button aria-pressed="false" data-h="video" type="button">Video</button></span><span class="fopts kopts">Color: <button aria-pressed="true" data-k="281" type="button"><i style="background:#00205B"></i>281 C</button><button aria-pressed="false" data-k="beige" type="button"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button aria-pressed="false" data-k="grove" type="button"><i style="background:#112E33"></i><i style="background:#FBCBBC;margin-left:-9px"></i>Grove Lust</button><button aria-pressed="false" data-k="altu" type="button"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button aria-pressed="true" data-t="a" type="button">Actual</button><button aria-pressed="false" data-t="b" type="button">Propuesto</button></span></div>
 <header>
@@ -860,13 +895,13 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 <svg aria-hidden="true" height="38" viewbox="-2 -2 104 104" width="38"><path d="M0 100 L50 0 L100 100 L80 100 L40 20 M20 60 H60" fill="none" stroke="currentColor" stroke-width="3.2"></path></svg>
 <span>Alhena Skat Group</span>
 </a>
-<button aria-expanded="false" aria-label="Ouvrir le menu" class="menu" id="menu"><svg aria-hidden="true" height="24" viewbox="0 0 24 24" width="24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.8"></path></svg></button>
+<button aria-expanded="false" aria-label="Ouvrir le menu" class="menu" id="menu"><svg aria-hidden="true" class="i-open" height="26" viewbox="0 0 24 24" width="26"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.3"></path></svg><svg aria-hidden="true" class="i-close" height="26" viewbox="0 0 24 24" width="26"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.3"></path></svg></button>
 <nav aria-label="Principal" id="nav">
 <a href="#servicios">Services</a>
 <a href="#sectores">Secteurs</a>
 <a href="#nosotros">À propos</a>
 <a class="nav-ct" href="#contacto">Contact</a>
-<div class="lang"><button aria-expanded="false" aria-haspopup="true" class="lang-b" type="button">FR</button><ul class="lang-m" role="menu"><li><a href="lanzamiento.html" hreflang="es" role="menuitem">ES · Español</a></li><li><a href="lanzamiento-en.html" hreflang="en" role="menuitem">EN · English</a></li><li><a aria-current="true" href="lanzamiento-fr.html" hreflang="fr" role="menuitem">FR · Français</a></li></ul></div>
+<div class="lang"><button aria-expanded="false" aria-haspopup="true" class="lang-b" type="button">FR</button><ul class="lang-m" role="menu"><li><a href="lanzamiento.html" hreflang="es" role="menuitem">ES<span class="ln"> · Español</span></a></li><li><a href="lanzamiento-en.html" hreflang="en" role="menuitem">EN<span class="ln"> · English</span></a></li><li><a aria-current="true" href="lanzamiento-fr.html" hreflang="fr" role="menuitem">FR<span class="ln"> · Français</span></a></li></ul></div>
 </nav>
 </div>
 </header>
@@ -1196,6 +1231,9 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 </script>
 <script>
 (()=>{const l=document.querySelector('.lang');if(!l)return;const b=l.querySelector('.lang-b');b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});document.addEventListener('click',e=>{if(!l.contains(e.target)){l.classList.remove('open');b.setAttribute('aria-expanded','false')}});})();
+</script>
+<script>
+(()=>{const m=document.getElementById('menu'),n=document.getElementById('nav');if(!m||!n)return;new MutationObserver(()=>{const o=n.classList.contains('open');if(window.__lenis){o?window.__lenis.stop():window.__lenis.start()}document.documentElement.style.overflow=o?'hidden':''}).observe(n,{attributes:true,attributeFilter:['class']});n.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');m.setAttribute('aria-expanded','false')}));})();
 </script>
 <script>(()=>{const c=(s)=>{const b=document.querySelector(s);if(b)b.click()};c('.kopts button[data-k="altu"]');c('.hopts button[data-h="video"]');c('.topts button[data-t="b"]');
 const hid=['perspectivas','articulo','ficha','privacidad'];const fix=()=>{if(hid.includes(location.hash.slice(1)))location.hash='#inicio'};addEventListener('hashchange',fix);fix();})();</script></body>

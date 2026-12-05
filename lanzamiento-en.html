@@ -8,11 +8,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&amp;family=Cormorant+Garamond:wght@400;500;600&amp;family=Libre+Baskerville:wght@400&amp;family=Inter:wght@300;400;500;600&amp;family=Newsreader:opsz,wght@6..72,300;6..72,400&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;family=Instrument+Serif&amp;display=swap" rel="stylesheet"/>
 <style>
-/* VOICE: institucional, sobria, a la altura de una agencia de inversión.
-   IDEA: la carpeta de una firma del corredor: portada, servicios, sectores y un archivo vivo de Perspectivas.
-   PICTURE: tipografía y bandas azul marino; espacios marcados para fotos propias.
-   COLOUR and TYPE: un solo azul marino continuo #00205B (Pantone 281 C) con blanco; pie azul; gris como color secundario. Títulos en serif (a elegir), texto en Inter.
-   LAYOUT: menú fijo (Servicios · Sectores · Perspectivas · Nosotros · Contacto), páginas por ancla. */
+
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--navy:#00205B;--white:#FFFFFF;--ink:#000000;--line:color-mix(in srgb,var(--navy) 16%,transparent);--soft:rgba(0,0,0,.72);--wash:color-mix(in srgb,var(--navy) 5%,transparent)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -128,7 +124,7 @@ footer a{color:var(--white);text-decoration:none}
 }
 @media(max-width:600px){.grid3,.grid2,.cards,.sect,.steps,.foot,.cform{grid-template-columns:minmax(0,1fr)}}
 
-/* ---- Tema oscuro continuo (v2) ---- */
+
 :root{--hf:"Libre Baskerville",Georgia,serif}
 body{background:var(--navy);color:var(--white);font-weight:300}
 h1,h2,h3{color:var(--white);font-family:var(--hf);font-weight:500;letter-spacing:.005em}
@@ -177,7 +173,7 @@ footer{background:var(--ink)}
 .copts i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.7)}
 @media(max-width:900px){nav{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.1)}}
 
-/* ---- Flujo tipo Looka (v3) ---- */
+
 .hero{min-height:calc(92vh - 84px)}
 .h1.big{font-size:clamp(40px,6vw,84px);line-height:1.06;max-width:1050px}
 .photo{margin:0;position:relative;background:var(--ph);overflow:hidden}
@@ -207,7 +203,7 @@ footer{background:var(--ink)}
 .final h2{font-size:clamp(32px,4.4vw,60px);font-weight:400;max-width:1050px;margin:0 auto;line-height:1.12}
 @media(max-width:900px){.split2,.split2.rev{grid-template-columns:minmax(0,1fr)}.photo.tall{aspect-ratio:4/3}.svcrow{grid-template-columns:44px minmax(0,1fr) 24px}}
 
-/* ---- Paleta azul, gris y blanco + encabezado sin línea (v3b) ---- */
+
 :root{--gray:#ECEDF0;--gray-ink:#5B5F6B}
 header{border-bottom:0;transition:box-shadow .25s}
 header.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.28)}
@@ -227,7 +223,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 .photo.img figcaption{z-index:2;font-size:11px;color:rgba(255,255,255,.75)}
 @media(prefers-reduced-motion:no-preference){.photo.img img{animation:kb 22s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.07)}}.photo.img::before{animation:none}}
 
-/* ---- v5: portada tipo Aera + corredor y método tipo Alfombra Roja ---- */
+
 .hero.aera{position:relative;min-height:calc(100vh - 84px);display:flex;align-items:center;overflow:hidden;padding:0}
 .ribbons{position:absolute;inset:0;width:100%;height:100%}
 @media(prefers-reduced-motion:no-preference){.ribbons .rb{animation:rbm 26s ease-in-out infinite alternate;transform-origin:center}@keyframes rbm{to{transform:translate(-3%,2%) scale(1.06)}}}
@@ -283,7 +279,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---- v6: tarjetas de servicio con foto al pasar el cursor (idea Alfombra Roja) ---- */
+
 .svcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .svcard{position:relative;overflow:hidden;border-radius:18px;background:var(--white);color:var(--navy);text-decoration:none;min-height:400px;padding:28px 24px;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
 .svcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .45s,transform .9s;z-index:-2}
@@ -302,7 +298,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 @media(max-width:1000px){.svcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.svcards{grid-template-columns:1fr}.svcard{min-height:320px}}
 
-/* ---- v7: portada alternativa con ondas en movimiento (canvas) ---- */
+
 .hero-ondas{position:relative;min-height:calc(100vh - 84px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 75% 100%,var(--glow,rgba(30,90,200,.45)),transparent 75%),var(--navy)}
 .hero-ondas[hidden]{display:none}
 #waves{position:absolute;inset:0;width:100%;height:100%}
@@ -312,12 +308,12 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 @media(prefers-reduced-motion:no-preference){.hero-ondas h1,.hero-ondas .rule{animation:fu 1.2s ease-out both}@keyframes fu{from{opacity:0;transform:translateY(22px)}}}
 @media(max-width:900px){.hero-ondas{min-height:calc(88vh - 70px)}}
 
-/* ---- v8: portada con red triangular en movimiento (inspirada en video de Pexels) ---- */
+
 #mesh{position:absolute;inset:0;width:100%;height:100%}
 .hero-red{background:radial-gradient(ellipse 60% 70% at 85% 60%,rgba(40,100,210,.35),transparent 70%),var(--navy)}
 .hero-red::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 70%,transparent) 0%,transparent 60%);pointer-events:none}
 
-/* ---- v9: ondas como campo de líneas ---- */
+
 #hero-ondas::before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,color-mix(in srgb,var(--navy) 88%,transparent) 0%,color-mix(in srgb,var(--navy) 70%,transparent) 42%,transparent 62%);pointer-events:none}
 #hero-ondas h1{max-width:min(760px,58vw)}
 @media(max-width:760px){#hero-ondas h1{max-width:none}#hero-ondas::before{background:color-mix(in srgb,var(--navy) 55%,transparent)}}
@@ -325,7 +321,7 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 .hero-red h1{max-width:min(760px,58vw)}
 @media(max-width:760px){.hero-red h1{max-width:none}}
 
-/* ---- v10: dúo de fotos Panamá–Canadá (idea Southbridge / Alfombra Roja) ---- */
+
 .duo{position:relative;aspect-ratio:1/1.08;width:112%;margin-right:-6%}
 .duo .frame{position:absolute;right:-14px;top:-14px;width:46%;height:40%;border:1px solid rgba(255,255,255,.35);border-radius:22px}
 .duo .ph{position:absolute;margin:0;overflow:hidden;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
@@ -341,14 +337,14 @@ footer{background:var(--navy);border-top:1px solid rgba(255,255,255,.14)}
 .duo .d1{left:calc(70% - 6px);top:calc(40% - 6px)}.duo .d2{left:calc(30% - 6px);top:calc(78% - 6px)}
 @media(max-width:900px){.duo{width:100%;max-width:520px;margin:10px auto 0}}
 
-/* ---- v11: titular de portada que no choca con la «A» y tamaño por tipografía ---- */
+
 #hero-ondas h1,.hero-red h1{max-width:min(620px,46vw);font-size:clamp(30px,3.9vw,56px);line-height:1.12}
 html[data-hf=lb] #hero-ondas h1,html[data-hf=lb] .hero-red h1{font-size:clamp(26px,3vw,44px);line-height:1.22}
 html[data-hf=lb] .h1.big{font-size:clamp(32px,4.4vw,62px);line-height:1.18}
 html[data-hf=al] #hero-ondas h1,html[data-hf=al] .hero-red h1,html[data-hf=ms] #hero-ondas h1,html[data-hf=ms] .hero-red h1{font-size:clamp(28px,3.4vw,50px)}
 @media(max-width:760px){#hero-ondas h1,.hero-red h1{max-width:none;font-size:clamp(28px,8vw,40px)}html[data-hf=lb] #hero-ondas h1,html[data-hf=lb] .hero-red h1{font-size:clamp(24px,6.6vw,34px)}}
 
-/* ---- v11: sección «Nuestra red» ---- */
+
 .red-aliados{background:var(--gray);color:var(--navy);padding:clamp(70px,9vw,120px) 0}
 .red-aliados .eb{color:var(--gray-ink)!important}
 .red-aliados h2{color:var(--navy)!important;font-size:clamp(32px,4vw,52px);font-weight:400;margin-bottom:14px}
@@ -370,7 +366,7 @@ html[data-hf=al] #hero-ondas h1,html[data-hf=al] .hero-red h1,html[data-hf=ms] #
 @media(max-width:1000px){.aliados{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.aliados{grid-template-columns:1fr}}
 
-/* ---- v12: Nuestra red solo con logos (referencia Invest Panama) ---- */
+
 .red-aliados{background:var(--white);text-align:center}
 .red-aliados .intro-red{margin:0 auto 40px}
 .logos{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
@@ -380,7 +376,7 @@ html[data-hf=al] #hero-ondas h1,html[data-hf=al] .hero-red h1,html[data-hf=ms] #
 .red-aliados .nota{margin-top:28px}
 @media(max-width:600px){.logo-tile{width:calc(50% - 12px);height:110px;padding:14px}}
 
-/* ---- v12: par de fotos editorial (reemplaza el dúo superpuesto) ---- */
+
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
 .pair figure{margin:0}
 .pair .p2{margin-top:72px}
@@ -391,26 +387,26 @@ html[data-hf=al] #hero-ondas h1,html[data-hf=al] .hero-red h1,html[data-hf=ms] #
 .pair figcaption span{color:rgba(255,255,255,.5);font-weight:500;padding-right:12px;border-right:1px solid rgba(255,255,255,.35)}
 @media(max-width:900px){.pair{max-width:520px;margin:8px auto 0}.pair .p2{margin-top:44px}}
 
-/* ---- v12: la portada animada sube por detrás del menú ---- */
+
 html.ov header:not(.scrolled){background:transparent;box-shadow:none}
 html.ov #hero-ondas,html.ov #hero-red{margin-top:calc(-1 * var(--hh,84px));padding-top:var(--hh,84px);min-height:100vh}
 @media(max-width:900px){html.ov #hero-ondas,html.ov #hero-red{min-height:92vh}}
 
-/* ---- v12: aviso de privacidad ---- */
+
 .legal p{color:rgba(255,255,255,.82)!important;font-size:16px;line-height:1.7;margin-bottom:16px}
 .legal b{color:#fff}.legal a{color:#fff}
 .chk{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px;font-size:14px;line-height:1.5}
 .chk input{width:18px!important;height:18px;min-height:0!important;margin-top:2px;flex:none;accent-color:var(--navy)}
 .chk a{color:inherit;text-decoration:underline}
 
-/* ---- v13: par de fotos lado a lado y más grande ---- */
+
 .intro-pair{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)!important;max-width:1320px}
 .intro-pair .pair .p2{margin-top:0}
 .intro-pair .pair{gap:14px}
 .intro-pair .pair .im{aspect-ratio:4/5.4}
 @media(max-width:900px){.intro-pair{grid-template-columns:minmax(0,1fr)!important}.intro-pair .pair{max-width:none}}
 
-/* ---- v14: comparación de textos Actual / Propuesto ---- */
+
 .v-b{display:none}
 html[data-tx=b] .v-a{display:none!important}
 html[data-tx=b] .v-b{display:block}
@@ -422,7 +418,7 @@ html[data-tx=b] .v-b{display:block}
 html[data-tx=b] .svcard{min-height:520px}
 .lead-red{font-family:var(--hf);font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:var(--navy);max-width:760px;margin:0 auto 14px}
 
-/* ---- v15: tarjetas de audiencia ---- */
+
 .auds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .aud{display:flex;flex-direction:column;gap:12px;padding:30px 26px;border:1px solid rgba(255,255,255,.2);border-radius:14px;text-decoration:none;color:#fff;transition:background .3s,border-color .3s}
 .aud svg{color:rgba(255,255,255,.85)}
@@ -433,15 +429,15 @@ html[data-tx=b] .svcard{min-height:520px}
 .aud:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.5)}.aud:hover .go b{transform:translateX(5px)}
 @media(max-width:900px){.auds{grid-template-columns:1fr}}
 
-/* ---- v15: pie con la misma tipografía del menú ---- */
+
 footer h3{font-family:Inter,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase}
 
-/* ---- v15: textos legibles en secciones grises ---- */
+
 .wash .svc{border-top-color:var(--navy)}
 .wash .svc h3{color:var(--navy)!important}
 .wash p,.wash li,.wash .svc p,.wash .svc ul{color:var(--gray-ink)!important}
 
-/* ---- v15: página de contacto clara (Admix + Southbridge) ---- */
+
 .contacto{background:var(--gray);color:var(--navy);padding:clamp(56px,8vw,104px) 0}
 .contacto .eb{color:var(--gray-ink)!important}
 .ct-h{font-family:var(--hf);font-weight:400;font-size:clamp(34px,4.6vw,60px);line-height:1.1;color:var(--navy)!important;max-width:820px;margin-bottom:16px}
@@ -475,21 +471,21 @@ footer h3{font-family:Inter,sans-serif!important;font-size:12px!important;font-w
 .ct-info a{color:var(--navy);word-break:break-word}
 @media(max-width:900px){.ct-grid{grid-template-columns:1fr}.ct-form .two,.tiles{grid-template-columns:1fr}}
 
-/* ---- v16: fotos rotativas por sector ---- */
+
 .pair .im{position:relative}
 .pair .rot img{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
 .pair .rot img.on{opacity:1}
 .pair figcaption em{font-style:normal;color:rgba(255,255,255,.6);font-weight:500}
-/* ---- v16: el número de la tarjeta de servicio ya no queda debajo del título ---- */
+
 .svcard .n{position:static;margin-bottom:auto;padding-bottom:18px}
-/* ---- v16: agendar directo (contacto) ---- */
+
 .ct-side{display:grid;gap:18px}
 .ct-book{background:var(--navy);color:#fff;border-radius:14px;padding:clamp(22px,3vw,32px);position:relative;overflow:hidden}
 .ct-book h2{font-family:var(--hf);font-weight:400;font-size:26px;line-height:1.2;color:#fff!important;margin-bottom:10px}
 .ct-book p{color:rgba(255,255,255,.8)!important;font-size:15px;line-height:1.6;margin-bottom:18px}
 .ct-book .btn{background:#fff;color:var(--navy)!important}
 .ct-book .pend{display:block;margin-top:12px;font-size:12px;color:rgba(255,255,255,.6)}
-/* ---- v16: portada con video ---- */
+
 .hero-video{position:relative;min-height:calc(100vh - 84px);display:flex;align-items:center;overflow:hidden;background:var(--navy)}
 .hero-video[hidden]{display:none}
 .hero-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -502,17 +498,17 @@ html.ov .hero-video{margin-top:calc(-1 * var(--hh,84px));padding-top:var(--hh,84
 @media(max-width:760px){.hero-video h1{max-width:none;font-size:clamp(28px,8vw,40px)}}
 @media(prefers-reduced-motion:reduce){.hero-video video{display:none}.hero-video{background:var(--navy) url(ondas-poster.jpg) center/cover}}
 
-/* ---- v17: comparar color de marca ---- */
+
 .kopts i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1px solid rgba(255,255,255,.7)}
 html[data-col]:not([data-col="281"]) .hero-video video{mix-blend-mode:luminosity;opacity:.9}
 .aliado:hover,.aliado:focus-within{box-shadow:0 10px 28px color-mix(in srgb,var(--navy) 10%,transparent)}
-/* v18 combinaciones de color */
+
 html.acc .tline .num{-webkit-text-stroke-color:var(--acc)}
 html.acc .tline li::before{border-color:var(--acc)}
 html.acc .tline::before{background:color-mix(in srgb,var(--acc) 55%,transparent)}
 html.acc .navy .eb,html.acc .band .eb,html.acc .navy .tag,html.acc .hero-ondas .tag,html.acc .hero-video .tag,html.acc footer .tag{color:var(--acc)}
 html.acc .navy .btn.ghost{border-color:var(--acc)!important;color:var(--acc)!important}
-/* v19 temas de color */
+
 html.acct :is(h1,h2):not(:is(.wash,.statement,.red-aliados,.contacto) *){color:var(--acc)}
 html.accbtn .btn:not(.ghost){background:var(--acc)!important;color:#112E33!important}
 html.inv{--line:rgba(var(--dkr),.16)}
@@ -537,13 +533,13 @@ html.inv{--cc:var(--dk)}
 html.inv body .btn{background:var(--dk)!important;color:#DDD0C8!important}
 html.inv body .btn.ghost{background:transparent!important;color:var(--dk)!important}
 html.inv body .tline .num{color:transparent!important}
-/* v21 Léonard sin azul: secciones divididas por tono */
+
 html.leo.inv :is(.wash,.statement,.red-aliados,.contacto) *{color:var(--dk)!important}
 html.leo.inv :is(.wash,.statement,.red-aliados,.contacto) :is(h1,h2,h3,.eb){color:var(--dk)!important}
 html.leo.inv :is(.wash,.statement,.red-aliados,.contacto) .btn{background:var(--dk)!important;color:#F3EEEA!important}
 html.leo .tline .num{-webkit-text-stroke-color:#D97D64}
 html.leo footer{background:#AFAEBC}
-/* v22 gris cálido dominante + Léonard como en su portada */
+
 html.begbtn .btn:not(.ghost){background:#DDD0C8!important;color:#3B332E!important}
 html.begbtn :is(.wash,.statement,.red-aliados,.contacto) .btn:not(.ghost){background:#3B332E!important;color:#DDD0C8!important}
 html.begbtn :is(.wash,.statement,.red-aliados,.contacto) :is(p,li,label,span){color:#3B332E}
@@ -556,7 +552,7 @@ html.leo .hero-video::before,html.leo #hero-ondas::before{background:linear-grad
 html.leo .hero-video video{opacity:.28}
 html.leo footer{background:#B9B8C6}
 footer,html footer{border-top:0!important}
-/* v23 Grove Lust invertido (petróleo/rosa) y Altufan Ulu */
+
 html.gl{--cc:#112E33}
 html.gl :is(.corredor,.card){background:var(--pk,#EFE3DC)}
 html.gl body :not(:is(.wash,.statement,.red-aliados,.contacto,.corredor,.card),:is(.wash,.statement,.red-aliados,.contacto,.corredor,.card) *,.preview,.preview *){color:var(--pk,#EFE3DC)!important}
@@ -574,9 +570,9 @@ html.altu :is(h1,h2,h3,.svcrow h3,.pathrow h3,.splith span,.questions li,.tline 
 html.altu main img,html.altu .pair img,html.altu .svcard img,html.altu .photo img,html.altu .hero-foto img{filter:grayscale(1)}
 html.altu .hero-video video{filter:grayscale(1)}
 html.altu .svcard,html.altu .pair figure{filter:grayscale(1)}
-/* v24 Newsreader como emulación de Victor Serif */
+
 html[data-hf=nr] :is(h1,h2,.h1,.h2,.final h2,.method .side h2,.splith span,.ct-h){font-weight:300!important;letter-spacing:-.025em}
-/* v25 pilares estilo Altufan Ulu + pie con fuente fija */
+
 .pilares .pil-head{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(20px,4vw,60px);align-items:start;margin-bottom:clamp(28px,4vw,48px)}
 .pilares .pil-head .eb{margin:10px 0 0}
 .pilares .pil-head h2{font-size:clamp(28px,3.4vw,46px);line-height:1.15;font-weight:400;margin:0}
@@ -594,7 +590,7 @@ html[data-hf=nr] :is(h1,h2,.h1,.h2,.final h2,.method .side h2,.splith span,.ct-h
 html body footer .foot h3{font-family:Inter,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase}
 html.altu.altu body footer .foot h3{font-family:Inter,sans-serif!important}
 html.inv body .pil :is(h3,p,span),html.gl body .pil :is(h3,p,span){color:#fff!important}
-/* v26 transiciones, scroll suave, apariciones, flechas, fotos que se alzan, foto de la fundadora */
+
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .page{transition:opacity .26s ease}
@@ -622,7 +618,7 @@ html.altu .f-photo img{filter:none!important}
 @media(max-width:1100px) and (min-width:901px){.pil-grid{grid-template-columns:repeat(2,1fr)}}
 .pil-grid .pil-t h3{font-size:clamp(20px,1.7vw,26px)!important}
 .pil::after{background:linear-gradient(180deg,rgba(0,0,0,.2) 0%,rgba(0,0,0,.35) 30%,rgba(0,0,0,.82) 62%,rgba(0,0,0,.9) 100%)!important}
-/* v27 Inter para el texto web (el logo conserva Montserrat), pilares a pantalla completa, más títulos */
+
 html body :not(.preview,.preview *,.logo,.logo *){font-family:Inter,system-ui,sans-serif}
 html :where(h1,h2,h3,.svcrow h3,.pathrow h3,.splith span,.questions li,.tline .num,.svcard h3,.lead-red,.ct-h,.ct-book h2,.h1,.h2,.pil-t h3){font-family:var(--hf)!important}
 .logo span{font-family:Montserrat,sans-serif!important}
@@ -644,7 +640,7 @@ html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!importa
 @media(max-width:900px){.pilares .pil-head{grid-template-columns:1fr!important}}
 @media(max-width:700px){.pilares .pil-grid{grid-template-columns:1fr!important}.pilares .pil{height:72vh;max-height:620px}}
 .pilares .pil-head h2{font-size:clamp(20px,1.85vw,27px)!important}html[data-hf=is] .pilares .pil-head h2{font-size:clamp(22px,2.05vw,31px)!important}html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(16px,1.3vw,19px)!important}html[data-hf=ss] .pilares .pil-head h2{font-size:clamp(19px,1.65vw,25px)!important}html[data-hf=nr] .pilares .pil-head h2{font-size:clamp(20px,1.85vw,28px)!important}
-/* v28 Libre en títulos, menú en mayúsculas, cierre en dos líneas, flecha para subir */
+
 .final h2.fin2{max-width:none;font-size:clamp(20px,2.55vw,37px)!important;line-height:1.3}
 .final h2.fin2 span{display:block;white-space:nowrap}
 @media(max-width:760px){.final h2.fin2 span{white-space:normal}.final h2.fin2{font-size:clamp(22px,6.4vw,30px)!important}}
@@ -657,7 +653,7 @@ header nav a{text-transform:uppercase;letter-spacing:.09em;font-size:12.5px!impo
 html.gl .totop{background:var(--pk,#EFE3DC);color:#112E33;border-color:#112E33}
 html.begbtn .totop{background:#DDD0C8;color:#3B332E;border-color:#3B332E}
 html :where(h1,h2,h3,.h1,.h2) :where(span,em,strong,b,i,a){font-family:inherit!important}
-/* v29 cambios 3 dic (noche) */
+
 header nav a{font-size:14px!important}
 header .langs{font-size:14px}
 .btn,.btn.dark,.btn.ghost,.navy .btn{background:transparent!important;color:#fff!important;border:1px solid rgba(255,255,255,.75)!important;border-radius:0!important;box-shadow:none!important;font-weight:500}
@@ -729,7 +725,7 @@ footer .totop svg{width:16px;height:22px}
 .pilares .pil-head .eb{white-space:normal!important;max-width:15em}
 .pilares .pil-t h3{min-height:3.5em!important;font-size:clamp(20px,1.6vw,27px)!important}
 .pil-t{top:40%!important}
-/* v31 marco de página, encabezado, a quién acompañamos, ajustes */
+
 .pilares .pil-head{grid-template-columns:minmax(0,.62fr) minmax(0,2.38fr)!important}
 .pilares .pil-head h2,html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(24px,2.7vw,46px)!important;line-height:1.2!important;max-width:none!important}
 .splith span{font-size:clamp(26px,3.4vw,50px)!important}
@@ -758,11 +754,11 @@ header nav a.nav-ct{color:rgba(255,255,255,.78)}
 .lang-m a:hover,.lang-m a[aria-current]{color:#fff!important;background:rgba(255,255,255,.08)}
 @media(max-width:900px){.lang-m{position:static;opacity:1;visibility:visible;transform:none;border:0;background:none}.lang-b{display:none}}
 .pilares .pil-head h2,html[data-hf=lb] .pilares .pil-head h2{font-size:clamp(20px,2.05vw,34px)!important}
-/* v32 marco = límite; solo pilares y fotos de la firma usan todo el ancho; textos justificados */
+
 .pilares .pil-wide{width:100vw!important;margin-left:calc(50% - 50vw)!important;padding:0 clamp(16px,2.6vw,40px)!important;box-sizing:border-box}
 .wrap.intro-pair{max-width:none!important;padding:0 clamp(16px,2.6vw,40px)!important}
 main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud p,.ct-sub,.intro-red,.svcard p,.svc p,.legal p,.card p,.ct-book p,.values p){text-align:justify;hyphens:none}
-/* v33 sin líneas divisorias; servicios alterna oscuro/claro y se lee de corrido */
+
 .band{border-top:0!important}
 #p-servicios .band{padding:clamp(52px,6vw,84px) 0}
 #p-servicios .navy.band{padding-bottom:clamp(40px,4.5vw,64px)}
@@ -773,7 +769,7 @@ main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud 
 .pasos-srv .steps6 .num{color:color-mix(in srgb,var(--navy) 55%,transparent)}
 .pasos-srv .steps6 h3{color:var(--navy)!important}
 .pasos-srv .steps6 p{color:var(--gray-ink)!important}
-/* v34 servicios en formato de lista numerada; pasos como recorrido */
+
 .svlist{margin-top:26px}
 .svlist .inc2{margin-top:10px;font-size:14px!important;color:rgba(255,255,255,.62)!important;text-align:left!important}
 .svlist .inc2 b{font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:11px;margin-right:6px;color:rgba(255,255,255,.85)}
@@ -797,7 +793,7 @@ main :is(p.lead,p.intro,.nos-p,.nos-l,.sides p,.pil-t p,.tline p,.steps6 p,.aud 
 @media(max-width:900px){.svlist{grid-template-columns:1fr!important}}
 .svlist li{grid-template-columns:44px 1fr!important}
 .journey::before{background:color-mix(in srgb,var(--navy) 45%,transparent)!important}
-/* v35 recorrido interactivo; títulos en dos líneas; temas */
+
 .svlist h3 .nl{display:block;white-space:nowrap}
 .svlist h3{font-size:clamp(17px,1.35vw,20px)!important}
 .journey-w{position:relative;margin-top:44px}
@@ -819,7 +815,7 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 .svlist h3{font-size:clamp(16px,1.25vw,19px)!important}
 .journey .jn{animation:none!important}
 .jdot{display:none!important}
-/* v36 páginas internas: un solo fondo azul profundo y espaciado compacto */
+
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.band,:is(.pasos-srv,.wash,.contacto,.red-aliados,.statement)){background:transparent!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .band,:is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.pasos-srv,.wash,.contacto,.red-aliados,.statement){padding:clamp(34px,3.6vw,52px) 0!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) > div:first-child{padding-top:clamp(56px,6vw,88px)!important}
@@ -837,14 +833,14 @@ html.inv :is(.wash,.statement,.red-aliados,.contacto,.corredor,.card,.pasos-srv)
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) :is(.pasos-srv,.wash,.contacto,.red-aliados,.statement) .btn:not(.ct-form .btn){color:#fff!important;border-color:rgba(255,255,255,.75)!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .ct-book{border:1px solid rgba(255,255,255,.22)}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .ct-book *{color:#fff!important}
-/* v37 Nuestro compromiso (Nosotros) */
+
 .journey.cmp{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:34px}
 .journey.cmp h3{min-height:0}
 @media(max-width:900px){.journey.cmp{grid-template-columns:1fr}}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey :is(h3,.jn){color:#fff!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey p{color:rgba(255,255,255,.75)!important}
 :is(#p-servicios,#p-sectores,#p-perspectivas,#p-nosotros,#p-contacto,#p-articulo,#p-ficha,#p-privacidad) .journey li:hover .jn{background:#fff!important;color:var(--navy)!important}
-/* v38 móvil: menú a pantalla completa, pilares deslizables, sin justificado, columnas apiladas */
+
 html,body{overflow-x:clip}
 .menu .i-close{display:none}
 .menu[aria-expanded=true] .i-open{display:none}
@@ -879,7 +875,7 @@ html,body{overflow-x:clip}
  .band{padding:clamp(48px,12vw,64px) 0}
  .svlist li{grid-template-columns:30px 1fr!important}
 }
-/* v42 idiomas: en escritorio bajan como recuadros iguales al botón */
+
 @media(min-width:901px){
  header .lang-m{min-width:0!important;width:100%;left:0;right:0;top:100%!important;padding:0!important;background:none!important;border:0!important;transform:none!important}
  header .lang-m li:has(a[aria-current]){display:none}
@@ -898,7 +894,7 @@ html,body{overflow-x:clip}
 .ct-mail .btn{color:var(--navy)!important;border-color:var(--navy)!important;text-transform:none;font-size:16px}
 </style><meta content="Business development and market entry in the Canada–Latin America corridor. Tailored market intelligence, primary sources and institutional knowledge." name="description"/><meta content="noindex" name="robots"/><style>@media(max-width:900px){nav#nav .lang-m .ln{display:none}}</style></head>
 <body>
-<div aria-label="ES · EN · FR" class="preview" role="group"><span>Vista previa · «Ejemplo» = guía de formato</span><span class="fopts hopts">Portada: <button aria-pressed="true" data-h="foto" type="button">Foto</button><button aria-pressed="false" data-h="ondas" type="button">Ondas</button><button aria-pressed="false" data-h="video" type="button">Video</button></span><span class="fopts kopts">Color: <button aria-pressed="true" data-k="281" type="button"><i style="background:#00205B"></i>281 C</button><button aria-pressed="false" data-k="beige" type="button"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button aria-pressed="false" data-k="grove" type="button"><i style="background:#112E33"></i><i style="background:#EFE3DC;margin-left:-9px"></i>Grove Lust</button><button aria-pressed="false" data-k="altu" type="button"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button aria-pressed="true" data-t="a" type="button">Actual</button><button aria-pressed="false" data-t="b" type="button">Propuesto</button></span></div>
+<div aria-label="ES · EN · FR" class="preview" role="group"><span class="fopts hopts">Portada: <button aria-pressed="true" data-h="foto" type="button">Foto</button><button aria-pressed="false" data-h="ondas" type="button">Ondas</button><button aria-pressed="false" data-h="video" type="button">Video</button></span><span class="fopts kopts">Color: <button aria-pressed="true" data-k="281" type="button"><i style="background:#00205B"></i>281 C</button><button aria-pressed="false" data-k="beige" type="button"><i style="background:#3B332E"></i><i style="background:#DDD0C8;margin-left:-9px"></i>Gris cálido + beige</button><button aria-pressed="false" data-k="grove" type="button"><i style="background:#112E33"></i><i style="background:#EFE3DC;margin-left:-9px"></i>Grove Lust</button><button aria-pressed="false" data-k="altu" type="button"><i style="background:#050A34"></i><i style="background:#F5F0E8;margin-left:-9px"></i>Altufan Ulu</button></span><span class="fopts topts">Texto: <button aria-pressed="true" data-t="a" type="button">Actual</button><button aria-pressed="false" data-t="b" type="button">Propuesto</button></span></div>
 <header>
 <div class="wrap bar">
 <a aria-label="Alhena Skat Group, inicio" class="logo" href="#inicio">
@@ -916,7 +912,6 @@ html,body{overflow-x:clip}
 </div>
 </header>
 <main>
-<!-- INICIO -->
 <section aria-label="Main" class="page" id="p-inicio">
 <div id="hero-foto">
 <div class="hero"><div class="wrap">
@@ -1023,7 +1018,6 @@ html,body{overflow-x:clip}
 <div class="row" style="justify-content:center"><a class="btn" href="#contacto">Contact</a></div>
 </div></div>
 </section>
-<!-- SERVICIOS -->
 <section aria-label="Services" class="page" id="p-servicios">
 <div class="navy band"><div class="wrap">
 <p class="eb">Services</p>
@@ -1046,7 +1040,6 @@ html,body{overflow-x:clip}
 <div class="row"><a class="btn" href="#contacto">From first contact to signed agreement: one point of contact to enter, grow and partner in the corridor.</a></div>
 </div></div>
 </section>
-<!-- SECTORES -->
 <section aria-label="Sectors" class="page" id="p-sectores">
 <div class="navy band"><div class="wrap">
 <p class="eb">Sectors</p>
@@ -1057,13 +1050,9 @@ html,body{overflow-x:clip}
 <ul class="sect-list"><li>Experience in industries where the Canada–Latin America corridor offers concrete opportunities.</li><li>Aerospace and defense</li><li>Agribusiness</li><li>Food and beverage</li><li>Biotechnology</li><li>Heavy trucks and off-road equipment</li><li>Construction and civil engineering</li><li>Energy</li><li>Food processing equipment</li><li>Pharmaceuticals</li><li>Printing and graphic arts</li><li>Logistics and trade</li><li>Agricultural machinery and equipment</li><li>Building materials and supplies</li><li>Mining and mining supply</li><li>Retail</li><li>Healthcare</li><li>Safety and security</li><li>Financial services and fintech</li></ul>
 </div></div>
 </section>
-<!-- PERSPECTIVAS -->
 <section class="page" hidden="" id="p-perspectivas"><div id="chips"></div><div id="all"></div></section>
-<!-- ARTÍCULO DE EJEMPLO -->
 <section class="page" hidden="" id="p-articulo"></section>
-<!-- FICHA PAÍS DE EJEMPLO -->
 <section class="page" hidden="" id="p-ficha"></section>
-<!-- NOSOTROS -->
 <section aria-label="About us" class="page" id="p-nosotros">
 <div class="navy band"><div class="wrap">
 <p class="eb">About us</p>
@@ -1100,7 +1089,6 @@ html,body{overflow-x:clip}
 <ol class="journey cmp"><li><span aria-hidden="true" class="jn">01</span><h3>The principles we work by</h3><p>One point of contact</p></li><li><span aria-hidden="true" class="jn">02</span><h3>We coordinate every party in the project.</h3><p>Clear scope</p></li><li><span aria-hidden="true" class="jn">03</span><h3>Deliverables, timelines and fees defined from the start.</h3><p>Realistic commitments</p></li><li><span aria-hidden="true" class="jn">04</span><h3>We commit to what we control, not to third-party decisions.</h3><p>Transparency</p></li><li><span aria-hidden="true" class="jn">05</span><h3>We keep you informed clearly and on time at every stage: progress, risks and what depends on third parties.</h3><p>Compliance</p></li></ol>
 </div></div>
 </section>
-<!-- CONTACTO -->
 <section aria-label="Contact" class="page" id="p-contacto">
 <div class="contacto"><div class="wrap">
 <p class="eb">Contact</p>
@@ -1122,7 +1110,6 @@ html,body{overflow-x:clip}
 </div>
 </div></div>
 </section>
-<!-- AVISO DE PRIVACIDAD (borrador: revisar con un abogado antes de publicar) -->
 <section class="page" hidden="" id="p-privacidad"></section>
 </main>
 <footer>
@@ -1144,16 +1131,10 @@ html,body{overflow-x:clip}
 </footer>
 <script>
 {
-  const posts = [
-    {tag:'Análisis', title:'Qué debe saber una empresa canadiense antes de entrar al mercado panameño', text:'Guía de formato: contexto, oportunidades por sector y primeros pasos recomendados.', img:'Foto propia o gráfico'},
-    {tag:'Misiones', title:'Misión comercial: empresas de [sector] de Quebec en Ciudad de Panamá', text:'Guía de formato: objetivo de la misión, agenda, participantes autorizados y resultados.', img:'Foto de la misión'},
-    {tag:'Eventos', title:'Participación en [foro] sobre comercio entre Canadá y América Latina', text:'Guía de formato: tema del panel, ideas clave y enlace al evento.', img:'Foto del evento'},
-    {tag:'Alianzas', title:'Nueva alianza con [firma] para acompañar a empresas en [mercado]', text:'Guía de formato: qué aporta cada parte y a quién beneficia. Solo con autorización de la contraparte.', img:'Logos de ambas partes'},
-    {tag:'Análisis', title:'Resumen del mes: comercio e inversión en el corredor', text:'Guía de formato: tres a cinco noticias del mes, cada una con su lectura y su fuente.', img:'Gráfico del mes'}
-  ];
-  const card = p => `<article class="card"><div class="ph">${p.img}</div><div class="body"><p class="meta"><span class="ex">Ejemplo</span><span class="tag">${p.tag}</span></p><h3>${p.title}</h3><p>${p.text}</p><a class="more" href="#articulo">Ver formato ›</a></div></article>`;
+  const posts = [];
+  const card = p => `<article class="card"><div class="ph">${p.img}</div><div class="body"><p class="meta"><span class="ex">Ejemplo</span><span class="tag">${p.tag}</span></p><h3>${p.title}</h3><p>${p.text}</p><a class="more" href="#articulo"></a></div></article>`;
   document.getElementById('latest').innerHTML = posts.slice(0,3).map(card).join('');
-  const tags = ['Todas','Análisis','Misiones','Eventos','Alianzas'];
+  const tags = [];
   const chips = document.getElementById('chips'), all = document.getElementById('all');
   const filter = t => { all.innerHTML = posts.filter(p => t==='Todas' || p.tag===t).map(card).join(''); chips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t===t))); };
   chips.innerHTML = tags.map(t => `<button class="chip" type="button" data-t="${t}" aria-pressed="false">${t}</button>`).join('');

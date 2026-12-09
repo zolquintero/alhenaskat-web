@@ -186,11 +186,19 @@ img{display:block;max-width:100%}
 @media(max-width:700px){.diag ol{grid-template-columns:1fr;gap:16px}.diag ol::before{display:none}.diag li{display:grid;grid-template-columns:31px 1fr;gap:14px;align-items:center}.diag li b{margin:0}}
 @media(max-width:900px){.guias{grid-template-columns:1fr}}
 .tag{font:400 14px var(--sans);color:var(--pet)}
+.srv-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.srv-c{padding-top:22px;display:flex;flex-direction:column}
+.srv-c img{width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:20px;background:#e9e1d6}
+.srv-c h3{font:400 clamp(21px,1.7vw,25px)/1.2 var(--serif);margin:6px 0 12px}
+.srv-c p{font-size:16px;flex:1}.srv-c .lnk{margin-top:18px;align-self:flex-start}
+.h3{font:400 clamp(24px,2vw,30px)/1.2 var(--serif)}
+@media(max-width:1000px){.srv-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.srv-cards{grid-template-columns:1fr}}
 .back{font:400 15px var(--sans);text-decoration:none;color:var(--pet);display:inline-block;margin-bottom:28px}
 </style>
 </head>
 <body>
-<header class="top" id="top"><div class="wrap"><a class="brand" href="index.html" aria-label="Alhena Skat, inicio"><img alt="Alhena Skat" height="26" src="marca/logo-horizontal-marfil.svg" width="203"/></a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.3"/></svg></button><nav class="nav" id="nav" aria-label="Principal"><a href="index.html#rutas">Rutas</a><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="index.html#preguntas">Preguntas</a><a href="perspectivas/">Perspectivas</a><a href="contacto.html" aria-current="page">Contacto</a><span class="langs"><a href="index.html" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="en.html" hreflang="en">EN</a><span aria-hidden="true">·</span><a href="fr.html" hreflang="fr">FR</a></span></nav></div></header>
+<header class="top" id="top"><div class="wrap"><a class="brand" href="index.html" aria-label="Alhena Skat, inicio"><img alt="Alhena Skat" height="26" src="marca/logo-horizontal-marfil.svg" width="203"/></a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.3"/></svg></button><nav class="nav" id="nav" aria-label="Principal"><a href="servicios.html">Servicios</a><a href="nosotros.html">Nosotros</a><a href="perspectivas/">Perspectivas</a><a href="contacto.html" aria-current="page">Contacto</a><span class="langs"><a href="index.html" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="en.html" hreflang="en">EN</a><span aria-hidden="true">·</span><a href="fr.html" hreflang="fr">FR</a></span></nav></div></header>
 <main>
 <section class="sec c-med cierre" style="min-height:70vh"><div class="wrap"><h1 class="h2">¿Evalúa entrar a un nuevo mercado?</h1><p class="bajada">Conversemos sobre la decisión que necesita tomar. En 30 minutos revisamos su caso y le decimos por dónde comenzar.</p><a class="btn" href="mailto:info@alhenaskat.com?subject=Conversaci%C3%B3n%20de%2030%20minutos">Agende 30 minutos sin costo</a></div></section>
 </main>

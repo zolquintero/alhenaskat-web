@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Servicios | Alhena Skat</title>
+<link rel="canonical" href="https://alhenaskat.com/servicios"/>
+<meta property="og:type" content="website"/><meta property="og:site_name" content="Alhena Skat"/><meta property="og:title" content="Servicios | Alhena Skat"/><meta property="og:url" content="https://alhenaskat.com/servicios"/><meta property="og:locale" content="es_PA"/>
+<meta name="theme-color" content="#050A34"/><link rel="icon" type="image/png" sizes="32x32" href="marca/favicon-32.png"/><link rel="icon" type="image/png" sizes="16x16" href="marca/favicon-16.png"/><link rel="apple-touch-icon" href="marca/sello-medianoche-180.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Marcellus&amp;display=swap" rel="stylesheet"/>
+<style>
+/* VOICE  sobria, diplomática, de banca privada: aire, pocas piezas, precisión
+   IDEA   el papel grabado del kit: el sello y sus dos franjas marcadas hacia dentro
+   PICTURE franjas en bajo relieve que sangran por el borde derecho de la portada
+   COLOUR medianoche 45 · marfil 30 · petróleo 20 · arena rosada 5 (solo sobre los azules)
+   TYPE   Marcellus (títulos) + Jost 400/500 (texto, botones, datos); todo alineado a la izquierda */
+:root{--med:#050A34;--marfil:#FBF5EC;--pet:#0E3B45;--arena:#D4A88E;--tinta:#2B3050;--linea-c:rgba(5,10,52,.22);--linea-o:rgba(251,245,236,.22);
+--serif:Marcellus,Georgia,serif;--sans:Jost,system-ui,sans-serif;--wrap:1240px;--pad:clamp(20px,4.4vw,64px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--med);color:var(--marfil);font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;text-wrap:balance;letter-spacing:.002em}
+p{margin:0;text-align:justify;hyphens:none;-webkit-hyphens:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.sec{padding:clamp(72px,9vw,136px) 0}
+.c-med{background:var(--med);color:var(--marfil)}
+.c-marfil{background:var(--marfil);color:var(--med)}
+.c-pet{background:var(--pet);color:var(--marfil)}
+.lbl{font:400 15px/1.3 var(--sans);letter-spacing:.01em;margin:0 0 18px;text-align:left}
+.c-med .lbl,.c-pet .lbl{color:var(--arena)}
+.c-marfil .lbl{color:var(--pet)}
+.h2{font-size:clamp(34px,4.2vw,58px);line-height:1.08}
+.sub{margin-top:18px;max-width:640px;font-size:18px;text-align:left}
+.c-marfil .sub,.c-marfil p{color:var(--tinta)}
+.c-med p,.c-pet p{color:rgba(251,245,236,.84)}
+.num{font:400 14px/1 var(--sans);letter-spacing:.06em;display:block;margin-bottom:14px}
+.c-marfil .num{color:var(--pet)}.c-med .num,.c-pet .num{color:var(--arena)}
+.rule{border-top:1px solid}
+.c-marfil .rule{border-color:var(--med)}.c-med .rule,.c-pet .rule{border-color:var(--linea-o)}
+/* botón del kit: filete arena, Jost 400, sin flecha */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 42px;font:400 16px/1.3 var(--sans);letter-spacing:.005em;text-decoration:none;border:1px solid var(--arena);color:var(--marfil);background:transparent;transition:background .25s,color .25s;text-align:center}
+.btn:hover{background:var(--arena);color:var(--med)}
+.c-marfil .btn{border-color:var(--med);color:var(--med)}.c-marfil .btn:hover{background:var(--med);color:var(--marfil)}
+.lnk{display:inline-block;margin-top:18px;font:500 15px/1.4 var(--sans);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+:focus-visible{outline:2px solid var(--arena);outline-offset:3px}
+/* cabecera */
+.top{position:sticky;top:0;z-index:20;background:var(--med);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--linea-o)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:24px}
+.brand img{height:26px;width:auto}
+.nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}
+.nav a{font:400 15px var(--sans);text-decoration:none;color:var(--marfil);opacity:.9}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--arena)}
+.langs{display:flex;gap:6px;font:400 14px var(--sans);color:var(--arena);margin-left:clamp(6px,1.4vw,20px)}
+.langs a{color:var(--arena);text-decoration:none;opacity:1}.langs a[aria-current]{color:var(--marfil)}
+.menu{display:none;background:none;border:0;color:var(--marfil);width:44px;height:44px;padding:10px;cursor:pointer}
+@media(max-width:900px){.menu{display:block}.nav{position:fixed;inset:84px 0 auto 0;background:var(--med);flex-direction:column;align-items:flex-start;gap:0;padding:8px var(--pad) 28px;border-bottom:1px solid var(--linea-o);display:none}
+.nav.open{display:flex}.nav>a{padding:14px 0;font-size:18px;width:100%;border-bottom:1px solid var(--linea-o)}.langs{margin:18px 0 0}}
+/* portada */
+.hero{position:relative;overflow:hidden;min-height:min(calc(100svh - 84px),860px);display:flex;align-items:center;padding:clamp(56px,8vw,110px) 0}
+.hero .wrap{width:100%;position:relative;z-index:2}
+.hero h1{font-size:clamp(40px,5.6vw,80px);line-height:1.08;max-width:min(860px,64vw)}
+.hero .btn{margin-top:clamp(32px,3.4vw,48px)}
+.stripes{position:absolute;right:0;top:15%;height:70%;width:auto;aspect-ratio:300/389;z-index:1;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.hero h1,.hero .btn{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}.hero .btn{animation-delay:.15s}.stripes{animation:fade 1.6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes fade{from{opacity:0}}}
+@media(max-width:760px){.hero{min-height:calc(100svh - 84px);align-items:flex-start;padding-top:18vh}.hero h1{max-width:none}.stripes{top:auto;bottom:0;height:34%}}
+/* rutas + a quién acompañamos (marfil) */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,56px);margin-top:clamp(36px,4vw,56px)}
+.grid3>div{padding-top:22px}
+.grid3 h3{font-size:clamp(22px,1.9vw,27px);line-height:1.2;margin-bottom:12px}
+.aud-wrap{margin-top:clamp(80px,9vw,128px)}
+.aud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(28px,5vw,90px);align-items:start}
+.aud-head h2{font-size:clamp(30px,3.3vw,44px);line-height:1.12}
+.aud-head img{width:44px;height:44px;margin-top:28px}
+.aud-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,2fr);gap:clamp(18px,3vw,44px);padding:26px 0 28px}
+.aud-row:last-child{border-bottom:1px solid var(--med)}
+.aud-row h3{font-size:clamp(22px,1.9vw,27px);line-height:1.2}
+/* la firma */
+.firma{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(32px,5vw,88px);align-items:center}
+.firma p{font:400 clamp(20px,1.75vw,25px)/1.55 var(--serif);color:var(--marfil)}
+.firma .btn{margin-top:36px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,20px)}
+.pair figure{margin:0}.pair figure:nth-child(2){margin-top:clamp(40px,5vw,80px)}
+.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#0b1240}
+.pair figcaption{font:400 13px var(--sans);color:rgba(251,245,236,.6);margin-top:10px}
+/* razones */
+.razones{margin-top:clamp(80px,9vw,128px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(36px,4vw,56px)}
+.razon img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#0b1240;filter:saturate(.75)}
+.razon .rule{padding-top:20px;margin-top:22px}
+.razon h3{font-size:clamp(21px,1.7vw,25px);line-height:1.2;margin-bottom:12px}
+.razon p{font-size:16px}
+/* banda petróleo */
+.banda .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.banda p.big{font:400 clamp(30px,3.6vw,50px)/1.12 var(--serif);color:var(--marfil);max-width:820px;text-align:left}
+/* método */
+.metodo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(32px,5vw,90px)}
+.metodo ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,48px) clamp(24px,3vw,48px)}
+.metodo li{padding-top:20px}
+.metodo h3{font-size:clamp(22px,1.9vw,27px);margin-bottom:10px}
+.metodo p{font-size:16px}
+/* servicios (lámina 27) */
+.srv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.srv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4vw,64px) clamp(32px,4vw,64px);margin-top:clamp(40px,4.4vw,64px)}
+.srv{padding-top:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 clamp(18px,2.2vw,32px);align-items:start}
+.srv .txt{grid-column:1}.srv img{grid-column:2;grid-row:1/span 2;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9e1d4}
+.srv h3{font-size:clamp(24px,2.1vw,30px);line-height:1.18;margin-bottom:12px}
+.srv .lead{font-weight:500;color:var(--med)!important;margin-bottom:14px}
+.srv .inc{font-size:15.5px;margin-top:8px}.srv .inc b{font-weight:500;color:var(--med)}
+.sect{margin-top:clamp(56px,6vw,88px);padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:clamp(18px,4vw,64px)}
+.sect h3{font-size:clamp(22px,1.9vw,27px)}
+/* nosotros */
+.nos-top h2{max-width:900px}
+.fund{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(32px,5vw,88px);margin-top:clamp(56px,6vw,88px);align-items:start}
+.fund img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.fund h3{font-size:clamp(30px,3vw,42px);margin-bottom:16px}
+.tray{margin-top:30px}
+.tray div{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.7fr);gap:clamp(16px,2.6vw,40px);padding:18px 0 20px;border-top:1px solid var(--linea-o)}
+.tray dt{font:400 19px/1.3 var(--serif);color:var(--marfil)}.tray dd{margin:0;color:rgba(251,245,236,.84);text-align:justify;font-size:16px}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px}
+.cifras div{border-top:1px solid var(--linea-o);padding-top:18px}
+.cifras b{display:block;font:400 clamp(44px,4.6vw,64px)/1 var(--serif);color:var(--arena)}
+.cifras span{display:block;margin-top:10px;font-size:14.5px;color:rgba(251,245,236,.78)}
+.cifras b span{display:inline;margin:0;font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* compromisos (petróleo) */
+.grid5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-top:clamp(36px,4vw,56px)}
+.grid5>div{padding-top:20px}.grid5 h3{font-size:clamp(20px,1.6vw,23px);line-height:1.2;margin-bottom:10px}.grid5 p{font-size:15.5px}
+/* preguntas */
+.faq{margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--med)}
+.faq details{border-bottom:1px solid var(--linea-c)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:24px 0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary h3{font-size:clamp(20px,1.8vw,25px);line-height:1.3}
+.faq summary::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(var(--med),var(--med)) center/14px 1px no-repeat,linear-gradient(var(--med),var(--med)) center/1px 14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{max-width:860px;padding:0 0 28px}
+/* cierre y contacto */
+.cierre h2{max-width:900px}
+.cierre p.bajada{margin-top:20px;max-width:640px;font-size:19px}
+.cierre .btn{margin-top:36px}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,max-content));gap:16px clamp(32px,5vw,80px);margin-top:clamp(56px,6vw,88px);padding-top:24px}
+.datos dt{font-size:14px;color:var(--arena)}.datos dd{margin:4px 0 0;font-size:16px}
+.datos a{text-decoration:none;border-bottom:1px solid var(--linea-o)}
+/* pie */
+.pie{padding:56px 0 40px;border-top:1px solid var(--linea-o)}
+.pie .row{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:32px}
+.pie img{height:30px;width:auto}
+.pie p{margin-top:14px;font-size:14px;color:rgba(251,245,236,.72);text-align:left}
+.pie h4{font:500 14px var(--sans);color:var(--arena);margin:0 0 12px}
+.pie ul{list-style:none;margin:0;padding:0}.pie li{margin:6px 0}.pie li a{font-size:15px;text-decoration:none;color:rgba(251,245,236,.86)}
+.legal{display:flex;justify-content:space-between;gap:16px;margin-top:48px;padding-top:20px;border-top:1px solid var(--linea-o);font-size:13px;color:rgba(251,245,236,.6)}
+.legal a{text-decoration:none}
+/* responsive */
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.grid3,.aud,.firma,.metodo,.srv-grid,.fund,.sect{grid-template-columns:1fr}.aud-row{grid-template-columns:1fr;gap:10px}.tray div{grid-template-columns:1fr;gap:6px}
+.pie .row{grid-template-columns:1fr 1fr}.pie .row>div:first-child{grid-column:1/-1}.grid5{grid-template-columns:repeat(2,minmax(0,1fr))}.fund img{max-width:420px}}
+@media(max-width:600px){body{font-size:16px}.razon img{aspect-ratio:16/10}.firma p{font-size:19px}.metodo ol,.grid4,.grid5,.cifras{grid-template-columns:1fr}.srv{grid-template-columns:1fr}.srv img{grid-column:1;grid-row:auto;aspect-ratio:16/10;margin-top:18px}
+.cifras{gap:0}.datos{grid-template-columns:1fr}.btn{width:100%;padding:14px 22px}.legal{flex-direction:column}}
+
+.phead{padding:clamp(64px,8vw,120px) 0 clamp(40px,5vw,72px)}
+.phead h1{font-size:clamp(40px,5vw,72px);line-height:1.07;max-width:980px}
+.phead .sub{font-size:19px;max-width:720px}
+.guias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.guia-c{padding-top:22px;text-decoration:none;display:block}
+.guia-c h2{font-size:clamp(22px,2vw,28px);line-height:1.2;margin:4px 0 14px}
+.guia-c p{font-size:16px}.guia-c .lnk{margin-top:20px}
+.art{max-width:820px}
+.art h1{font-size:clamp(36px,4.4vw,60px);line-height:1.1}
+.art .corta{margin-top:28px;font:400 clamp(19px,1.6vw,23px)/1.6 var(--serif);color:var(--med)!important;border-left:2px solid var(--pet);padding-left:22px}
+.art h2{font-size:clamp(24px,2.2vw,31px);margin:44px 0 12px;line-height:1.2}
+.art p{font-size:17.5px}
+.art .cierre-g{margin-top:52px;padding-top:28px}
+.art .cierre-g .btn{margin-top:26px}
+.diag{margin:44px 0 8px;background:var(--med);padding:clamp(22px,3vw,40px)}
+.diag ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0;position:relative}
+.diag ol::before{content:"";position:absolute;left:0;right:0;top:15px;border-top:1px solid var(--linea-o)}
+.diag li{position:relative;padding:0 10px 0 0}
+.diag li span{display:grid;place-items:center;width:31px;height:31px;border:1px solid var(--arena);background:var(--med);color:var(--arena);font:400 14px var(--sans);position:relative}
+.diag li b{display:block;margin-top:14px;font:400 15px/1.35 var(--serif);color:var(--marfil)}
+@media(max-width:700px){.diag ol{grid-template-columns:1fr;gap:16px}.diag ol::before{display:none}.diag li{display:grid;grid-template-columns:31px 1fr;gap:14px;align-items:center}.diag li b{margin:0}}
+@media(max-width:900px){.guias{grid-template-columns:1fr}}
+.tag{font:400 14px var(--sans);color:var(--pet)}
+.back{font:400 15px var(--sans);text-decoration:none;color:var(--pet);display:inline-block;margin-bottom:28px}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap"><a class="brand" href="index.html" aria-label="Alhena Skat, inicio"><img alt="Alhena Skat" height="26" src="marca/logo-horizontal-marfil.svg" width="203"/></a><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.3"/></svg></button><nav class="nav" id="nav" aria-label="Principal"><a href="index.html#rutas">Rutas</a><a href="servicios.html" aria-current="page">Servicios</a><a href="nosotros.html">Nosotros</a><a href="index.html#preguntas">Preguntas</a><a href="perspectivas/">Perspectivas</a><a href="contacto.html">Contacto</a><span class="langs"><a href="index.html" hreflang="es" aria-current="true">ES</a><span aria-hidden="true">·</span><a href="en.html" hreflang="en">EN</a><span aria-hidden="true">·</span><a href="fr.html" hreflang="fr">FR</a></span></nav></div></header>
+<main>
+<section class="sec c-marfil"><div class="wrap"><div class="srv-head"><div><p class="lbl">Servicios</p><h1 class="h2">Cómo le ayudamos a entrar, crecer y asociarse</h1></div></div><div class="srv-grid"><article class="srv rule"><div class="txt"><span class="num">01</span><h3>Estudio de entrada al mercado</h3><p class="lead">Sepa si su oferta o su proyecto tiene mercado antes de invertir.</p><p class="inc"><b>Incluye.</b> Demanda y compradores, canales, precios de referencia y requisitos de entrada.</p><p class="inc"><b>Recibe.</b> Una recomendación clara y cómo ponerla en marcha.</p><a class="lnk" href="contacto.html">Ver alcance y entregables <span aria-hidden="true">→</span></a></div><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1590496793907-4d66e2994b4d?auto=format&amp;fit=crop&amp;w=700&amp;h=875&amp;q=75"/></article><article class="srv rule"><div class="txt"><span class="num">02</span><h3>Alianzas y desarrollo de negocios</h3><p class="lead">Rodéese de los aliados adecuados en el mercado.</p><p class="inc"><b>Incluye.</b> Identificación de oportunidades de negocio y de las contrapartes adecuadas (socios, aliados locales, inversionistas, distribuidores o compradores); contacto en su nombre; agenda de reuniones.</p><p class="inc"><b>Recibe.</b> Una lista corta de contrapartes interesadas, con su perfil y nivel de interés.</p><a class="lnk" href="contacto.html">Ver alcance y entregables <span aria-hidden="true">→</span></a></div><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&amp;fit=crop&amp;w=700&amp;h=875&amp;q=75"/></article><article class="srv rule"><div class="txt"><span class="num">03</span><h3>Relacionamiento institucional y proyectos público-privados</h3><p class="lead">Presente su iniciativa a la entidad correcta, por el camino correcto.</p><p class="inc"><b>Incluye.</b> Entidades con competencia, prioridades públicas, mecanismo formal aplicable y preparación de la presentación.</p><p class="inc"><b>Recibe.</b> Una ruta institucional: a quién acudir, cómo y en qué orden.</p><a class="lnk" href="contacto.html">Ver alcance y entregables <span aria-hidden="true">→</span></a></div><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1523292562811-8fa7962a78c8?auto=format&amp;fit=crop&amp;w=700&amp;h=875&amp;q=75"/></article><article class="srv rule"><div class="txt"><span class="num">04</span><h3>Misiones comerciales y atracción de inversión</h3><p class="lead">Agendas con contrapartes que pueden decidir.</p><p class="inc"><b>Incluye.</b> Selección de contrapartes, agenda, logística y acompañamiento en el terreno.</p><p class="inc"><b>Recibe.</b> Un informe con la reacción del mercado y los contactos para el seguimiento.</p><a class="lnk" href="contacto.html">Ver alcance y entregables <span aria-hidden="true">→</span></a></div><img alt="" loading="lazy" src="https://images.unsplash.com/photo-1645932691293-7befeb2d4d07?auto=format&amp;fit=crop&amp;w=700&amp;h=875&amp;q=75"/></article></div><div class="sect rule"><h3>Sectores en los que trabajamos</h3><p>Tenemos experiencia y proyectos en curso en logística, comercio, retail y consumo, salud, tecnología, seguridad e impresión y artes gráficas.</p></div></div></section>
+<section class="sec c-med"><div class="wrap metodo"><div><p class="lbl">Cómo trabajamos</p><h2 class="h2">Un método claro.</h2><p class="sub">Cada etapa tiene un entregable y una decisión. Así sabe en todo momento dónde está su proyecto y qué sigue.</p></div><ol><li class="rule"><span class="num" aria-hidden="true">01</span><h3><span class="sr">Paso 1: </span>Definimos</h3><p>Nos reunimos con la dirección para entender qué quiere lograr, qué obstáculos ha encontrado y cuál sería el escenario ideal. Con preguntas claras definimos el alcance, la viabilidad y los mercados y sectores prioritarios.</p></li><li class="rule"><span class="num" aria-hidden="true">02</span><h3><span class="sr">Paso 2: </span>Analizamos</h3><p>Entrevistamos a autoridades, compradores, socios potenciales, inversionistas y expertos del sector, y contrastamos lo que dicen con la información pública del sector.</p></li><li class="rule"><span class="num" aria-hidden="true">03</span><h3><span class="sr">Paso 3: </span>Resultados</h3><p>Hoja de ruta con los hallazgos de la investigación, orientados a la acción, con la recomendación concreta a seguir (entrar, hacer una prueba o esperar) y los próximos pasos.</p></li><li class="rule"><span class="num" aria-hidden="true">04</span><h3><span class="sr">Paso 4: </span>Concretamos</h3><p>Las reuniones con los compradores, socios, inversionistas o autoridades que su proyecto necesita.</p></li></ol></div></section>
+</main>
+<footer class="pie c-med"><div class="wrap"><div class="row"><div><img alt="Alhena Skat" height="30" src="marca/logo-horizontal-marfil.svg" width="234"/><p>Market Entry &amp; Business Development · Ciudad de Panamá</p></div><div><h4>Firma</h4><ul><li><a href="servicios.html">Servicios</a></li><li><a href="nosotros.html">Nosotros</a></li><li><a href="index.html#preguntas">Preguntas frecuentes</a></li><li><a href="perspectivas/">Perspectivas</a></li></ul></div><div><h4>Contacto</h4><ul><li><a href="contacto.html">Escríbanos</a></li><li><a href="https://www.linkedin.com/in/solangequintero/" rel="noopener" target="_blank">LinkedIn</a></li></ul></div></div><div class="legal"><span>© 2026 Alhena Skat Group</span><span><a href="index.html">ES</a> · <a href="en.html">EN</a> · <a href="fr.html">FR</a></span></div></div></footer>
+<script>{const t=document.getElementById("top"),m=document.getElementById("menu"),n=document.getElementById("nav");const s=()=>t.classList.toggle("scrolled",scrollY>8);addEventListener("scroll",s,{passive:true});s();m.addEventListener("click",()=>{const o=n.classList.toggle("open");m.setAttribute("aria-expanded",String(o))});n.addEventListener("click",e=>{if(e.target.closest("a")){n.classList.remove("open");m.setAttribute("aria-expanded","false")}});}</script>
+</body>
+</html>

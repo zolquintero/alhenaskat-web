@@ -932,10 +932,10 @@ footer .logo-img{height:30px}
 /* hero */
 .hero-video{background:var(--med)!important}
 .hero-video video,.hero-video::before{display:none!important}
-.hero-stripes{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);height:min(78%,640px);width:auto;z-index:1;pointer-events:none}
+.hero-video{overflow:hidden}.hero-stripes{position:absolute;right:0;top:18.5%;height:69%;width:auto;aspect-ratio:300/389;z-index:1;pointer-events:none;display:block}
 .hero-video .rule{display:none}
 .hero-video h1{font-size:clamp(34px,4.6vw,66px)!important;line-height:1.1!important;max-width:min(820px,62vw)!important;color:var(--marfil)!important}
-@media(max-width:760px){.hero-stripes{height:24%;opacity:.6;top:auto;bottom:3%;right:6vw;transform:none}.hero-video h1{max-width:none!important}}
+@media(max-width:760px){.hero-stripes{height:22%;top:auto;bottom:0;opacity:.9}.btn{padding:12px 22px!important;text-align:center;line-height:1.35}.hero-video h1{max-width:none!important}}
 /* eyebrows and accents on the blues */
 main :is(.eb){color:var(--arena)!important;text-transform:none!important;letter-spacing:.02em!important}
 .corredor .eb,.srv-band .eb,.faq .eb{color:var(--pet)!important}
@@ -943,6 +943,18 @@ main :is(.eb){color:var(--arena)!important;text-transform:none!important;letter-
 .btn{font-family:Jost,sans-serif!important;font-weight:500!important;letter-spacing:.01em!important;text-transform:none!important;border-radius:0!important}
 main .navy .btn,.hero-video .btn,.final .btn,.statement .btn,.intro-pair .btn{background:transparent!important;color:var(--marfil)!important;border:1px solid var(--arena)!important}
 main .navy .btn:hover,.hero-video .btn:hover,.final .btn:hover,.statement .btn:hover,.intro-pair .btn:hover{background:var(--arena)!important;color:var(--med)!important}
+.btn::after,.btn:not(.back)::after{display:none!important}
+.btn{font-weight:400!important;font-size:16px!important;letter-spacing:.005em!important;padding:0 40px!important;min-height:56px!important}
+#nav .nav-ct{border:0!important}
+#nav .lang-b{display:none!important}
+#nav .lang{width:auto!important;height:auto!important;border:0!important;padding:0!important;overflow:visible!important;display:flex!important;align-items:center}
+#nav .lang-m li{display:inline-flex!important;width:auto!important;padding:0!important;margin:0!important;border:0!important}
+#nav .lang-m{display:flex!important;position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 0 8px!important;gap:0!important;list-style:none}
+#nav .lang-m li+li::before{content:"·";color:var(--arena);padding:0 6px}
+html body header #nav .lang-m a{color:var(--arena)!important;padding:0!important;margin:0!important;font:400 14px Jost,sans-serif!important;letter-spacing:.02em!important;border:0!important;background:none!important;opacity:1!important;transform:none!important}
+html body header #nav .lang-m a[aria-current]{color:var(--marfil)!important}
+html body header #nav .lang-m li:has(a[aria-current]){display:inline-flex!important}
+@media(max-width:900px){#nav .lang-m{margin:18px 0 0!important}}
 /* rutas (marfil) */
 .corredor{background:var(--marfil)!important}
 .corredor .rutas-h,.corredor .rutas h3,.corredor .aud h3,.splith span{color:var(--med)!important}
@@ -1024,7 +1036,7 @@ main :is(h1,h2,h3){text-align:left}
 <button aria-label="Bajar a la siguiente sección" class="down" onclick="document.getElementById('corredor').scrollIntoView({behavior:'smooth'})" type="button"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-width="1.6" viewbox="0 0 24 24" width="18"><path d="M6 9l6 6 6-6"></path></svg></button>
 </div>
 <div class="hero-video" hidden="" id="hero-video">
-<svg aria-hidden="true" class="hero-stripes" viewBox="0 0 520 700" preserveAspectRatio="xMaxYMid meet"><defs><filter id="deb" x="-20%" y="-20%" width="140%" height="140%"><feOffset dx="-7" dy="9" in="SourceAlpha" result="o"/><feGaussianBlur in="o" stdDeviation="7" result="b"/><feComposite in="SourceAlpha" in2="b" operator="out" result="sh"/><feFlood flood-color="#000" flood-opacity=".85"/><feComposite in2="sh" operator="in" result="dark"/><feOffset dx="3" dy="-3" in="SourceAlpha" result="o2"/><feGaussianBlur in="o2" stdDeviation="2" result="b2"/><feComposite in="SourceAlpha" in2="b2" operator="out" result="hl"/><feFlood flood-color="#FBF5EC" flood-opacity=".22"/><feComposite in2="hl" operator="in" result="light"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge></filter></defs><g filter="url(#deb)" fill="#040830"><polygon points="40,690 330,10 410,10 120,690"/><polygon points="200,690 490,10 570,10 280,690"/></g></svg>
+<svg aria-hidden="true" class="hero-stripes" viewBox="0 0 300 389" preserveAspectRatio="xMinYMin meet"><defs><filter id="deb" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feOffset in="SourceAlpha" dx="9" dy="5" result="o1"/><feGaussianBlur in="o1" stdDeviation="2.2" result="b1"/><feComposite in="SourceAlpha" in2="b1" operator="out" result="w1"/><feFlood flood-color="#000" flood-opacity=".96"/><feComposite in2="w1" operator="in" result="shadow"/><feOffset in="SourceAlpha" dx="-6.5" dy="-4" result="o2"/><feGaussianBlur in="o2" stdDeviation="1.8" result="b2"/><feComposite in="SourceAlpha" in2="b2" operator="out" result="w2"/><feFlood flood-color="#8E8E95" flood-opacity=".95"/><feComposite in2="w2" operator="in" result="lip"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shadow"/><feMergeNode in="lip"/></feMerge></filter></defs><g filter="url(#deb)" fill="#020619"><polygon points="2,389 57,389 250,0 195,0"/><polygon points="104,389 159,389 352,0 297,0"/></g><g fill="#040B30" opacity=".85"><polygon points="22,384 42,384 232,9 214,9"/><polygon points="124,384 144,384 334,9 316,9"/></g></svg>
 <video aria-hidden="true" id="vid" loop="" muted="" playsinline="" poster="ondas-poster.jpg" preload="none"><source data-src="ondas-281c.mp4" type="video/mp4"/></video>
 <div class="wrap">
 <span aria-hidden="true" class="rule"></span>

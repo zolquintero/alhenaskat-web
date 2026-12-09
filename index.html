@@ -923,6 +923,7 @@ html :is(h1,h2,h3,.h1,.h2,.splith span,.svcard h3,.ct-h,.pil-t h3,.stmt,.fin2,.f
 html :is(.faq summary h3,.tline h3,.nf-list dt,.sect-blk h3){font-family:Marcellus,Georgia,serif!important;font-weight:400!important}
 html :is(.eb,.intro,.method .lead,.lead,p,li,dd,dt,a,button,span,small){font-family:Jost,system-ui,sans-serif}
 html.altu main img{filter:none}
+html.altu .pil img{filter:grayscale(.2)}
 /* logo */
 .logo-img{display:block;height:26px;width:auto}
 footer .logo-img{height:30px}
@@ -947,16 +948,10 @@ main .navy .btn:hover,.hero-video .btn:hover,.final .btn:hover,.statement .btn:h
 .corredor .rutas-h,.corredor .rutas h3,.corredor .aud h3,.splith span{color:var(--med)!important}
 .corr rect[fill^="url"]{opacity:.6}
 /* quiénes somos: no stock photos, text in one measure */
-.intro-pair .pair{display:none!important}
-.wrap.intro-pair{grid-template-columns:minmax(0,1fr)!important;max-width:980px!important;margin:0 auto}
-.intro{font-family:Marcellus,Georgia,serif!important;font-size:clamp(20px,1.9vw,27px)!important;line-height:1.55!important}
+.intro{font-family:Marcellus,Georgia,serif!important;font-size:clamp(18px,1.5vw,22px)!important;line-height:1.6!important}
 /* por qué Alhena Skat: petróleo cards, no stock photos */
-.pil img{display:none!important}
-.pil{background:var(--pet)!important}
-.pil::before,.pil::after{display:none!important}
+.pil{background:var(--pet)}
 .pil .pil-n{color:var(--arena)!important;opacity:1!important}
-.pilares .pil{min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding-top:clamp(70px,7vw,110px)!important}
-.pilares .pil-t{position:relative!important;inset:auto!important}
 .pil-t h3{text-transform:none!important;letter-spacing:0!important;min-height:0!important}
 .pil-head h2{font-size:clamp(30px,3.4vw,48px)!important;line-height:1.1!important}
 .srv-band .svcard{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:8px!important}
@@ -972,7 +967,7 @@ html body .pilares .pil-head{display:block!important;max-width:none!important}ht
 .srv-band p,.srv-band .inc,.srv-band .res{color:#2a2f4f!important}
 .srv-band .svcards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px clamp(28px,4vw,64px)!important}
 .srv-band .svcard{background:none!important;border:0!important;border-top:1px solid var(--med)!important;border-radius:0!important;box-shadow:none!important;min-height:0!important;padding:22px 0 26px!important;transform:none!important}
-.srv-band .svcard img{display:none!important}
+.srv-band .svcard img{display:block!important;width:100%!important;aspect-ratio:16/9;object-fit:cover;margin:0 0 14px!important;border-radius:0!important;height:auto!important;position:static!important;opacity:1!important;transform:none!important;z-index:auto!important}
 .srv-band .svcard .n{color:var(--pet)!important}
 .srv-band .svcard h3{border-bottom:0!important;padding-bottom:0!important;font-size:clamp(22px,2vw,28px)!important}
 .srv-band .svcard .more{color:var(--med)!important}

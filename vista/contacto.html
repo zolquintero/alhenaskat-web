@@ -154,4 +154,33 @@ document.querySelectorAll('.stamp').forEach(s=>io.observe(s));
 const uio=new IntersectionObserver(([e])=>up.classList.toggle('show',!e.isIntersecting));uio.observe(document.querySelector('.nh'));
 const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.toggle('open');lg.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{L.classList.remove('open');lg.setAttribute('aria-expanded','false')});
 
-}</script></body></html>
+}</script><style>
+/* mobile pass 2026-12-13 */
+.mb{display:none}
+.mnav{position:fixed;inset:0;z-index:50;background:var(--mn);color:var(--ma);display:flex;flex-direction:column;padding:20px 22px 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav .mx{align-self:flex-end;font:inherit;font-size:14px;color:var(--ma);background:none;border:1px solid rgba(247,241,230,.45);height:34px;padding:0 14px;border-radius:2px;cursor:pointer}
+.mnav nav{display:grid;gap:22px;margin-top:64px}
+.mnav nav a{font-size:28px;line-height:1.15;color:var(--ma);text-decoration:none}
+.mnav nav a[aria-current]{color:var(--ro)}
+.mnav .mc{margin-top:auto;align-self:flex-start}
+@media (max-width:820px){
+.top{gap:12px}.top .nav{gap:8px}.top .lang{margin-left:0}.mb{margin-left:0!important}
+.mb{display:grid;place-items:center;margin-left:10px;font:inherit;font-size:13px;letter-spacing:.04em;color:inherit;background:none;border:1px solid currentColor;border-color:rgba(127,127,140,.5);height:34px;padding:0 14px;border-radius:2px;cursor:pointer}
+.band p br{display:none}
+.s-band{width:76px;height:76px}
+.sec{padding-top:88px;padding-bottom:88px}
+.sl:not(.tr) .track{grid-template-rows:auto auto auto auto!important}
+.tr .track{grid-template-rows:auto auto 1fr!important}.tr .ex{grid-row:2/-1!important}.tr .intro{grid-row:1!important}
+.tr .intro{padding-bottom:8px}
+.tr .ex{padding-top:32px}
+}
+body.mopen{overflow:hidden}
+</style><script>{const n=document.querySelector('.top .nav');if(n){const b=document.createElement('button');b.className='mb';b.type='button';b.textContent='Menú';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mnav');n.appendChild(b);
+const o=document.createElement('div');o.className='mnav';o.id='mnav';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Menú');
+const x=document.createElement('button');x.className='mx';x.type='button';x.textContent='Cerrar';o.appendChild(x);const nv=document.createElement('nav');
+const here=location.pathname.split('/').pop()||'index.html';
+[['index.html','Inicio'],['servicios.html','Servicios'],['por-que-panama.html','Por qué Panamá'],['nosotros.html','Nosotros'],['perspectivas/','Perspectivas'],['contacto.html','Contacto']].forEach(([h,t])=>{const a=document.createElement('a');a.href=h;a.textContent=t;if(h===here)a.setAttribute('aria-current','page');nv.appendChild(a)});
+o.appendChild(nv);const c=document.createElement('a');c.className='btn mc';c.href='contacto.html';c.textContent='Conversemos';o.appendChild(c);document.body.appendChild(o);
+const set=v=>{o.classList.toggle('open',v);document.body.classList.toggle('mopen',v);b.setAttribute('aria-expanded',v);(v?x:b).focus()};
+b.onclick=e=>{e.stopPropagation();set(true)};x.onclick=()=>set(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&o.classList.contains('open'))set(false)})}}</script></body></html>

@@ -221,11 +221,45 @@ const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.
 .tr .ex{padding-top:32px}
 }
 body.mopen{overflow:hidden}
-</style><script>{const n=document.querySelector('.top .nav');if(n){const b=document.createElement('button');b.className='mb';b.type='button';b.textContent='Menú';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mnav');n.appendChild(b);
-const o=document.createElement('div');o.className='mnav';o.id='mnav';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Menú');
-const x=document.createElement('button');x.className='mx';x.type='button';x.textContent='Cerrar';o.appendChild(x);const nv=document.createElement('nav');
+</style><style>/* menu + transiciones 2026-12-13 (ref. video Sol) */
+.mb{position:relative;width:44px;height:34px;padding:0;border:0!important;background:none;cursor:pointer;color:inherit;z-index:70}
+.mb span{position:absolute;left:10px;right:10px;height:1.4px;background:currentColor;transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s,top .45s cubic-bezier(.7,0,.2,1)}
+.mb span:nth-child(1){top:10px}.mb span:nth-child(2){top:16.5px}.mb span:nth-child(3){top:23px}
+.mopen .mb{color:var(--ma)}
+.mopen .mb span:nth-child(1){top:16.5px;transform:rotate(45deg)}
+.mopen .mb span:nth-child(2){opacity:0}
+.mopen .mb span:nth-child(3){top:16.5px;transform:rotate(-45deg)}
+.mopen .top{z-index:65;color:var(--ma)}
+.mopen .top .logo{filter:none}
+.mopen .top.light-h .logo{filter:brightness(0) invert(.95) sepia(.08)}
+.mopen .top .lang button{color:var(--ma);border-color:rgba(247,241,230,.45)}
+.mnav{opacity:1!important;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1),visibility 0s .7s;padding-top:96px!important;z-index:60!important}
+.mnav.open{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .7s cubic-bezier(.76,0,.24,1)}
+.mnav .mx{display:none}
+.mnav nav{margin-top:24px!important;gap:6px!important}
+.mnav nav a{display:block;overflow:hidden;padding:6px 0;transition:opacity .35s}
+.mnav nav a i{display:block;font-style:normal;transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.7,.1,1)}
+.mnav.open nav a i{transform:none}
+.mnav nav:hover a,.mnav nav:focus-within a{opacity:.35}
+.mnav nav a:hover,.mnav nav a:focus-visible,.mnav nav a:active{opacity:1}
+.mnav .mc{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.mnav.open .mc{opacity:1;transform:none;transition-delay:.75s}
+.pt{position:fixed;inset:0;z-index:200;background:var(--mn);pointer-events:none;clip-path:inset(0 0 0 0)}
+.pt.out{clip-path:inset(0 0 100% 0);transition:clip-path .8s cubic-bezier(.76,0,.24,1) .05s}
+.pt.in{clip-path:inset(100% 0 0 0);animation:ptin .55s cubic-bezier(.76,0,.24,1) forwards}
+@keyframes ptin{to{clip-path:inset(0 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.mnav,.mnav.open,.mnav nav a i,.pt.out{transition:none!important}.mnav nav a i{transform:none}.pt{display:none}}
+</style><script>{const n=document.querySelector('.top .nav');const R=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* transicion de pagina */
+const pt=document.createElement('div');pt.className='pt';pt.setAttribute('aria-hidden','true');document.body.appendChild(pt);
+requestAnimationFrame(()=>requestAnimationFrame(()=>pt.classList.add('out')));
+window.addEventListener('pageshow',e=>{if(e.persisted){pt.className='pt out'}});
+const go=h=>{if(R){location.href=h;return}pt.className='pt in';setTimeout(()=>location.href=h,520)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||a.target)return;const h=a.getAttribute('href');if(!h||h.startsWith('#')||/^(mailto|tel|https?):/.test(h))return;e.preventDefault();go(h)});
+if(n){const b=document.createElement('button');b.className='mb';b.type='button';b.innerHTML='<span></span><span></span><span></span>';b.setAttribute('aria-label','Abrir menú');b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mnav');n.appendChild(b);
+const o=document.createElement('div');o.className='mnav';o.id='mnav';o.setAttribute('aria-label','Menú');const nv=document.createElement('nav');
 const here=location.pathname.split('/').pop()||'index.html';
-[['index.html','Inicio'],['servicios.html','Servicios'],['por-que-panama.html','Por qué Panamá'],['nosotros.html','Nosotros'],['perspectivas/','Perspectivas'],['contacto.html','Contacto']].forEach(([h,t])=>{const a=document.createElement('a');a.href=h;a.textContent=t;if(h===here)a.setAttribute('aria-current','page');nv.appendChild(a)});
+[['index.html','Inicio'],['servicios.html','Servicios'],['por-que-panama.html','Por qué Panamá'],['nosotros.html','Nosotros'],['perspectivas/','Perspectivas'],['contacto.html','Contacto']].forEach(([h,t],i)=>{const a=document.createElement('a');a.href=h;const s=document.createElement('i');s.textContent=t;s.style.transitionDelay=(R?0:.32+i*.06)+'s';a.appendChild(s);if(a.href===location.href.split('#')[0])a.setAttribute('aria-current','page');nv.appendChild(a)});
 o.appendChild(nv);const c=document.createElement('a');c.className='btn mc';c.href='contacto.html';c.textContent='Conversemos';o.appendChild(c);document.body.appendChild(o);
-const set=v=>{o.classList.toggle('open',v);document.body.classList.toggle('mopen',v);b.setAttribute('aria-expanded',v);(v?x:b).focus()};
-b.onclick=e=>{e.stopPropagation();set(true)};x.onclick=()=>set(false);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&o.classList.contains('open'))set(false)})}}</script></body></html>
+const set=v=>{o.classList.toggle('open',v);document.body.classList.toggle('mopen',v);b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú');o.querySelectorAll('nav a i').forEach((s,i)=>s.style.transitionDelay=v&&!R?(.32+i*.06)+'s':'0s')};
+b.onclick=e=>{e.stopPropagation();set(!o.classList.contains('open'))};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&o.classList.contains('open')){set(false);b.focus()}})}}</script></body></html>

@@ -171,7 +171,17 @@ const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.
 .tr .ex{padding-top:32px}
 }
 body.mopen{overflow:hidden}
-</style><style>/* menu + transiciones 2026-12-13 (ref. video Sol) */
+</style><style>/* mobile: separadores + banda corta (Sol, 2026-12-13) */
+@media (max-width:820px){
+.cols .col+.col{border-top:1px solid rgba(5,10,52,.2);padding-top:36px}
+.who .cols .col+.col{border-top-color:rgba(247,241,230,.22)}
+.cols{gap:36px!important}
+.band,.band.slim{display:grid!important;grid-template-columns:1fr auto;align-items:end;column-gap:24px;row-gap:0!important;padding-top:64px!important;padding-bottom:64px!important}
+.band>div{display:contents}
+.band p{grid-column:1/-1;margin-bottom:28px}
+.band .btn{grid-column:1;grid-row:2;justify-self:start;align-self:start;margin:0!important}
+.band .s-band{grid-column:2;grid-row:2;width:88px!important;height:88px!important;margin:0!important;align-self:start}
+}</style><style>/* menu + transiciones 2026-12-13 (ref. video Sol) */
 .mb{position:relative;width:44px;height:34px;padding:0;border:0!important;background:none;cursor:pointer;color:inherit;z-index:70}
 .mb span{position:absolute;left:10px;right:10px;height:1.4px;background:currentColor;transition:transform .45s cubic-bezier(.7,0,.2,1),opacity .3s,top .45s cubic-bezier(.7,0,.2,1)}
 .mb span:nth-child(1){top:10px}.mb span:nth-child(2){top:16.5px}.mb span:nth-child(3){top:23px}

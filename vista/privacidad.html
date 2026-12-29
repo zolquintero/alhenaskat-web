@@ -101,6 +101,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .pers h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .pers a{font-size:16px;line-height:1.4;color:var(--mn);text-decoration:none}
 .pers a:hover{text-decoration:underline;text-underline-offset:3px}
+.zform{width:100%}.zform iframe{width:100%;height:1080px;border:0;background:transparent}
 .facts a{border-bottom:1px solid var(--ro)}
 </style><style>
 .chero{min-height:auto;padding:170px 64px 90px}
@@ -154,7 +155,7 @@ document.querySelectorAll('.stamp').forEach(s=>io.observe(s));
 const uio=new IntersectionObserver(([e])=>up.classList.toggle('show',!e.isIntersecting));uio.observe(document.querySelector('.nh'));
 const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.toggle('open');lg.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{L.classList.remove('open');lg.setAttribute('aria-expanded','false')});
 
-}f.addEventListener('submit',ev=>{ev.preventDefault();});</script><style>
+}</script><style>
 /* mobile pass 2026-12-13 */
 .mb{display:none}
 .mnav{position:fixed;inset:0;z-index:50;background:var(--mn);color:var(--ma);display:flex;flex-direction:column;padding:20px 22px 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}

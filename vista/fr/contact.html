@@ -101,6 +101,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .pers h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .pers a{font-size:16px;line-height:1.4;color:var(--mn);text-decoration:none}
 .pers a:hover{text-decoration:underline;text-underline-offset:3px}
+.zform{width:100%}.zform iframe{width:100%;height:1080px;border:0;background:transparent}
 .facts a{border-bottom:1px solid var(--ro)}
 </style><style>
 .chero{min-height:auto;padding:170px 64px 90px}
@@ -144,23 +145,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:15px;font-weight:500;margi
 <main>
 <div class="paper light"><section class="light nh"><h1>Vous envisagez d’entrer sur un nouveau marché?</h1><p class="j">Parlons de la décision que vous devez prendre. En 30 minutes, nous examinons votre situation et vous indiquons par où commencer.</p></section>
 <section class="light sec cb"><div class="cbody">
-<form id="f" novalidate="">
-<div><label for="n">Nom <span aria-hidden="true" class="rq">*</span></label><input autocomplete="name" id="n" required=""/></div>
-<div><label for="o">Entreprise ou organisation</label><input autocomplete="organization" id="o"/></div>
-<div><label for="e">Courriel <span aria-hidden="true" class="rq">*</span></label><input autocomplete="email" id="e" required="" type="email"/></div>
-<div><label for="c">Titre ou fonction</label><input autocomplete="organization-title" id="c"/></div>
-<div class="full"><label for="p">Pays</label><input autocomplete="country-name" id="p"/></div>
-<fieldset class="full"><legend>Quelle voie vous intéresse?</legend><div class="opts">
-<label><input type="checkbox"/>Du Canada vers le Panama et l’Amérique latine</label>
-<label><input type="checkbox"/>De l’Amérique latine vers le Panama</label>
-<label><input type="checkbox"/>De l’Amérique latine vers le Canada</label>
-<label><input type="checkbox"/>Je ne sais pas encore</label></div></fieldset>
-<div class="full"><label for="m">Parlez-nous de votre situation</label><textarea id="m" placeholder="Par exemple : nous sommes une entreprise du secteur de la santé et aimerions évaluer une entrée au Canada ou en Amérique latine, et savoir si l’occasion d’affaires est réelle et avec qui nous devrions nous rencontrer."></textarea></div>
-<div class="full send"><button type="submit">Envoyer</button><small>Nous répondons dans un délai maximal de deux jours ouvrables.</small></div>
-<p class="full req">* Champs obligatoires</p>
-<p class="ok" id="ok" role="status">Merci. Nous vous répondrons dans un délai maximal de deux jours ouvrables.</p>
-</form>
-<aside class="side">
+<div class="zform"><iframe loading="lazy" src="https://forms.zohopublic.com/solangequinteroalhen1/form/ContactoAlhenaSkat/formperma/jeytg2wyyVLgumcG8LvbAvIFVkYy1j_M5D3GZdhM0PA" title="Contact form"></iframe></div><aside class="side">
 <div class="paper dark cal"><h2>Vous préférez réserver directement?</h2><p class="j">Choisissez un créneau de 30 minutes dans le calendrier. Le premier appel est sans frais.</p><a class="btn" href="https://alhenaskat.zohobookings.com/5024411000000047009" rel="noopener" target="_blank">Réservez 30 minutes sans frais</a><small class="cn">Le calendrier s’ouvre dans un nouvel onglet.</small></div>
 <dl class="facts">
 <div><dt>Siège</dt><dd>Ville du Panama</dd></div>
@@ -178,7 +163,7 @@ document.querySelectorAll('.stamp').forEach(s=>io.observe(s));
 const uio=new IntersectionObserver(([e])=>up.classList.toggle('show',!e.isIntersecting));uio.observe(document.querySelector('.nh'));
 const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.toggle('open');lg.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{L.classList.remove('open');lg.setAttribute('aria-expanded','false')});
 
-}f.addEventListener('submit',ev=>{ev.preventDefault();});</script><style>
+}</script><style>
 /* mobile pass 2026-12-13 */
 .mb{display:none}
 .mnav{position:fixed;inset:0;z-index:50;background:var(--mn);color:var(--ma);display:flex;flex-direction:column;padding:20px 22px 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}

@@ -101,6 +101,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .pers h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .pers a{font-size:16px;line-height:1.4;color:var(--mn);text-decoration:none}
 .pers a:hover{text-decoration:underline;text-underline-offset:3px}
+.zform{width:100%}.zform iframe{width:100%;height:1080px;border:0;background:transparent}
 .facts a{border-bottom:1px solid var(--ro)}
 </style><style>
 .chero{min-height:auto;padding:170px 64px 90px}
@@ -144,23 +145,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:15px;font-weight:500;margi
 <main>
 <div class="paper light"><section class="light nh"><h1>¿Evalúa entrar a un nuevo mercado?</h1><p class="j">Conversemos sobre la decisión que necesita tomar. En 30 minutos revisamos su caso y le decimos por dónde comenzar.</p></section>
 <section class="light sec cb"><div class="cbody">
-<form id="f" novalidate="">
-<div><label for="n">Nombre <span aria-hidden="true" class="rq">*</span></label><input autocomplete="name" id="n" required=""/></div>
-<div><label for="o">Empresa u organización</label><input autocomplete="organization" id="o"/></div>
-<div><label for="e">Correo <span aria-hidden="true" class="rq">*</span></label><input autocomplete="email" id="e" required="" type="email"/></div>
-<div><label for="c">Cargo</label><input autocomplete="organization-title" id="c"/></div>
-<div class="full"><label for="p">País</label><input autocomplete="country-name" id="p"/></div>
-<fieldset class="full"><legend>¿Qué ruta le interesa?</legend><div class="opts">
-<label><input type="checkbox"/>De Canadá a Panamá y América Latina</label>
-<label><input type="checkbox"/>De América Latina a Panamá</label>
-<label><input type="checkbox"/>De América Latina a Canadá</label>
-<label><input type="checkbox"/>Todavía no lo sé</label></div></fieldset>
-<div class="full"><label for="m">Cuéntenos su caso</label><textarea id="m" placeholder="Por ejemplo: somos una empresa del sector salud y nos gustaría evaluar entrar a Canadá o América Latina, y saber si la oportunidad es real y con quién conviene reunirnos."></textarea></div>
-<div class="full send"><button type="submit">Enviar</button><small>Respondemos en un máximo de dos días hábiles.</small></div>
-<p class="full req"><span aria-hidden="true">*</span> Campos obligatorios</p>
-<p class="ok" id="ok" role="status">Gracias. Le responderemos en un máximo de dos días hábiles.</p>
-</form>
-<aside class="side">
+<div class="zform"><iframe loading="lazy" src="https://forms.zohopublic.com/solangequinteroalhen1/form/ContactoAlhenaSkat/formperma/jeytg2wyyVLgumcG8LvbAvIFVkYy1j_M5D3GZdhM0PA" title="Contact form"></iframe></div><aside class="side">
 <div class="paper dark cal"><h2>¿Prefiere agendar directamente?</h2><p class="j">Elija un espacio de 30 minutos en el calendario. La primera conversación no tiene costo.</p><a class="btn" href="https://alhenaskat.zohobookings.com/5024411000000047009" rel="noopener" target="_blank">Agende 30 minutos sin costo</a><small class="cn">Se abre el calendario en una pestaña nueva.</small></div>
 <dl class="facts">
 <div><dt>Sede</dt><dd>Ciudad de Panamá</dd></div>
@@ -178,7 +163,7 @@ document.querySelectorAll('.stamp').forEach(s=>io.observe(s));
 const uio=new IntersectionObserver(([e])=>up.classList.toggle('show',!e.isIntersecting));uio.observe(document.querySelector('.nh'));
 const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.toggle('open');lg.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{L.classList.remove('open');lg.setAttribute('aria-expanded','false')});
 
-}f.addEventListener('submit',ev=>{ev.preventDefault();});</script><style>
+}</script><style>
 /* mobile pass 2026-12-13 */
 .mb{display:none}
 .mnav{position:fixed;inset:0;z-index:50;background:var(--mn);color:var(--ma);display:flex;flex-direction:column;padding:20px 22px 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}

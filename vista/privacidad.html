@@ -101,7 +101,7 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 .pers h2{font-size:20px;font-weight:500;margin:0 0 4px}
 .pers a{font-size:16px;line-height:1.4;color:var(--mn);text-decoration:none}
 .pers a:hover{text-decoration:underline;text-underline-offset:3px}
-.zform{width:100%}.zform iframe{width:100%;height:1080px;border:0;background:transparent}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.cap{min-height:78px}.er{color:#8a2f1f}
 .facts a{border-bottom:1px solid var(--ro)}
 </style><style>
 .chero{min-height:auto;padding:170px 64px 90px}
@@ -155,7 +155,23 @@ document.querySelectorAll('.stamp').forEach(s=>io.observe(s));
 const uio=new IntersectionObserver(([e])=>up.classList.toggle('show',!e.isIntersecting));uio.observe(document.querySelector('.nh'));
 const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.toggle('open');lg.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{L.classList.remove('open');lg.setAttribute('aria-expanded','false')});
 
-}</script><style>
+}f.addEventListener('submit',async ev=>{ev.preventDefault();
+const lg=document.documentElement.lang||'es';
+const M={es:{req:'Complete su nombre y un correo válido.',cap:'Confirme que no es un robot.',err:'No pudimos enviar su mensaje. Inténtelo de nuevo en unos minutos.',sending:'Enviando…'},
+en:{req:'Please enter your name and a valid email address.',cap:'Please confirm you are not a robot.',err:'We could not send your message. Please try again in a few minutes.',sending:'Sending…'},
+fr:{req:'Veuillez saisir votre nom et une adresse courriel valide.',cap:'Veuillez confirmer que vous n’êtes pas un robot.',err:'Nous n’avons pas pu envoyer votre message. Veuillez réessayer dans quelques minutes.',sending:'Envoi en cours…'}}[lg]||{};
+const er=document.getElementById('er');er.style.display='none';ok.style.display='none';
+document.getElementById('lg2').value=lg;
+if(!f.n.value.trim()||!f.e.checkValidity()||!f.e.value.trim()){er.textContent=M.req;er.style.display='block';return;}
+const tk=f.querySelector('[name=h-captcha-response]');
+if(!tk||!tk.value){er.textContent=M.cap;er.style.display='block';return;}
+const b=f.querySelector('button[type=submit]'),t0=b.textContent;b.disabled=true;b.textContent=M.sending;
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+const j=await r.json();
+if(j.success){f.reset();if(window.hcaptcha)hcaptcha.reset();ok.style.display='block';}
+else{er.textContent=M.err;er.style.display='block';if(window.hcaptcha)hcaptcha.reset();}}
+catch(x){er.textContent=M.err;er.style.display='block';}
+b.disabled=false;b.textContent=t0;});</script><style>
 /* mobile pass 2026-12-13 */
 .mb{display:none}
 .mnav{position:fixed;inset:0;z-index:50;background:var(--mn);color:var(--ma);display:flex;flex-direction:column;padding:20px 22px 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
@@ -228,4 +244,4 @@ const here=location.pathname.split('/').pop()||'index.html';
 [['index.html','Inicio'],['servicios.html','Servicios'],['por-que-panama.html','Por qué Panamá'],['nosotros.html','Nosotros'],['perspectivas/','Perspectivas'],['contacto.html','Contacto']].forEach(([h,t],i)=>{const a=document.createElement('a');a.href=h;const s=document.createElement('i');s.textContent=t;s.style.transitionDelay=(R?0:.32+i*.06)+'s';a.appendChild(s);if(a.href===location.href.split('#')[0])a.setAttribute('aria-current','page');nv.appendChild(a)});
 o.appendChild(nv);const c=document.createElement('a');c.className='btn mc';c.href='contacto.html';c.textContent='Conversemos';o.appendChild(c);document.body.appendChild(o);
 const set=v=>{o.classList.toggle('open',v);document.body.classList.toggle('mopen',v);b.setAttribute('aria-expanded',v);b.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú');o.querySelectorAll('nav a i').forEach((s,i)=>s.style.transitionDelay=v&&!R?(.32+i*.06)+'s':'0s')};
-b.onclick=e=>{e.stopPropagation();set(!o.classList.contains('open'))};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&o.classList.contains('open')){set(false);b.focus()}})}}</script></body></html>
+b.onclick=e=>{e.stopPropagation();set(!o.classList.contains('open'))};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&o.classList.contains('open')){set(false);b.focus()}})}}</script><script>(function(){var l=document.documentElement.lang||"es";var s=document.createElement("script");s.src="https://js.hcaptcha.com/1/api.js?hl="+l;s.async=true;s.defer=true;document.body.appendChild(s);})();</script></body></html>

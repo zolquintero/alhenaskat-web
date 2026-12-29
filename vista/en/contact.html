@@ -164,7 +164,6 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:15px;font-weight:500;margi
 <div class="paper dark cal"><h2>Prefer to Book Directly?</h2><p class="j">Choose a 30-minute slot in the calendar. The first call is free of charge.</p><a class="btn" href="https://alhenaskat.zohobookings.com/5024411000000047009" rel="noopener" target="_blank">Book 30 Minutes, Free of Charge</a><small class="cn">The calendar opens in a new tab.</small></div>
 <dl class="facts">
 <div><dt>Based In</dt><dd>Panama City, Panama</dd></div>
-<div><dt>Email</dt><dd><a data-umami-event="email-click" href="mailto:info@alhenaskat.com">info@alhenaskat.com</a></dd></div>
 <div><dt>LinkedIn</dt><dd><a class="lk" data-umami-event="linkedin-click" href="https://www.linkedin.com/company/alhenaskat/" rel="noopener" target="_blank"><svg aria-hidden="true" class="li" height="20" viewbox="0 0 24 24" width="20"><rect fill="none" height="22" stroke="currentColor" stroke-width="1.5" width="22" x="1" y="1"></rect><circle cx="7.4" cy="7.6" fill="currentColor" r="1.35"></circle><rect fill="currentColor" height="6.5" width="2" x="6.4" y="10.5"></rect><path d="M11 10.5h1.9v1c.4-.7 1.2-1.2 2.4-1.2 2 0 2.7 1.3 2.7 3.2V17h-2v-3.3c0-.9-.3-1.5-1.2-1.5-.9 0-1.5.6-1.5 1.6V17H11z" fill="currentColor"></path></svg>Alhena Skat</a></dd></div><div><dt>Languages</dt><dd>Spanish, English and French</dd></div>
 <div><dt>Response Time</dt><dd>Within two business days</dd></div>
 </dl>
@@ -179,7 +178,7 @@ document.querySelectorAll('.stamp').forEach(s=>io.observe(s));
 const uio=new IntersectionObserver(([e])=>up.classList.toggle('show',!e.isIntersecting));uio.observe(document.querySelector('.nh'));
 const L=lg.parentElement;lg.onclick=e=>{e.stopPropagation();const o=L.classList.toggle('open');lg.setAttribute('aria-expanded',o)};document.addEventListener('click',()=>{L.classList.remove('open');lg.setAttribute('aria-expanded','false')});
 
-}f.addEventListener('submit',ev=>{ev.preventDefault();const g=i=>{const l=document.querySelector('label[for='+i+']');return (l?l.textContent.replace('*','').trim():i)+': '+(document.getElementById(i).value||'').trim()};const r=[...f.querySelectorAll('.opts input:checked')].map(x=>x.parentNode.textContent.trim()).join('; ');const b=['n','o','e','c','p'].map(g).join('\n')+'\n'+(f.querySelector('legend')||{textContent:''}).textContent.trim()+' '+r+'\n\n'+document.getElementById('m').value;location.href='mailto:info@alhenaskat.com?subject='+encodeURIComponent('alhenaskat.com')+'&body='+encodeURIComponent(b);ok.style.display='block';});</script><style>
+}f.addEventListener('submit',ev=>{ev.preventDefault();});</script><style>
 /* mobile pass 2026-12-13 */
 .mb{display:none}
 .mnav{position:fixed;inset:0;z-index:50;background:var(--mn);color:var(--ma);display:flex;flex-direction:column;padding:20px 22px 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
